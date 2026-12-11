@@ -1,10 +1,15 @@
 #include "stdafx.h"
+#include "config.hpp"
 #include "feature.hpp"
+#include "pathtracing/pathtracing.hpp"
 #include "scct_addrs.h"
 #include "scct_globals.hpp"
+#include "ue_reflect.hpp"
 
+#include <cctype>
 #include <cmath>
 #include <d3d9.h>
+#include <string>
 
 // Stock co-op drops the loading screen as soon as the map loads, letting the first player start immediately.
 // When enabled, the world stays paused until both players press a key. Each press is sent through the co-op message
@@ -13,6 +18,13 @@
 // simulations synchronized.
 
 constexpr bool bCoopLoadingReady = true;
+
+// With path tracing, at the end of a level load the loading screen is held (the level paused and silent, drawn behind
+// the page) while the tracer prepares the level: its survey, relief maps, loose materials, the virtual geometry's bake
+// and the sections in view (PathTracing_LevelPreparing). Solo: the bar shows that work's progress and the page's own
+// "loading" line, in its font, what it is; then the game's "done" and "press a key" follow. Co-op: the level starts once
+// both players and the tracer are.
+static Config::Value bPtLoadingHold("Graphics", "PathTracingLoadingHold", 1);
 
 namespace
 {
@@ -42,12 +54,14 @@ namespace
     constexpr size_t    Screen_Visible   = 3;
     constexpr size_t    RenDev_Present   = 60;
     constexpr ptrdiff_t RenDev_Direct3D  = 0x4D3C;
+    constexpr size_t    Device_Present   = 17;      // IDirect3DDevice9 vtable slot
     constexpr ptrdiff_t RenDev_SizeX     = 0x46C0;
     constexpr ptrdiff_t RenDev_SizeY     = 0x46C4;
 
     // The load bar as the load draws it, full, in 640x480 page units
     constexpr float     BarLeft = 56.0f, BarTop = 355.0f, BarWidth = 259.0f, BarHeight = 4.0f;
     constexpr D3DCOLOR  BarColor = D3DCOLOR_COLORVALUE(0.8157f, 0.8902f, 0.6863f, 1.0f);
+
     constexpr size_t    Events_Slots[]   = { 6, 8 };
 
 
@@ -77,6 +91,9 @@ namespace
     constexpr int      ArmFrames  = 60;
     // As the co-op training box: once one player is ready, the other is made ready when this runs out
     constexpr float    WaitSeconds = 30.0f;
+    // The tracer's preparation: done once it has had nothing left for this many presents; never held longer than this
+    constexpr int      PrepQuietFrames = 30;
+    constexpr ULONGLONG PrepMaxMs = 180000;
 
     struct PauseGameParms { int32_t bPause, bPauseAllSounds, result; };
 
@@ -97,6 +114,7 @@ namespace
     using SyncEvent_t = void(__thiscall*)(void* hud, int subtype, const uint8_t* message);
     using SetText_t   = void(__cdecl*)(void* page, uint32_t element, const wchar_t* section, const wchar_t* key, const wchar_t* package, int flag);
     using RawText_t   = void(__thiscall*)(void* element, const wchar_t* text);
+    using FindElement_t = uint8_t*(__thiscall*)(void* page, uint32_t element);   // the element's instance in the page
     using Localize_t  = const wchar_t*(__cdecl*)(const wchar_t* section, const wchar_t* key, const wchar_t* package,
                                                  const wchar_t* language, int unknown, int optional);
 
@@ -118,6 +136,8 @@ namespace
     SendPause_t g_sendPause = nullptr;
     SetText_t   g_setText   = nullptr;
     RawText_t   g_rawText   = nullptr;
+    FindElement_t g_findElement = nullptr;
+    const uint32_t* g_loadingElement = nullptr;   // the page's "loading" / "done" line (LoadingDone sets it)
     Localize_t  g_localize  = nullptr;
     const uint32_t* g_eventsCatcher = nullptr;   // the page's catch-all button
     SyncEvent_t g_syncEvent = nullptr;
@@ -128,6 +148,22 @@ namespace
     bool     g_sent   = false;
     uint8_t* g_stopped[MaxPlayers]{};   // the controllers whose input the hold stopped
     int      g_holdFrames = 0;
+    bool      g_solo = false;        // the hold is solo's, for the tracer's preparation (no players to wait for)
+    bool      g_prepDone = false;    // solo: the tracer is done, the page waits for the game's key
+    // Solo's wait for the key keeps the controller's bStopRenderWorld set: the world is not drawn, and the page the load
+    // left on the screen stays. The hold draws the world for the tracer; the page stack still draws the loading page, with
+    // the tracer's status in its "loading" line, but the frame reaches its present black. The page's picture is kept as
+    // the stack leaves it (CoopLoadingReady_DrawPage) and laid over the frame at the device's Present, with the tracer's
+    // bar; until the stack has drawn in the hold, the picture is the load's last frame.
+    ue::Property g_stopRender;
+    bool g_stopLooked = false;
+    bool g_takePicture = false;                 // the frame being presented is the load's last: the page
+    IDirect3DSurface9* g_pagePicture = nullptr;
+    bool      g_bothReady = false;   // co-op: both players are ready, the tracer's preparation is not yet
+    int       g_prepQuiet = 0;       // presents in a row the tracer has had nothing left
+    ULONGLONG g_prepStart = 0;
+    float     g_prepProgress = 0.0f;
+    std::wstring g_prepText, g_prepShown;   // the page's "loading" line: the tracer's status, and as it was last set
     float     g_waitLeft  = -1.0f;   // seconds, counting once either player is ready
     int       g_waitShown = -1;
     ULONGLONG g_waitTick  = 0;
@@ -151,6 +187,65 @@ namespace
         auto viewports = client ? Field<uint8_t**>(client, Client_Viewports) : nullptr;
         auto viewport = viewports ? viewports[0] : nullptr;
         return viewport ? Field<uint8_t*>(viewport, Viewport_Actor) : nullptr;
+    }
+
+    // The controller's bStopRenderWorld, as the hold wants it for the next frame
+    void StopRenderWorld(bool stop)
+    {
+        if (!g_stopLooked)
+        {
+            g_stopLooked = true;
+            g_stopRender = ue::FindProperty(ue::FindClass("Engine.PlayerController"), "bStopRenderWorld", "BoolProperty");
+            if (g_stopRender.offset < 0 || !g_stopRender.mask)
+                spdlog::warn("CoopLoadingReady: PlayerController.bStopRenderWorld not found, the held level is not drawn");
+        }
+        auto controller = LocalController();
+        if (!controller || g_stopRender.offset < 0 || !g_stopRender.mask)
+            return;
+        auto& word = *reinterpret_cast<uint32_t*>(controller + g_stopRender.offset);
+        word = stop ? word | g_stopRender.mask : word & ~g_stopRender.mask;
+    }
+
+    void ReleasePagePicture()
+    {
+        if (g_pagePicture)
+            g_pagePicture->Release();
+        g_pagePicture = nullptr;
+    }
+
+    // The page's picture: taken from the load's last frame, then from each held frame as the page stack leaves it (the
+    // frame is not presented as drawn), and laid over the frame at its present. Default pool: released before the device
+    // is reset (CoopLoadingReady_OnDeviceReset)
+    void PagePicture(IDirect3DDevice9* device, bool take)
+    {
+        IDirect3DSurface9* backBuffer = nullptr;
+        if (device->TestCooperativeLevel() != D3D_OK)
+        {
+            ReleasePagePicture();
+            return;
+        }
+        if (FAILED(device->GetBackBuffer(0, 0, D3DBACKBUFFER_TYPE_MONO, &backBuffer)))
+            return;
+        D3DSURFACE_DESC desc{}, kept{};
+        backBuffer->GetDesc(&desc);
+        if (g_pagePicture)
+            g_pagePicture->GetDesc(&kept);
+        const bool fits = g_pagePicture && kept.Width == desc.Width && kept.Height == desc.Height && kept.Format == desc.Format;
+        if (take)
+        {
+            if (!fits)
+            {
+                ReleasePagePicture();
+                device->CreateRenderTarget(desc.Width, desc.Height, desc.Format, D3DMULTISAMPLE_NONE, 0, FALSE, &g_pagePicture, nullptr);
+            }
+            if (g_pagePicture && FAILED(device->StretchRect(backBuffer, nullptr, g_pagePicture, nullptr, D3DTEXF_NONE)))
+                ReleasePagePicture();
+            if (!g_pagePicture)
+                spdlog::warn("CoopLoadingReady: the loading page's picture could not be kept, the held level shows");
+        }
+        else if (fits)
+            device->StretchRect(g_pagePicture, nullptr, backBuffer, nullptr, D3DTEXF_NONE);
+        backBuffer->Release();
     }
 
     void SetPrompt(uint8_t* screen, const wchar_t* key)
@@ -217,7 +312,7 @@ namespace
     
     // The device's size is used rather than the viewport's, since in co-op these values switch to the partner's 
     // screen while their player is being processed.
-    void DrawBar(IDirect3DDevice9* device, const uint8_t* renDev)
+    void DrawBar(IDirect3DDevice9* device, const uint8_t* renDev, float fraction = 1.0f)
     {
         auto viewW = static_cast<float>(Field<int32_t>(renDev, RenDev_SizeX));
         auto viewH = static_cast<float>(Field<int32_t>(renDev, RenDev_SizeY));
@@ -233,14 +328,20 @@ namespace
             scaleX = scaleY;
             left   = (viewW - 640.0f * scaleY) * 0.5f;
         }
-        const D3DRECT bar = { std::lround(left + BarLeft * scaleX), std::lround(BarTop * scaleY),
-                              std::lround(left + (BarLeft + BarWidth) * scaleX), std::lround((BarTop + BarHeight) * scaleY) };
+        fraction = std::clamp(fraction, 0.0f, 1.0f);
+        const D3DRECT track = { std::lround(left + BarLeft * scaleX), std::lround(BarTop * scaleY),
+                                std::lround(left + (BarLeft + BarWidth) * scaleX), std::lround((BarTop + BarHeight) * scaleY) };
+        const D3DRECT bar = { track.x1, track.y1, std::max(track.x1 + 1, std::lround(left + (BarLeft + BarWidth * fraction) * scaleX)),
+                              track.y2 };
 
         IDirect3DSurface9* savedRT = nullptr;
         D3DVIEWPORT9 savedViewport{};
         device->GetRenderTarget(0, &savedRT);
         device->GetViewport(&savedViewport);
         device->SetRenderTarget(0, backBuffer);
+        // The part still to come dimmer, as the load draws it before it fills
+        if (fraction < 1.0f)
+            device->Clear(1, &track, D3DCLEAR_TARGET, D3DCOLOR_COLORVALUE(0.8157f * 0.3f, 0.8902f * 0.3f, 0.6863f * 0.3f, 1.0f), 1.0f, 0);
         device->Clear(1, &bar, D3DCLEAR_TARGET, BarColor, 1.0f, 0);
         device->SetRenderTarget(0, savedRT ? savedRT : backBuffer);
         device->SetViewport(&savedViewport);
@@ -249,19 +350,132 @@ namespace
         backBuffer->Release();
     }
 
+    // Solo's status: the tracer's work, in the page's "loading" line (its font is uppercase). The line holds about 36 of
+    // the font's letters before it leaves the page: a bake names its mesh, which is left out, and a longer status is cut.
+    void PrepText(std::string status, float progress)
+    {
+        constexpr size_t LineLetters = 36;
+        if (status.rfind("Baking ", 0) == 0)
+            status = "Baking detailed geometry";
+        const std::string percent = "  " + std::to_string(static_cast<int>(progress * 100.0f)) + "%";
+        if (status.size() + percent.size() > LineLetters)
+            status.resize(LineLetters - percent.size());
+        const std::string text = status + percent;
+        g_prepText.clear();
+        for (char c : text)
+            g_prepText += static_cast<wchar_t>(std::toupper(static_cast<unsigned char>(c)));
+    }
+
+    // Writes the page's "loading" line, as LoadingDone writes "done" in it (the next load's Show writes "loading" again)
+    void SetLoadingText(uint8_t* screen, const std::wstring& text)
+    {
+        auto instance = g_findElement(Field<void*>(screen, Screen_Page), *g_loadingElement);
+        auto element  = instance ? Field<void*>(instance, Instance_Element) : nullptr;
+        if (element)
+            g_rawText(element, text.c_str());
+    }
+
+    // The tracer has prepared the level: nothing left for PrepQuietFrames presents in a row (its readbacks and bakes start
+    // a few frames after what they wait for), or the hold has run PrepMaxMs
+    bool PrepDone(uint8_t* textScreen)
+    {
+        float progress = 1.0f;
+        std::string status;
+        const bool preparing = PathTracing_LevelPreparing(progress, status);
+        g_prepQuiet = preparing ? 0 : g_prepQuiet + 1;
+        if (preparing)
+        {
+            g_prepProgress = std::max(g_prepProgress, progress);
+            if (textScreen)
+                PrepText(status, g_prepProgress);
+        }
+        if (g_prepQuiet >= PrepQuietFrames)
+            return true;
+        if (GetTickCount64() - g_prepStart > PrepMaxMs)
+        {
+            spdlog::warn("CoopLoadingReady: the path tracer's preparation is still not done after {} s ({}), the level starts",
+                PrepMaxMs / 1000, status);
+            return true;
+        }
+        return false;
+    }
+
+    void Release();
+    void ReleaseSolo();
+
+    // Solo's hold lays the tracer's bar (and, without the page drawn, the page's picture) at the device's Present, the
+    // last point before the frame is shown (the render device's Present still writes the frame after it starts)
+    using DevicePresent_t = HRESULT(__stdcall*)(IDirect3DDevice9*, const RECT*, const RECT*, HWND, const RGNDATA*);
+    DevicePresent_t g_devicePresent = nullptr;
+    const uint8_t*  g_holdRenDev    = nullptr;
+    IDirect3DDevice9* g_holdDevice  = nullptr;
+    float           g_holdFraction  = 0.0f;
+    HRESULT __stdcall DevicePresent_Hook(IDirect3DDevice9* device, const RECT* source, const RECT* dest, HWND window, const RGNDATA* dirty)
+    {
+        if (g_state == State::Holding && g_solo && g_holdRenDev)
+        {
+            if (std::exchange(g_takePicture, false))
+                PagePicture(device, true);
+            PagePicture(device, false);
+            DrawBar(device, g_holdRenDev, g_holdFraction);
+        }
+        return g_devicePresent(device, source, dest, window, dirty);
+    }
+
     void __fastcall Present_Hook(uint8_t* renDev, void*, uint8_t* viewport, int force)
     {
+        bool release = false;
         if (g_state == State::Holding && g_screen && viewport)
         {
-            if (++g_holdFrames == ArmFrames)
-                g_done(g_screen, true);
-            WaitTick(g_screen);
+            ++g_holdFrames;
+            float fraction = 1.0f;
+            if (!g_solo)
+            {
+                if (g_holdFrames == ArmFrames)
+                    g_done(g_screen, true);
+                WaitTick(g_screen);
+                release = g_bothReady && PrepDone(nullptr);
+            }
+            else if (!g_prepDone && PrepDone(g_screen))
+            {
+                // The game's own end of the load arms its key, which then starts the level (Event_Hook)
+                g_prepDone = true;
+                g_done(g_screen, true);   // the page's line reads "done", and its "press a key" shows
+                spdlog::info("CoopLoadingReady: the path tracer prepared the level in {:.1f} s ({} frames), the game's key follows",
+                    (GetTickCount64() - g_prepStart) / 1000.0, g_holdFrames);
+            }
+            else if (!g_prepDone)
+            {
+                fraction = g_prepProgress;
+                if (g_prepText != g_prepShown)
+                {
+                    g_prepShown = g_prepText;
+                    SetLoadingText(g_screen, g_prepText);
+                }
+            }
+
             auto vtable = reinterpret_cast<const uintptr_t*>(scct::VTableOf(g_screen));
             auto device = Field<IDirect3DDevice9*>(renDev, RenDev_Direct3D);
-            if (device && reinterpret_cast<Visible_t>(vtable[Screen_Visible])(g_screen))
-                DrawBar(device, renDev);
+            const bool visible = device && reinterpret_cast<Visible_t>(vtable[Screen_Visible])(g_screen);
+            if (g_solo)
+            {
+                if (device && !g_devicePresent)
+                {
+                    auto slot = *reinterpret_cast<uintptr_t**>(device) + Device_Present;
+                    g_devicePresent = reinterpret_cast<DevicePresent_t>(*slot);
+                    injector::WriteMemory<uintptr_t>(slot, reinterpret_cast<uintptr_t>(&DevicePresent_Hook), true);
+                }
+                g_holdRenDev   = visible ? renDev : nullptr;
+                g_holdDevice   = device;
+                g_holdFraction = fraction;
+                StopRenderWorld(false);   // the next frame draws the level for the tracer
+            }
+            else if (visible)
+                DrawBar(device, renDev, fraction);
         }
         g_present(renDev, viewport, force);
+        if (release && g_state == State::Holding)
+            Release();
     }
 
     // The player list is in the same order on both machines, so its first controller is the pauser on both
@@ -295,6 +509,8 @@ namespace
         auto screen = g_screen;
         g_state  = State::Idle;
         g_screen = nullptr;
+        g_bothReady = false;
+        PathTracing_SetLoadingHold(false);
         g_masterLevel(0.0f, 0.0f, 0);
         if (g_stopped[0])
             PauseGame(g_stopped[0], false);
@@ -309,6 +525,59 @@ namespace
         spdlog::info("CoopLoadingReady: both players ready, the level starts");
     }
 
+    // Solo, at the game's key: the level goes on, and the game's own key handler starts it (Event_Hook)
+    void ReleaseSolo()
+    {
+        g_state  = State::Idle;
+        g_screen = nullptr;
+        g_solo   = false;
+        g_prepDone = false;
+        g_masterLevel(0.0f, 0.0f, 0);
+        if (g_stopped[0])
+            PauseGame(g_stopped[0], false);
+        for (auto& controller : g_stopped)
+        {
+            if (controller)
+                g_stopInputPop(controller);
+            controller = nullptr;
+        }
+        PathTracing_SetLoadingHold(false);
+        g_holdRenDev   = nullptr;
+        g_holdDevice   = nullptr;
+        ReleasePagePicture();
+        spdlog::info("CoopLoadingReady: key pressed, the level starts");
+    }
+
+    // Solo's load ends with LoadingDone(true), which shows "done" and arms the key; until that key the level is not drawn
+    // (the controller's bStopRenderWorld). With the tracer on, LoadingDone waits: the level is drawn, held paused and
+    // silent behind the page's picture while the tracer prepares it (Present_Hook), then LoadingDone and the key follow.
+    void __fastcall Done_Hook(uint8_t* screen, void*, bool done)
+    {
+        if (done && g_state == State::Loading && !IsNetSession() && bPtLoadingHold && PathTracing_Enabled())
+        {
+            auto controller = LocalController();
+            auto level = controller ? Field<uint8_t*>(controller, Actor_Level) : nullptr;
+            if (level && !(Field<uint8_t>(level, Level_bIsStartMenu) & StartMenuMask))
+            {
+                g_state  = State::Holding;
+                g_screen = screen;
+                g_solo   = true;
+                g_prepDone = false;
+                g_prepQuiet = 0;
+                g_prepProgress = 0.0f;
+                g_prepText.clear();
+                g_prepShown.clear();
+                g_prepStart = GetTickCount64();
+                PathTracing_SetLoadingHold(true);
+                Hold(level);
+                g_takePicture = true;   // the load's last frame, presented next: the page
+                spdlog::info("CoopLoadingReady: map loaded, holding the loading screen while the path tracer prepares the level");
+                return;
+            }
+        }
+        g_done(screen, done);
+    }
+
     void __fastcall Show_Hook(uint8_t* screen, void*, bool show, bool waitKey)
     {
         if (show)
@@ -317,6 +586,8 @@ namespace
             g_ready = 0;
             g_sent  = false;
             g_waitLeft = -1.0f;
+            g_solo = false;
+            g_bothReady = false;
             std::fill(std::begin(g_stopped), std::end(g_stopped), nullptr);
         }
         else if (g_state == State::Loading && !waitKey && IsNetSession())
@@ -328,6 +599,9 @@ namespace
             {
                 g_state  = State::Holding;
                 g_screen = screen;
+                g_prepQuiet = 0;
+                g_prepStart = GetTickCount64();
+                PathTracing_SetLoadingHold(bPtLoadingHold && PathTracing_Enabled());
                 Hold(level);
                 spdlog::info("CoopLoadingReady: map loaded, holding the loading screen until both players are ready");
                 return;
@@ -338,6 +612,11 @@ namespace
             // Anything else closing the screen (a session ending) ends the hold with the level it held
             g_state  = State::Idle;
             g_screen = nullptr;
+            g_solo   = false;
+            g_prepDone = false;
+            g_bothReady = false;
+            ReleasePagePicture();
+            PathTracing_SetLoadingHold(false);
             std::fill(std::begin(g_stopped), std::end(g_stopped), nullptr);
             g_masterLevel(0.0f, 0.0f, 0);
             SetPrompt(screen, L"PressKey");
@@ -392,8 +671,13 @@ namespace
             !Field<uint8_t>(screen, Screen_KeyArmed))
             return g_event[Index](events, event, arg);
 
-        SendReady();
-        return true;
+        if (!g_solo)
+        {
+            SendReady();
+            return true;
+        }
+        ReleaseSolo();
+        return g_event[Index](events, event, arg);
     }
 
     // The co-op pause message reaches the HUD as menu sync event 3, { role, value }
@@ -410,7 +694,13 @@ namespace
         g_ready |= 1 << role;
         StartWait();
         if (g_ready == ((1 << 1) | (1 << 2)))
-            Release();
+        {
+            // The tracer's preparation too, at the next presents (Present_Hook)
+            if (bPtLoadingHold && PathTracing_Enabled())
+                g_bothReady = true;
+            else
+                Release();
+        }
     }
 }
 
@@ -472,6 +762,14 @@ FEATURE(PreInit, CoopLoadingReady)
         return;
     }
     g_localize      = reinterpret_cast<Localize_t>(injector::GetBranchDestination(reinterpret_cast<uintptr_t>(g_setText) + 0x5A).as_int());
+    // LoadingDone's line: `mov eax, [element]` before its setter call; the setter finds the element's instance first
+    if (!bytesAre(done + 0x13, { 0xA1 }) || !bytesAre(reinterpret_cast<uintptr_t>(g_setText) + 0x14, { 0xE8 }))
+    {
+        spdlog::error("CoopLoadingReady: unexpected loading line in {:08X} / {:08X}, not installed", done, reinterpret_cast<uintptr_t>(g_setText));
+        return;
+    }
+    g_loadingElement = *reinterpret_cast<const uint32_t**>(done + 0x14);
+    g_findElement   = reinterpret_cast<FindElement_t>(injector::GetBranchDestination(reinterpret_cast<uintptr_t>(g_setText) + 0x14).as_int());
     auto stopInput = injector::GetBranchDestination(pauseShow.get_first(0x02)).as_int();
     auto pauseGame = injector::GetBranchDestination(pauseShow.get_first(0x0B)).as_int();
     if (!bytesAre(stopInput, { 0x8B, 0x91, 0xB4, 0x05, 0x00, 0x00 }) || !bytesAre(stopInput + 0x30, { 0x8B, 0x81, 0xB4, 0x05, 0x00, 0x00 }) ||
@@ -513,7 +811,21 @@ FEATURE(PreInit, CoopLoadingReady)
     g_audioUpdate = reinterpret_cast<AudioUpdate_t>(audioVTable[Audio_Update]);
     injector::WriteMemory<uintptr_t>(&audioVTable[Audio_Update], reinterpret_cast<uintptr_t>(&AudioUpdate_Hook), true);
     injector::WriteMemory<uintptr_t>(&screenVTable[Screen_Show], reinterpret_cast<uintptr_t>(&Show_Hook), true);
+    injector::WriteMemory<uintptr_t>(&screenVTable[Screen_Done], reinterpret_cast<uintptr_t>(&Done_Hook), true);
     injector::WriteMemory<uintptr_t>(&eventsVTable[Events_Slots[0]], reinterpret_cast<uintptr_t>(&Event_Hook<0>), true);
     injector::WriteMemory<uintptr_t>(&eventsVTable[Events_Slots[1]], reinterpret_cast<uintptr_t>(&Event_Hook<1>), true);
     spdlog::info("CoopLoadingReady: installed");
+}
+
+// show_hud.cpp, after the page stack drew its pages: solo's held loading page is kept as drawn, for the frame's present
+void CoopLoadingReady_DrawPage()
+{
+    if (g_state == State::Holding && g_solo && g_screen && g_holdRenDev && g_holdDevice)
+        PagePicture(g_holdDevice, true);
+}
+
+// smaa.cpp's device reset and release: the default-pool picture goes first
+void CoopLoadingReady_OnDeviceReset()
+{
+    ReleasePagePicture();
 }

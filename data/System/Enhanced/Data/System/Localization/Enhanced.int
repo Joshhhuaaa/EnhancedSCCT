@@ -15,6 +15,36 @@ Label=SHADOW DISTANCE
 [SMAA]
 Label=SMAA
 
+[PathTracing]
+Label=PATH TRACING
+Restart=RESTART
+WarnTitle=WORK IN PROGRESS
+WarnText=Path tracing is still a work in progress. Some scenes may look wrong or run slowly. Enable it anyway?
+DownloadTitle=DOWNLOAD
+DownloadText=Path tracing needs %VENDOR%'s upscaler files (about %MB% MB). They are downloaded from %VENDOR%'s own release on GitHub (%SOURCE%) and come under %VENDOR%'s licence, saved next to them. Download them now?
+RestartTitle=RESTART
+RestartText=The files are in place. Restart the game now to use them? Your settings on this page are saved.
+Downloading=DOWNLOADING
+DownloadFailed=DOWNLOAD FAILED
+FilesMissing=FILES MISSING
+Upscaler=UPSCALER
+UpscalerAuto=AUTO
+UpscalerFSR=AMD FSR
+UpscalerDLSS=NVIDIA DLSS
+Quality=UPSCALE QUALITY
+QualityNative=NATIVE
+QualityQuality=QUALITY
+QualityBalanced=BALANCED
+QualityPerformance=PERFORMANCE
+QualityUltra=ULTRA PERFORMANCE
+Bounces=RAY BOUNCES
+Denoiser=RAY RECONSTRUCTION
+Relief=RELIEF
+Fog=VOLUMETRIC FOG
+Hdr=HDR
+LightLevel=TRACED LIGHT LEVEL
+Sharpness=SHARPNESS
+
 [FPSLimit]
 Label=FPS LIMIT
 RefreshRate=REFRESH RATE
@@ -76,3 +106,24 @@ InputDelay=INPUT DELAY
 
 [ControllerSensitivity]
 Label=JOYSTICK SENSITIVITY
+
+[Hdr]
+Label=HDR
+Peak=PEAK BRIGHTNESS
+Paper=SCENE BRIGHTNESS
+Ui=HUD BRIGHTNESS
+Highlights=HIGHLIGHTS
+Auto=AUTO
+Same=AS THE SCENE
+Off=OFF
+Nits=NITS
+StatusNoPathTracing=HDR WORKS WITH PATH TRACING ONLY.
+StatusFullScreen=HDR WORKS IN THE BORDERLESS OR WINDOWED DISPLAY MODE ONLY.
+StatusDisplay=HDR IS OFF FOR THIS DISPLAY IN WINDOWS' DISPLAY SETTINGS.
+StatusFailed=THE HDR OUTPUT FAILED; SEE THE LOG.
+Calibration=PEAK BRIGHTNESS: RAISE IT UNTIL THE SYMBOL IN THE BOX BELOW CAN NO LONGER BE SEEN.
+
+[EnhancedPages]
+General=GENERAL
+Graphics=GRAPHICS
+Hdr=HDR

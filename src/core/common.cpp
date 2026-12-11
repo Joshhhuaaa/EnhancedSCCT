@@ -15,6 +15,18 @@ void InitPaths()
         sAsiPath = sExePath;
 }
 
+std::filesystem::path GameIniPath()
+{
+    using GetDataFolderPath_t = bool(__cdecl*)(wchar_t* path);
+    auto pattern = hook::pattern("8B 44 24 04 6A 23 50 E8 ? ? ? ? 83 C4 08 C3 8B 44 24 04 6A 1C 50");
+    if (pattern.size() != 1)
+        return {};
+    wchar_t folder[MAX_PATH] = {};
+    if (!reinterpret_cast<GetDataFolderPath_t>(pattern.get_first(0))(folder))
+        return {};
+    return std::filesystem::path(folder) / "SplinterCell3.ini";
+}
+
 namespace
 {
     IMAGE_THUNK_DATA* FindIATEntry(uint8_t* base, const char* targetModule, const char* targetFunction)

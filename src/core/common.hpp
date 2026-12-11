@@ -7,6 +7,10 @@ inline std::filesystem::path sAsiPath;
 
 void InitPaths();
 
+// The SplinterCell3.ini the game loads: the one in its common AppData folder, not System\. Empty when the folder is
+// not found.
+std::filesystem::path GameIniPath();
+
 namespace Memory
 {
     void** FindIAT(HMODULE callerModule, const char* targetModule, const char* targetFunction);

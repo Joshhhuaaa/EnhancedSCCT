@@ -1,12 +1,16 @@
 #include "stdafx.h"
 #include "feature.hpp"
 #include "scct_addrs.h"
+#include "pathtracing/pt_device.hpp"
 #include <d3d9.h>
 
 // Reset the device in place so overlays can survive. If Reset fails,
 // fall back to releasing and recreating the device.
 //
 // Reset changes FPU precision, so restore it to keep the game clock accurate.
+//
+// When the GPU removed the device, recreating it fails too, and SetRes would then crash setting the render states of
+// no device: the game says so and closes instead.
 
 constexpr bool bDeviceReset = true;
 
@@ -37,13 +41,20 @@ namespace
             auto device = DeviceOf(ctx);
             spdlog::error("DeviceReset: Reset failed {:08X}, cooperative level {:08X}; the device is released and recreated",
                           static_cast<uint32_t>(ctx.eax), device ? static_cast<uint32_t>(device->TestCooperativeLevel()) : 0u);
+            pt::Device::ReportRemoval("the game's device reset");
         }
     }
 
     void SetStates(SafetyHookContext& ctx)
     {
         if (!DeviceOf(ctx))
-            spdlog::error("DeviceReset: SetRes has no device after recreating it, so setting its render states will crash");
+        {
+            // The game's thread: its cursor is hidden
+            while (ShowCursor(TRUE) < 0)
+            {
+            }
+            pt::Device::CloseLostDevice("SetRes, which has no device after recreating it");
+        }
     }
 }
 

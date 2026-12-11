@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "feature.hpp"
+#include "pathtracing/pathtracing.hpp"
 #include "scct_addrs.h"
 
 #include <d3d9.h>
@@ -396,6 +397,14 @@ namespace
             spdlog::info("HdrMsaa: HDR path not selected (tier {}, HDR {}, caps {}/{}), back buffer left at the game's {}x",
                 Field<int32_t>(renderDevice, ShaderTier), Field<uint8_t>(renderDevice, HdrEnabled),
                 Field<uint8_t>(renderDevice, HdrCapable), Field<uint8_t>(renderDevice, SeparateAlphaBlend), ctx.eax);
+            return;
+        }
+
+        if (PathTracing_Setting() && PathTracing_ForcesGameSettings())
+        {
+            ctx.eax = D3DMULTISAMPLE_NONE;
+            ctx.ecx = 0;
+            spdlog::info("HdrMsaa: bypassed while PathTracing is enabled (FSR/DLSS handles AA)");
             return;
         }
 

@@ -3,6 +3,7 @@
 #include "feature.hpp"
 #include "scct_globals.hpp"
 #include "show_hud.hpp"
+#include "pathtracing/pathtracing.hpp"
 
 #include <span>
 
@@ -11,6 +12,9 @@
 
 static Config::Value bShowHUD("HUD", "ShowHUD", true);
 static Config::Value bShowGoggleBorder("HUD", "ShowGoggleBorder", true);
+
+// coop_loading_ready.cpp: solo's loading hold keeps the loading page as the stack drew it
+void CoopLoadingReady_DrawPage();
 
 namespace
 {
@@ -174,11 +178,14 @@ namespace
 
     void __fastcall DrawStack_Hook(uint8_t* stack)
     {
+        // The frame before the HUD and menus draw on it, which the HDR output keeps them out of
+        PathTracing_HdrBeforeUi();
         const bool popObject = InPopObjectView();
         const bool showHUD = bShowHUD && !popObject;
         if (showHUD && bShowGoggleBorder)
         {
             g_drawStack.fastcall<void>(stack);
+            CoopLoadingReady_DrawPage();
             return;
         }
 
@@ -214,6 +221,7 @@ namespace
         }
 
         g_drawStack.fastcall<void>(stack);
+        CoopLoadingReady_DrawPage();
 
         for (auto child : hidden)
             At<uint8_t>(child, Element_Visible) |= 1;

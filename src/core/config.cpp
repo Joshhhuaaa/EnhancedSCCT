@@ -90,92 +90,131 @@ void Config::Read()
     }
 }
 
-bool Config::Write(const Setting& setting)
+namespace
 {
-    auto path = sAsiPath / (APP_NAME ".ini");
-
-    std::string text;
+    void SetIniValue(std::string& text, const Config::Setting& setting, const std::string& value)
     {
-        std::ifstream file(path, std::ios::binary);
-        if (!file)
+        auto same = [](std::string_view a, std::string_view b)
         {
-            spdlog::warn("Config: {} not found, [{}] {} not saved", path, setting.section, setting.key);
-            return false;
+            return a.size() == b.size() && std::equal(a.begin(), a.end(), b.begin(),
+                [](char x, char y) { return ::tolower(static_cast<uint8_t>(x)) == ::tolower(static_cast<uint8_t>(y)); });
+        };
+        auto trim = [](std::string_view s)
+        {
+            auto first = s.find_first_not_of(" \t");
+            return first == std::string_view::npos ? std::string_view() : s.substr(first, s.find_last_not_of(" \t") - first + 1);
+        };
+
+        size_t sectionBody = std::string::npos;
+        bool inSection = false;
+
+        for (size_t start = 0; start < text.size();)
+        {
+            size_t end = text.find('\n', start);
+            if (end == std::string::npos)
+                end = text.size();
+            size_t lineEnd = end > start && text[end - 1] == '\r' ? end - 1 : end;
+            std::string_view line(text.data() + start, lineEnd - start);
+            std::string_view body = trim(line);
+
+            if (body.starts_with('['))
+            {
+                inSection = body.find(']') != std::string_view::npos && same(trim(body.substr(1, body.find(']') - 1)), setting.section);
+                if (inSection)
+                    sectionBody = end == text.size() ? end : end + 1;
+            }
+            else if (inSection && !body.starts_with(';') && !body.starts_with("//"))
+            {
+                auto equals = line.find('=');
+                if (equals != std::string_view::npos && same(trim(line.substr(0, equals)), setting.key))
+                {
+                    auto comment = line.find("//", equals + 1);
+                    size_t valueEnd = comment == std::string_view::npos ? line.size() : comment;
+                    size_t valueStart = std::min(line.find_first_not_of(" \t", equals + 1), valueEnd);
+
+                    std::string replacement = value;
+                    if (comment != std::string_view::npos)
+                    {
+                        ptrdiff_t padding = static_cast<ptrdiff_t>(valueEnd - valueStart) - static_cast<ptrdiff_t>(value.size());
+                        replacement.append(static_cast<size_t>(std::max<ptrdiff_t>(padding, 1)), ' ');
+                    }
+
+                    text.replace(start + valueStart, valueEnd - valueStart, replacement);
+
+                    return;
+                }
+            }
+
+            start = end + 1;
         }
-        text.assign(std::istreambuf_iterator<char>(file), std::istreambuf_iterator<char>());
+
+        const char* newline = text.find("\r\n") == std::string::npos && text.find('\n') != std::string::npos ? "\n" : "\r\n";
+        size_t insertAt = sectionBody == std::string::npos ? text.size() : sectionBody;
+        std::string entry;
+        if (insertAt && text[insertAt - 1] != '\n')
+            entry += newline;
+        if (sectionBody == std::string::npos)
+            entry += std::format("[{}]{}", setting.section, newline);
+        entry += std::format("{} = {}{}", setting.key, value, newline);
+        text.insert(insertAt, entry);
     }
 
-    auto same = [](std::string_view a, std::string_view b)
+    bool SaveIniValue(const Config::Setting& setting)
     {
-        return a.size() == b.size() && std::equal(a.begin(), a.end(), b.begin(),
-            [](char x, char y) { return ::tolower(static_cast<uint8_t>(x)) == ::tolower(static_cast<uint8_t>(y)); });
-    };
-    auto trim = [](std::string_view s)
-    {
-        auto first = s.find_first_not_of(" \t");
-        return first == std::string_view::npos ? std::string_view() : s.substr(first, s.find_last_not_of(" \t") - first + 1);
-    };
-
-    const std::string value = setting.kind == Kind::String ? setting.text : Format(setting.value, setting.kind);
-    bool inSection = false;
-
-    for (size_t start = 0; start < text.size();)
-    {
-        size_t end = text.find('\n', start);
-        if (end == std::string::npos)
-            end = text.size();
-        size_t lineEnd = end > start && text[end - 1] == '\r' ? end - 1 : end;
-        std::string_view line(text.data() + start, lineEnd - start);
-        std::string_view body = trim(line);
-
-        if (body.starts_with('['))
+        const auto path = sAsiPath / (APP_NAME ".ini");
+        std::string text;
         {
-            inSection = body.find(']') != std::string_view::npos && same(trim(body.substr(1, body.find(']') - 1)), setting.section);
-        }
-        else if (inSection && !body.starts_with(';') && !body.starts_with("//"))
-        {
-            auto equals = line.find('=');
-            if (equals != std::string_view::npos && same(trim(line.substr(0, equals)), setting.key))
+            std::ifstream file(path, std::ios::binary | std::ios::ate);
+            const std::streamoff length = file.tellg();
+            if (length < 0 || static_cast<uint64_t>(length) > text.max_size())
             {
-                auto comment = line.find("//", equals + 1);
-                size_t valueEnd = comment == std::string_view::npos ? line.size() : comment;
-                size_t valueStart = std::min(line.find_first_not_of(" \t", equals + 1), valueEnd);
-
-                std::string replacement = value;
-                if (comment != std::string_view::npos)
-                {
-                    ptrdiff_t padding = static_cast<ptrdiff_t>(valueEnd - valueStart) - static_cast<ptrdiff_t>(value.size());
-                    replacement.append(static_cast<size_t>(std::max<ptrdiff_t>(padding, 1)), ' ');
-                }
-
-                text.replace(start + valueStart, valueEnd - valueStart, replacement);
-
-                auto temporary = path;
-                temporary += ".tmp";
-                {
-                    std::ofstream file(temporary, std::ios::binary | std::ios::trunc);
-                    file.write(text.data(), static_cast<std::streamsize>(text.size()));
-                    if (!file)
-                    {
-                        spdlog::error("Config: could not write {}", temporary);
-                        return false;
-                    }
-                }
-
-                if (!MoveFileExW(temporary.c_str(), path.c_str(), MOVEFILE_REPLACE_EXISTING))
-                {
-                    spdlog::error("Config: could not replace {} ({})", path, GetLastError());
-                    return false;
-                }
-
-                spdlog::info("Config: [{}] {} = {} saved", setting.section, setting.key, value);
-                return true;
+                spdlog::error("Config: could not read {}", path);
+                return false;
+            }
+            text.resize(static_cast<size_t>(length));
+            if (!file.seekg(0).read(text.data(), length))
+            {
+                spdlog::error("Config: incomplete read of {}", path);
+                return false;
             }
         }
 
-        start = end + 1;
+        const std::string value = setting.kind == Config::Kind::String ? setting.text : Format(setting.value, setting.kind);
+        SetIniValue(text, setting, value);
+        auto temporary = path;
+        temporary += ".tmp";
+        std::ofstream file(temporary, std::ios::binary | std::ios::trunc);
+        file.write(text.data(), static_cast<std::streamsize>(text.size()));
+        file.close();
+        if (!file)
+        {
+            spdlog::error("Config: could not write {}", temporary);
+            DeleteFileW(temporary.c_str());
+            return false;
+        }
+        if (!MoveFileExW(temporary.c_str(), path.c_str(), MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH))
+        {
+            spdlog::error("Config: could not replace {} ({})", path, GetLastError());
+            DeleteFileW(temporary.c_str());
+            return false;
+        }
+
+        spdlog::info("Config: [{}] {} = {} saved", setting.section, setting.key, value);
+        return true;
+    }
+}
+
+bool Config::Write(const Setting& setting)
+{
+    const std::unique_ptr<void, decltype(&CloseHandle)> mutex(
+        CreateMutexW(nullptr, FALSE, L"Local\\EnhancedSCCT.Config.Write"), CloseHandle);
+    const DWORD acquired = mutex ? WaitForSingleObject(mutex.get(), INFINITE) : WAIT_FAILED;
+    if (acquired != WAIT_OBJECT_0 && acquired != WAIT_ABANDONED)
+    {
+        spdlog::error("Config: could not lock the settings file ({})", GetLastError());
+        return false;
     }
 
-    spdlog::warn("Config: no {} line under [{}] in {}, not saved", setting.key, setting.section, path);
-    return false;
+    const std::unique_ptr<void, decltype(&ReleaseMutex)> ownership(mutex.get(), ReleaseMutex);
+    return SaveIniValue(setting);
 }

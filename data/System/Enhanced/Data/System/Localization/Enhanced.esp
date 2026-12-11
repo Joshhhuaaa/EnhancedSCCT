@@ -15,6 +15,36 @@ Label=DISTANCIA DE SOMBRA
 [SMAA]
 Label=SMAA
 
+[PathTracing]
+Label=PATH TRACING
+Restart=REINICIAR
+WarnTitle=EN DESARROLLO
+WarnText=El path tracing aún está en desarrollo. Algunas escenas pueden verse mal o ir lentas. ¿Activarlo de todos modos?
+DownloadTitle=DESCARGA
+DownloadText=El path tracing necesita los archivos de reescalado de %VENDOR% (unos %MB% MB). Se descargan de la versión oficial de %VENDOR% en GitHub (%SOURCE%) y están sujetos a la licencia de %VENDOR%, guardada junto a ellos. ¿Descargarlos ahora?
+RestartTitle=REINICIO
+RestartText=Los archivos están listos. ¿Reiniciar el juego ahora para usarlos? Los ajustes de esta página se guardan.
+Downloading=DESCARGANDO
+DownloadFailed=ERROR DE DESCARGA
+FilesMissing=FALTAN ARCHIVOS
+Upscaler=REESCALADO
+UpscalerAuto=AUTO
+UpscalerFSR=AMD FSR
+UpscalerDLSS=NVIDIA DLSS
+Quality=CALIDAD DE REESCALADO
+QualityNative=NATIVO
+QualityQuality=CALIDAD
+QualityBalanced=EQUILIBRADO
+QualityPerformance=RENDIMIENTO
+QualityUltra=ULTRA RENDIMIENTO
+Bounces=REBOTES DE RAYOS
+Denoiser=RAY RECONSTRUCTION
+Relief=RELIEVE
+Fog=NIEBLA VOLUMÉTRICA
+Hdr=HDR
+LightLevel=NIVEL DE LUZ TRAZADO
+Sharpness=NITIDEZ
+
 [FPSLimit]
 Label=LÍMITE DE FPS
 RefreshRate=FRECUENCIA DE REFRESCO
@@ -76,3 +106,24 @@ InputDelay=RETRASO DE ENTRADA
 
 [ControllerSensitivity]
 Label=SENSIBILIDAD DEL JOYSTICK
+
+[Hdr]
+Label=HDR
+Peak=BRILLO MÁXIMO
+Paper=BRILLO DE LA ESCENA
+Ui=BRILLO DEL HUD
+Highlights=LUCES ALTAS
+Auto=AUTO
+Same=COMO LA ESCENA
+Off=NO
+Nits=NITS
+StatusNoPathTracing=EL HDR SOLO FUNCIONA CON PATH TRACING.
+StatusFullScreen=EL HDR SOLO FUNCIONA EN MODO SIN BORDES O EN VENTANA.
+StatusDisplay=EL HDR ESTÁ DESACTIVADO PARA ESTA PANTALLA EN LA CONFIGURACIÓN DE PANTALLA DE WINDOWS.
+StatusFailed=LA SALIDA HDR HA FALLADO; CONSULTAR EL REGISTRO.
+Calibration=BRILLO MÁXIMO: SUBIRLO HASTA QUE EL SÍMBOLO DEL RECUADRO DE ABAJO DEJE DE VERSE.
+
+[EnhancedPages]
+General=GENERAL
+Graphics=GRÁFICOS
+Hdr=HDR

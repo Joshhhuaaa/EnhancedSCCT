@@ -15,6 +15,36 @@ Label=SCHATTENABSTAND
 [SMAA]
 Label=SMAA
 
+[PathTracing]
+Label=PATH TRACING
+Restart=NEUSTART
+WarnTitle=IN ARBEIT
+WarnText=Path Tracing ist noch in Arbeit. Manche Szenen können fehlerhaft aussehen oder langsam laufen. Trotzdem aktivieren?
+DownloadTitle=DOWNLOAD
+DownloadText=Path Tracing benötigt die Upscaler-Dateien von %VENDOR% (etwa %MB% MB). Sie werden aus dem offiziellen Release von %VENDOR% auf GitHub geladen (%SOURCE%) und stehen unter der Lizenz von %VENDOR%, die daneben gespeichert wird. Jetzt herunterladen?
+RestartTitle=NEUSTART
+RestartText=Die Dateien sind installiert. Das Spiel jetzt neu starten, um sie zu nutzen? Die Einstellungen dieser Seite werden gespeichert.
+Downloading=LÄDT
+DownloadFailed=DOWNLOAD FEHLGESCHLAGEN
+FilesMissing=DATEIEN FEHLEN
+Upscaler=UPSCALER
+UpscalerAuto=AUTOMATISCH
+UpscalerFSR=AMD FSR
+UpscalerDLSS=NVIDIA DLSS
+Quality=SKALIERUNGSQUALITÄT
+QualityNative=NATIV
+QualityQuality=QUALITÄT
+QualityBalanced=AUSGEWOGEN
+QualityPerformance=LEISTUNG
+QualityUltra=ULTRA-LEISTUNG
+Bounces=STRAHLENREFLEXIONEN
+Denoiser=RAY RECONSTRUCTION
+Relief=RELIEF
+Fog=VOLUMETRISCHER NEBEL
+Hdr=HDR
+LightLevel=LICHTPEGEL (PATH TRACING)
+Sharpness=SCHÄRFE
+
 [FPSLimit]
 Label=FPS-LIMIT
 RefreshRate=BILDWIEDERHOLRATE
@@ -76,3 +106,24 @@ InputDelay=EINGABEVERZÖGERUNG
 
 [ControllerSensitivity]
 Label=JOYSTICK-EMPFINDLICHKEIT
+
+[Hdr]
+Label=HDR
+Peak=SPITZENHELLIGKEIT
+Paper=SZENENHELLIGKEIT
+Ui=HUD-HELLIGKEIT
+Highlights=GLANZLICHTER
+Auto=AUTO
+Same=WIE DIE SZENE
+Off=AUS
+Nits=NITS
+StatusNoPathTracing=HDR GIBT ES NUR MIT PATH TRACING.
+StatusFullScreen=HDR NUR IM RAHMENLOSEN ODER FENSTERMODUS.
+StatusDisplay=HDR IST FÜR DIESEN BILDSCHIRM IN DEN WINDOWS-ANZEIGEEINSTELLUNGEN AUS.
+StatusFailed=DIE HDR-AUSGABE IST FEHLGESCHLAGEN; SIEHE LOG.
+Calibration=SPITZENHELLIGKEIT: ERHÖHEN, BIS DAS SYMBOL IM KASTEN DARUNTER NICHT MEHR ZU SEHEN IST.
+
+[EnhancedPages]
+General=ALLGEMEIN
+Graphics=GRAFIK
+Hdr=HDR

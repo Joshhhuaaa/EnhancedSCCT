@@ -4,6 +4,7 @@
 #include "feature.hpp"
 #include "scct_globals.hpp"
 
+// Page Up switches between the cheats ghost (fly through walls) and walk, as if typed in the console.
 // SCCT removed the Console object but kept the class, so it is created on the first tilde and toggled
 // with exec Type(). In co-op sessions, keys reaching interactions are lockstep-replayed on both machines,
 // so the console is disabled to avoid consuming simulation input.
@@ -30,6 +31,8 @@ namespace
     constexpr ptrdiff_t Engine_bRecordReplay       = 0xB8;
 
     constexpr uint8_t IK_Tilde  = 0xC0;
+    constexpr uint8_t IK_PageUp = 0x21;
+    constexpr ptrdiff_t Viewport_Actor = 0x30;   // the PlayerController
     constexpr uint8_t IST_Press = 1;
 
     // UObject vtable slot 4, the slot AddInteraction itself calls to raise its script event.
@@ -72,6 +75,35 @@ namespace
         vtable[UObject_ProcessEvent](object, function, nullptr, nullptr);
         return true;
     }
+
+    // Runs a console command as typed (Actor.ConsoleCommand(string Command) returns string, a native function)
+    void ConsoleCommand(void* actor, const wchar_t* command)
+    {
+        int32_t fname = 0;
+        g_fnameCtor(&fname, L"ConsoleCommand", 0);
+        auto function = fname ? g_findFunction(actor, fname, 0) : nullptr;
+        if (!function)
+        {
+            spdlog::error("ConsoleRestore: no ConsoleCommand on the player");
+            return;
+        }
+        const int32_t length = static_cast<int32_t>(std::wcslen(command)) + 1;
+        struct { FStringIn command; FStringIn result; } parms{ { command, length, length }, { nullptr, 0, 0 } };
+        auto vtable = *static_cast<ProcessEvent_t**>(actor);
+        vtable[UObject_ProcessEvent](actor, function, &parms, nullptr);
+        // Its output, as the console would print it ("Unrecognized command" when the game lacks the cheat)
+        auto narrow = [](const wchar_t* w, int32_t n)
+        {
+            std::string out;
+            for (int32_t i = 0; w && i < n && w[i]; ++i)
+                out += static_cast<char>(w[i] < 128 ? w[i] : '?');
+            return out;
+        };
+        spdlog::info("ConsoleRestore: {} -> \"{}\"", narrow(command, length), narrow(parms.result.Data, parms.result.ArrayNum));
+    }
+
+    // Page Up: ghost (fly through walls) and back to walking, for getting to places quickly while testing
+    bool g_ghost = false;
 
     void CreateConsole(void* imaster, void* viewport)
     {
@@ -134,6 +166,16 @@ namespace
             int result = g_masterProcessKeyEvent.unsafe_fastcall<int>(self, nullptr, key, action, delta, viewport);
             FlagsOf(console) |= active;
             return result;
+        }
+
+        if (static_cast<uint8_t>(key) == IK_PageUp && static_cast<uint8_t>(action) == IST_Press && viewport && !(console && (FlagsOf(console) & Interaction_bVisible)))
+        {
+            if (auto actor = FieldAt(viewport, Viewport_Actor))
+            {
+                g_ghost = !g_ghost;
+                ConsoleCommand(actor, g_ghost ? L"ghost" : L"walk");
+                return 1;
+            }
         }
 
         if (static_cast<uint8_t>(key) == IK_Tilde && static_cast<uint8_t>(action) == IST_Press && self && viewport)

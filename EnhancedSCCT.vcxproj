@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
@@ -36,7 +36,7 @@
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>stdafx.h</PrecompiledHeaderFile>
-      <AdditionalIncludeDirectories>$(ProjectDir)src;$(ProjectDir)src\core;$(ProjectDir)src\engine;$(ProjectDir)src\features;$(ProjectDir)external\injector\include;$(ProjectDir)external\injector\safetyhook\include;$(ProjectDir)external\injector\zydis;$(ProjectDir)external\hooking;$(ProjectDir)external\spdlog\include;$(ProjectDir)external\inipp;$(ProjectDir)external\SDL3\include;$(ProjectDir)external\opus\include;$(ProjectDir)external\miniupnpc\include;$(ProjectDir)external\steamworks\public;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)src;$(ProjectDir)src\core;$(ProjectDir)src\engine;$(ProjectDir)src\features;$(ProjectDir)src\features\pathtracing;$(ProjectDir)external\injector\include;$(ProjectDir)external\injector\safetyhook\include;$(ProjectDir)external\injector\zydis;$(ProjectDir)external\hooking;$(ProjectDir)external\spdlog\include;$(ProjectDir)external\inipp;$(ProjectDir)external\SDL3\include;$(ProjectDir)external\opus\include;$(ProjectDir)external\miniupnpc\include;$(ProjectDir)external\steamworks\public;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>WIN32;_WINDOWS;_USRDLL;MINIUPNP_STATICLIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <!-- Not _DEBUG: that switches the CRT headers to libcpmtd, which /MT can't satisfy -->
       <PreprocessorDefinitions Condition="'$(Configuration)'=='Debug'">ENHANCED_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -48,7 +48,7 @@
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalLibraryDirectories>$(ProjectDir)external\SDL3;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
-      <AdditionalDependencies>user32.lib;advapi32.lib;version.lib;bcrypt.lib;gdi32.lib;winmm.lib;imm32.lib;ole32.lib;oleaut32.lib;uuid.lib;setupapi.lib;shell32.lib;cfgmgr32.lib;ws2_32.lib;iphlpapi.lib;delayimp.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>user32.lib;advapi32.lib;version.lib;bcrypt.lib;gdi32.lib;winmm.lib;imm32.lib;ole32.lib;oleaut32.lib;uuid.lib;setupapi.lib;shell32.lib;cfgmgr32.lib;ws2_32.lib;iphlpapi.lib;delayimp.lib;winhttp.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <!-- SDL3-static.lib links GameInput.dll, which Windows 7 doesn't have, dllmain.cpp handles it missing -->
       <DelayLoadDLLs>GameInput.dll;%(DelayLoadDLLs)</DelayLoadDLLs>
     </Link>
@@ -63,6 +63,35 @@
     <ClCompile Include="src\core\logging.cpp" />
     <ClCompile Include="src\dllmain.cpp" />
     <ClCompile Include="src\engine\scct_globals.cpp" />
+    <ClCompile Include="src\engine\ue_reflect.cpp" />
+    <ClCompile Include="src\features\pathtracing\pt_frame.cpp" />
+    <ClCompile Include="src\features\pathtracing\pt_device.cpp" />
+    <ClCompile Include="src\features\pathtracing\pt_backend.cpp" />
+    <ClCompile Include="src\features\pathtracing\pt_backend_scene.cpp" />
+    <ClCompile Include="src\features\pathtracing\pt_material_textures.cpp" />
+    <ClCompile Include="src\features\pathtracing\pt_window_map.cpp" />
+    <ClCompile Include="src\features\pathtracing\pt_relief_map.cpp" />
+    <ClCompile Include="src\features\pathtracing\pt_loose_assets.cpp" />
+    <ClCompile Include="src\features\pathtracing\pt_loose_gltf.cpp" />
+    <ClCompile Include="src\features\pathtracing\pt_loose_image.cpp" />
+    <ClCompile Include="src\features\pathtracing\pt_backend_render.cpp" />
+    <ClCompile Include="src\features\pathtracing\pt_backend_timing.cpp" />
+    <ClCompile Include="src\features\pathtracing\pt_reconstruct_client.cpp" />
+    <ClCompile Include="src\features\pathtracing\pt_selftest.cpp" />
+    <ClCompile Include="src\features\pathtracing\pt_raster.cpp" />
+    <ClCompile Include="src\features\pathtracing\pt_capture.cpp" />
+    <ClCompile Include="src\features\pathtracing\pt_fog_survey.cpp" />
+    <ClCompile Include="src\features\pathtracing\pt_volume_fog.cpp" />
+    <ClCompile Include="src\features\pathtracing\pt_water.cpp" />
+    <ClCompile Include="src\features\pathtracing\pt_hdr_output.cpp" />
+    <ClCompile Include="src\features\pathtracing\pt_light_level.cpp" />
+    <ClCompile Include="src\features\pathtracing\pt_vg_bake.cpp" />
+    <ClCompile Include="src\features\pathtracing\pt_level_settings.cpp" />
+    <ClCompile Include="src\features\pathtracing\pt_runtime_files.cpp" />
+    <ClCompile Include="src\features\pathtracing\pt_material.cpp" />
+    <ClCompile Include="src\features\pathtracing\pt_material_overrides.cpp" />
+    <ClCompile Include="src\features\pathtracing\pt_lights.cpp" />
+    <ClCompile Include="src\features\pathtracing\pathtracing.cpp" />
     <ClCompile Include="src\features\bink_resolution.cpp" />
     <ClCompile Include="src\features\briefing_names.cpp" />
     <ClCompile Include="src\features\console_restore.cpp" />
@@ -93,6 +122,8 @@
     <ClCompile Include="src\features\steam_invites.cpp" />
     <ClCompile Include="src\features\ucc_launch.cpp" />
     <ClCompile Include="src\features\enhanced_settings.cpp" />
+    <ClCompile Include="src\features\enhanced_graphics.cpp" />
+    <ClCompile Include="src\features\enhanced_hdr.cpp" />
     <ClCompile Include="src\features\fast_mover_tick.cpp" />
     <ClCompile Include="src\features\focus_capture.cpp" />
     <ClCompile Include="src\features\fov.cpp" />
@@ -1135,6 +1166,27 @@
     <ClInclude Include="src\core\version.h" />
     <ClInclude Include="src\engine\scct_addrs.h" />
     <ClInclude Include="src\engine\scct_globals.hpp" />
+    <ClInclude Include="src\engine\ue_reflect.hpp" />
+    <ClInclude Include="src\features\pathtracing\pt_scene.hpp" />
+    <ClInclude Include="src\features\pathtracing\pt_fog_survey.hpp" />
+    <ClInclude Include="src\features\pathtracing\pt_volume_fog.hpp" />
+    <ClInclude Include="src\features\pathtracing\pt_water.hpp" />
+    <ClInclude Include="src\features\pathtracing\pt_hdr_output.hpp" />
+    <ClInclude Include="src\features\pathtracing\pt_light_level.hpp" />
+    <ClInclude Include="src\features\pathtracing\pt_hdr_shaders.h" />
+    <ClInclude Include="src\features\pathtracing\pt_vg.hpp" />
+    <ClInclude Include="src\features\pathtracing\pt_level_settings.hpp" />
+    <ClInclude Include="src\features\pathtracing\pt_loose_assets.hpp" />
+    <ClInclude Include="src\features\pathtracing\pt_loose_internal.hpp" />
+    <ClInclude Include="src\features\pathtracing\pt_material.hpp" />
+    <ClInclude Include="src\features\pathtracing\pt_raster.hpp" />
+    <ClInclude Include="src\features\pathtracing\pt_material_overrides.hpp" />
+    <ClInclude Include="src\features\pathtracing\pt_device.hpp" />
+    <ClInclude Include="src\features\pathtracing\pt_timing.hpp" />
+    <ClInclude Include="src\features\pathtracing\pt_backend_internal.hpp" />
+    <ClInclude Include="src\features\pathtracing\pt_reconstruct_ipc.hpp" />
+    <ClInclude Include="src\features\pathtracing\pt_shaders.h" />
+    <ClInclude Include="src\features\pathtracing\pathtracing.hpp" />
     <ClInclude Include="src\features\sdl_controller.hpp" />
     <ClInclude Include="src\features\smaa_shaders.h" />
     <ClInclude Include="src\features\smaa_textures.h" />

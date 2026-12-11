@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <Filter Include="core">
@@ -35,6 +35,93 @@
     </ClCompile>
     <ClCompile Include="src\engine\scct_globals.cpp">
       <Filter>engine</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\ue_reflect.cpp">
+      <Filter>engine</Filter>
+    </ClCompile>
+    <ClCompile Include="src\features\pathtracing\pt_frame.cpp">
+      <Filter>features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\features\pathtracing\pt_device.cpp">
+      <Filter>features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\features\pathtracing\pt_backend.cpp">
+      <Filter>features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\features\pathtracing\pt_backend_scene.cpp">
+      <Filter>features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\features\pathtracing\pt_material_textures.cpp">
+      <Filter>features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\features\pathtracing\pt_window_map.cpp">
+      <Filter>features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\features\pathtracing\pt_relief_map.cpp">
+      <Filter>features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\features\pathtracing\pt_loose_assets.cpp">
+      <Filter>features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\features\pathtracing\pt_loose_gltf.cpp">
+      <Filter>features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\features\pathtracing\pt_loose_image.cpp">
+      <Filter>features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\features\pathtracing\pt_backend_render.cpp">
+      <Filter>features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\features\pathtracing\pt_backend_timing.cpp">
+      <Filter>features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\features\pathtracing\pt_reconstruct_client.cpp">
+      <Filter>features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\features\pathtracing\pt_selftest.cpp">
+      <Filter>features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\features\pathtracing\pt_raster.cpp">
+      <Filter>features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\features\pathtracing\pt_capture.cpp">
+      <Filter>features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\features\pathtracing\pt_fog_survey.cpp">
+      <Filter>features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\features\pathtracing\pt_volume_fog.cpp">
+      <Filter>features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\features\pathtracing\pt_water.cpp">
+      <Filter>features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\features\pathtracing\pt_hdr_output.cpp">
+      <Filter>features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\features\pathtracing\pt_light_level.cpp">
+      <Filter>features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\features\pathtracing\pt_vg_bake.cpp">
+      <Filter>features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\features\pathtracing\pt_level_settings.cpp">
+      <Filter>features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\features\pathtracing\pt_runtime_files.cpp">
+      <Filter>features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\features\pathtracing\pt_material.cpp">
+      <Filter>features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\features\pathtracing\pt_material_overrides.cpp">
+      <Filter>features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\features\pathtracing\pt_lights.cpp">
+      <Filter>features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\features\pathtracing\pathtracing.cpp">
+      <Filter>features</Filter>
     </ClCompile>
     <ClCompile Include="src\features\console_restore.cpp">
       <Filter>features</Filter>
@@ -73,6 +160,12 @@
       <Filter>features</Filter>
     </ClCompile>
     <ClCompile Include="src\features\enhanced_settings.cpp">
+      <Filter>features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\features\enhanced_graphics.cpp">
+      <Filter>features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\features\enhanced_hdr.cpp">
       <Filter>features</Filter>
     </ClCompile>
     <ClCompile Include="src\features\focus_capture.cpp">
@@ -427,6 +520,69 @@
     </ClInclude>
     <ClInclude Include="src\engine\scct_globals.hpp">
       <Filter>engine</Filter>
+    </ClInclude>
+    <ClInclude Include="src\engine\ue_reflect.hpp">
+      <Filter>engine</Filter>
+    </ClInclude>
+    <ClInclude Include="src\features\pathtracing\pt_scene.hpp">
+      <Filter>features</Filter>
+    </ClInclude>
+    <ClInclude Include="src\features\pathtracing\pt_material.hpp">
+      <Filter>features</Filter>
+    </ClInclude>
+    <ClInclude Include="src\features\pathtracing\pt_fog_survey.hpp">
+      <Filter>features</Filter>
+    </ClInclude>
+    <ClInclude Include="src\features\pathtracing\pt_volume_fog.hpp">
+      <Filter>features</Filter>
+    </ClInclude>
+    <ClInclude Include="src\features\pathtracing\pt_water.hpp">
+      <Filter>features</Filter>
+    </ClInclude>
+    <ClInclude Include="src\features\pathtracing\pt_hdr_output.hpp">
+      <Filter>features</Filter>
+    </ClInclude>
+    <ClInclude Include="src\features\pathtracing\pt_light_level.hpp">
+      <Filter>features</Filter>
+    </ClInclude>
+    <ClInclude Include="src\features\pathtracing\pt_hdr_shaders.h">
+      <Filter>features</Filter>
+    </ClInclude>
+    <ClInclude Include="src\features\pathtracing\pt_vg.hpp">
+      <Filter>features</Filter>
+    </ClInclude>
+    <ClInclude Include="src\features\pathtracing\pt_level_settings.hpp">
+      <Filter>features</Filter>
+    </ClInclude>
+    <ClInclude Include="src\features\pathtracing\pt_loose_assets.hpp">
+      <Filter>features</Filter>
+    </ClInclude>
+    <ClInclude Include="src\features\pathtracing\pt_loose_internal.hpp">
+      <Filter>features</Filter>
+    </ClInclude>
+    <ClInclude Include="src\features\pathtracing\pt_raster.hpp">
+      <Filter>features</Filter>
+    </ClInclude>
+    <ClInclude Include="src\features\pathtracing\pt_material_overrides.hpp">
+      <Filter>features</Filter>
+    </ClInclude>
+    <ClInclude Include="src\features\pathtracing\pt_device.hpp">
+      <Filter>features</Filter>
+    </ClInclude>
+    <ClInclude Include="src\features\pathtracing\pt_timing.hpp">
+      <Filter>features</Filter>
+    </ClInclude>
+    <ClInclude Include="src\features\pathtracing\pt_backend_internal.hpp">
+      <Filter>features</Filter>
+    </ClInclude>
+    <ClInclude Include="src\features\pathtracing\pt_reconstruct_ipc.hpp">
+      <Filter>features</Filter>
+    </ClInclude>
+    <ClInclude Include="src\features\pathtracing\pt_shaders.h">
+      <Filter>features</Filter>
+    </ClInclude>
+    <ClInclude Include="src\features\pathtracing\pathtracing.hpp">
+      <Filter>features</Filter>
     </ClInclude>
     <ClInclude Include="src\features\sdl_controller.hpp">
       <Filter>features</Filter>

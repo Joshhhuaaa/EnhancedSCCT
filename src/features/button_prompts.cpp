@@ -3,6 +3,9 @@
 #include "scct_globals.hpp"
 #include "sdl_controller.hpp"
 #include "button_prompts.hpp"
+#include "advanced_page.hpp"
+#include "enhanced_graphics.hpp"
+#include "enhanced_hdr.hpp"
 #include "virtual_keyboard.hpp"
 #include "menu_cursor.hpp"
 
@@ -211,6 +214,10 @@ namespace
                                                Crc32("stroke9"), Crc32("stroke13"), Crc32("stroke15"), Crc32("stroke16") };
     constexpr uint32_t JoystickMouseOnly[] = { B_Exit, B_Back, Crc32("B_Save"), Crc32("B_Reset"), Crc32("stroke7"), Crc32("stroke8"),
                                                Crc32("stroke9"), Crc32("stroke13"), Crc32("stroke12"), Crc32("stroke16") };
+    // The Enhanced Graphics and HDR pages' bar has two buttons, with a divider between them
+    constexpr uint32_t EnhancedPagesMouseOnly[] = { B_Exit, B_Back, Crc32("B_Save"), Crc32("B_Reset"), Crc32("stroke7"), Crc32("stroke8"),
+                                                    Crc32("stroke9"), Crc32("stroke11"), Crc32("stroke12"), Crc32("stroke13"),
+                                                    Crc32("stroke_bar") };
     constexpr uint32_t PadFills[]          = { Crc32("padfill_left"), Crc32("padfill_right") };
 
     struct MovedRow
@@ -269,10 +276,14 @@ namespace
         { Crc32("Lst_Antialiasing"), Crc32("B_Antialiasing") }, { Crc32("Lst_Filtering"), Crc32("B_TextureFiltering") },
         { Crc32("Lst_Shadow"), Crc32("B_ShadowResolution") },   { Crc32("Lst_ShadowDistance"), Crc32("B_ShadowDistance") },
         { Crc32("Lst_joysticks"), Crc32("B_CurrentJoystick") }, { Crc32("Lst_Microphone"), Crc32("B_Microphone") },
+        { Crc32("Lst_PTUpscaler"), Crc32("B_PTUpscaler") },     { Crc32("Lst_PTQuality"), Crc32("B_PTQuality") },
+        { Crc32("Lst_PTBounces"), Crc32("B_PTBounces") },       { Crc32("Lst_PTSharpness"), Crc32("B_PTSharpness") },
+        { Crc32("Lst_HdrPeak"), Crc32("B_HdrPeak") },           { Crc32("Lst_HdrPaper"), Crc32("B_HdrPaper") },
+        { Crc32("Lst_HdrUi"), Crc32("B_HdrUi") },               { Crc32("Lst_HdrHighlights"), Crc32("B_HdrHighlights") },
     };
 
     // A page's invisible fullscreen button, shown while one of its dropdowns is open; a click on it closes the dropdown
-    constexpr uint32_t CatchAlls[] = { Crc32("B_EmptyCatchAllButton"), Crc32("B_VoiceCatchAll") };
+    constexpr uint32_t CatchAlls[] = { Crc32("B_EmptyCatchAllButton"), Crc32("B_VoiceCatchAll"), Crc32("B_PTCatchAll") };
 
     // Lists whose ends lead somewhere the pad still needs; every other menu list wraps around while the pad is in use
     constexpr uint32_t NoWrapPages[] = { P_MenuRoomCreateLan, P_ManageGame, Crc32("P_Controls_keyboard"), Crc32("P_Controls_joystick"),
@@ -303,7 +314,8 @@ namespace
 
     constexpr size_t MaxMouseOnly = std::max({ std::size(MapMouseOnly), std::size(StatisticsMouseOnly), std::size(LobbyMouseOnly),
                                                std::size(SaveMouseOnly),
-                                               std::size(DisplayMouseOnly), std::size(KeyboardMouseOnly), std::size(JoystickMouseOnly) });
+                                               std::size(DisplayMouseOnly), std::size(KeyboardMouseOnly), std::size(JoystickMouseOnly),
+                                               std::size(EnhancedPagesMouseOnly) });
 
     // Online account pages: LB / RB go to the previous / next tab
     constexpr uint32_t B_LoginTab = Crc32("B_LoginTab"), B_CreateAccountTab = Crc32("B_CreateAccountTab"),
@@ -380,13 +392,15 @@ namespace
         { "P_DisplaySettings",   SelectBack, nullptr, DisplayMouseOnly, PadFills, "S_brightness", DisplayPresses },
         { "P_DisplayAdvanced",   L"A,Common_A", nullptr, DisplayMouseOnly, PadFills, "B_Shader", AdvancedPresses },
         { "P_SoundSettings",     SelectBack, nullptr, SettingsMouseOnly, {}, "B_OriginalVoices", SoundsPresses },
-        { "P_EnhancedSettings",  SelectBack, nullptr, SettingsMouseOnly, {}, "B_SkipIntro", EnhancedPresses },
+        { "P_EnhancedSettings",  SelectBack, nullptr, DisplayMouseOnly, PadFills, "B_SkipIntro", EnhancedPresses },
         { "P_Controls_keyboard", SelectBack, nullptr, KeyboardMouseOnly, PadFills, "Lst_ControlItemA", ControlsPresses },
         { "P_Controls_joystick", L"A,Common_A", nullptr, JoystickMouseOnly, PadFills, "Lst_JoystickBindings", JoystickPresses },
         { "P_LobbyLan",          nullptr,    nullptr, LobbyMouseOnly, {}, {}, LobbyPresses },
         { "P_ShaderAdvanced",    SelectBack, nullptr, AcceptMouseOnly, {}, "B_HDR_Rendering", AcceptPresses },
         { "P_VirtualKeyboard",   nullptr,    L"RT,VKeyboard_Space", {}, {}, "B_Accept" },
         { "P_VoiceOptions",      SelectBack, nullptr, AcceptMouseOnly, {}, "B_Microphone", AcceptPresses },
+        { "P_EnhancedGraphics",  SelectBack, nullptr, EnhancedPagesMouseOnly, PadFills, "B_PathTracing", EnhancedPresses },
+        { "P_EnhancedHdr",       SelectBack, nullptr, EnhancedPagesMouseOnly, PadFills, "B_HdrOutput", EnhancedPresses },
         { "P_Login",             SelectBack, nullptr, MenuMouseOnly, {}, "L_LoginEnter", LoginPresses },
         { "P_CreateAccount",     SelectBack, nullptr, MenuMouseOnly, {}, "L_LoginEnter", CreatePresses },
         { "P_ManageAccount",     SelectBack, nullptr, MenuMouseOnly, {}, "L_UserNameEnter", ManagePresses },
@@ -1057,6 +1071,12 @@ namespace
         MenuCursor_Tick(menus);
 
         const uint32_t topPageId = top ? Field<uint32_t>(top, Page_Id) : 0;
+        if (topPageId == P_ShaderAdvanced)
+            AdvancedPage_ShaderOptionsShown(top);
+        if (topPageId == EnhancedGraphics_PageId())
+            EnhancedGraphics_Shown(top);
+        if (topPageId == EnhancedHdr_PageId())
+            EnhancedHdr_Shown(top);
         if (topPageId == P_MsgBox_Training || topPageId == P_MsgBox_Training2)
             TrainingFooter(menus, SDLController_InUse());
 

@@ -15,6 +15,36 @@ Label=DISTANCE DE L'OMBRE
 [SMAA]
 Label=SMAA
 
+[PathTracing]
+Label=PATH TRACING
+Restart=REDÉMARRER
+WarnTitle=EN DÉVELOPPEMENT
+WarnText=Le path tracing est encore en développement. Certaines scènes peuvent mal s'afficher ou être lentes. L'activer quand même ?
+DownloadTitle=TÉLÉCHARGEMENT
+DownloadText=Le path tracing a besoin des fichiers d'upscaling de %VENDOR% (environ %MB% Mo). Ils sont téléchargés depuis la version officielle de %VENDOR% sur GitHub (%SOURCE%) et sont soumis à la licence de %VENDOR%, enregistrée à côté. Les télécharger maintenant ?
+RestartTitle=REDÉMARRAGE
+RestartText=Les fichiers sont en place. Redémarrer le jeu maintenant pour les utiliser ? Les réglages de cette page sont enregistrés.
+Downloading=TÉLÉCHARGEMENT
+DownloadFailed=ÉCHEC DU TÉLÉCHARGEMENT
+FilesMissing=FICHIERS MANQUANTS
+Upscaler=MISE À L'ÉCHELLE
+UpscalerAuto=AUTO
+UpscalerFSR=AMD FSR
+UpscalerDLSS=NVIDIA DLSS
+Quality=QUALITÉ D'ÉCHELLE
+QualityNative=NATIF
+QualityQuality=QUALITÉ
+QualityBalanced=ÉQUILIBRÉ
+QualityPerformance=PERFORMANCES
+QualityUltra=ULTRA PERFORMANCES
+Bounces=REBONDS DE RAYONS
+Denoiser=RAY RECONSTRUCTION
+Relief=RELIEF
+Fog=BROUILLARD VOLUMÉTRIQUE
+Hdr=HDR
+LightLevel=NIVEAU DE LUMIÈRE TRACÉ
+Sharpness=NETTETÉ
+
 [FPSLimit]
 Label=LIMITE DE FPS
 RefreshRate=TAUX DE RAFRAÎCHISSEMENT
@@ -76,3 +106,24 @@ InputDelay=DÉLAI D'ENTRÉE
 
 [ControllerSensitivity]
 Label=SENSIBILITE DU JOYSTICK
+
+[Hdr]
+Label=HDR
+Peak=LUMINOSITÉ MAXIMALE
+Paper=LUMINOSITÉ DE LA SCÈNE
+Ui=LUMINOSITÉ DU HUD
+Highlights=HAUTES LUMIÈRES
+Auto=AUTO
+Same=COMME LA SCÈNE
+Off=NON
+Nits=NITS
+StatusNoPathTracing=LE HDR NE FONCTIONNE QU'AVEC LE PATH TRACING.
+StatusFullScreen=LE HDR NE FONCTIONNE QU'EN MODE SANS BORDURE OU FENÊTRÉ.
+StatusDisplay=LE HDR EST DÉSACTIVÉ POUR CET ÉCRAN DANS LES PARAMÈTRES D'AFFICHAGE DE WINDOWS.
+StatusFailed=LA SORTIE HDR A ÉCHOUÉ ; VOIR LE JOURNAL.
+Calibration=LUMINOSITÉ MAXIMALE : L'AUGMENTER JUSQU'À CE QUE LE SYMBOLE DU CADRE CI-DESSOUS NE SOIT PLUS VISIBLE.
+
+[EnhancedPages]
+General=GÉNÉRAL
+Graphics=GRAPHISMES
+Hdr=HDR

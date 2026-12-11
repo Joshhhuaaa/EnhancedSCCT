@@ -9,8 +9,6 @@
 
 constexpr bool bFirstBootResolution = true;
 
-using GetDataFolderPath_t = bool(__cdecl*)(wchar_t* path);
-
 FEATURE(PreInit, FirstBootResolution)
 {
     if (!bFirstBootResolution)
@@ -20,21 +18,12 @@ FEATURE(PreInit, FirstBootResolution)
     if (std::filesystem::exists(marker))
         return;
 
-    auto pattern = hook::pattern("8B 44 24 04 6A 23 50 E8 ? ? ? ? 83 C4 08 C3 8B 44 24 04 6A 1C 50");
-    if (pattern.size() != 1)
+    const auto ini = GameIniPath();
+    if (ini.empty())
     {
-        spdlog::error("FirstBootResolution: pattern not found, not installed");
+        spdlog::error("FirstBootResolution: the game's data folder was not found, not installed");
         return;
     }
-
-    wchar_t folder[MAX_PATH] = {};
-    if (!reinterpret_cast<GetDataFolderPath_t>(pattern.get_first(0))(folder))
-    {
-        spdlog::error("FirstBootResolution: the game's data folder was not found");
-        return;
-    }
-
-    const auto ini = std::filesystem::path(folder) / "SplinterCell3.ini";
     if (!std::filesystem::exists(ini))
         return;
 

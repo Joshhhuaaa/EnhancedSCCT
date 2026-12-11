@@ -168,6 +168,32 @@ namespace
         return key == IK_RightMouse ? IK_Escape : key;
     }
 
+    void TraceMenuClick(void* interaction, uint8_t* page)
+    {
+        static const bool enabled = [] {
+            wchar_t value[2]{};
+            return GetEnvironmentVariableW(L"ENHANCEDSCCT_TRACE_MENU_CLICKS", value, 2) == 1 && value[0] == L'1';
+        }();
+        if (!enabled || !page)
+            return;
+
+        const auto id = *reinterpret_cast<uint32_t*>(page + Page_Id);
+        if (id != Crc32("P_Briefing") && id != Crc32("P_LoadOut"))
+            return;
+
+        const auto context = Context(interaction);
+        if (!context)
+            return;
+
+        // The Magma press handler reads this packed cursor from its input context before dispatching the click.
+        int16_t position[2]{};
+        std::memcpy(position, context + 0x16, sizeof(position));
+        const auto hovered = *reinterpret_cast<uint8_t**>(page + 0x28);
+        const auto child = hovered ? *reinterpret_cast<uint32_t*>(hovered + 0x04) : 0u;
+        spdlog::info("MenuClick: {} left at ({}, {}), hovered {:08X}", id == Crc32("P_Briefing") ? "P_Briefing" : "P_LoadOut",
+            position[0], position[1], child);
+    }
+
     int __fastcall PressState_Hook(void* self, void*, int key, float delta)
     {
         if (IsHudClick(self, key))
@@ -177,6 +203,8 @@ namespace
             s_heldFor[key] = s_nextRepeat[key] = 0.0f;
 
         auto top = TopPage(self);
+        if (key == IK_LeftMouse)
+            TraceMenuClick(self, top);
         if (VirtualKeyboard_Key(self, top, key))
         {
             s_swallowRelease[key] = true;

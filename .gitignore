@@ -383,3 +383,7 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+# Local SDK downloads and tool output, not part of the build
+external/fidelityfx/
+external/streamline/
+.aislop/

@@ -19,6 +19,12 @@ The latest version of Enhanced SCCT can be found in the [Releases](https://githu
 - After downloading Enhanced SCCT, extract the contents to your Splinter Cell: Chaos Theory directory and overwrite all existing files when prompted.
 - You can adjust additional settings in the Enhanced tab within the in-game settings, or in `EnhancedSCCT.ini` located in the `System/plugins` folder.
 
+### Experimental DX12 path tracing
+
+Open **Settings → Display → Advanced**, enable **Path Tracing**, apply the change, and restart the game. The option requires Windows 10 or later, D3D9On12 and a compatible DXR 1.1 GPU. EnhancedSCCT checks the adapter when it opens the settings page. The default renderer is Direct3D 9.
+
+The DX12 renderer traces direct lighting, shadows, diffuse bounces and glossy reflections on supported opaque and alpha-tested geometry. It captures the current pose of characters using the game's retail skinning shaders. Supported SM3 basic materials use their authored normal and specular maps. Directly visible surfaces take their colour, normal maps, specular and reflection strength from the game's own shaders, and spotlights cast the textures the game projects for them. Water and glass are traced: they reflect and refract the traced scene, lit as the game's own glass shaders light them. Fog is the game's own distance fog, and the scene's lights shine through it, with shadows. The game draws menus, HUD elements and the other translucent effects. Set `PathTracingNativeWaterGlass = 1` to have the game draw water and glass instead, or `PathTracingRasterAlbedo = 0` to use the traced materials for opaque surfaces. Adjust `PathTracingBounces` (0–4), `PathTracingSamples` (1–8) or `PathTracingDenoiser` (0 or 1) under `[Graphics]` in `System/plugins/EnhancedSCCT.ini`. For a split view of the native and traced images, set `PathTracingDebugView = 5`.
+
 > [!NOTE]
 > Your original saves will not be deleted, but they will appear as missing. Enhanced intentionally hides them because they aren't compatible with this version.
 

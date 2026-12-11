@@ -2,6 +2,8 @@
 #include "config.hpp"
 #include "feature.hpp"
 #include "smaa.hpp"
+#include "pathtracing/pathtracing.hpp"
+#include "pathtracing/pt_scene.hpp"
 
 #include <d3d9.h>
 
@@ -13,6 +15,9 @@
 // Installed regardless of the setting so SMAA can be toggled at runtime.
 
 static Config::Value bSmaa("Graphics", "SMAA", false);
+
+// coop_loading_ready.cpp: its default-pool picture of the loading page
+void CoopLoadingReady_OnDeviceReset();
 
 namespace
 {
@@ -296,7 +301,8 @@ namespace
     void __fastcall Present(uint8_t* self, void*, void* viewport, int forcePresent)
     {
         auto device = *reinterpret_cast<IDirect3DDevice9**>(self + Direct3DDevice);
-        if (enabled && device && !unsupported)
+        // Path tracing's upscaler antialiases its image; the setting is kept for the game without it
+        if (enabled && device && !unsupported && !PathTracing_Enabled())
             Apply(device);
 
         shPresent.thiscall<void>(self, viewport, forcePresent);
@@ -307,12 +313,20 @@ namespace
     void __fastcall ResetDevice(uint8_t* self, void*, void* presentParameters)
     {
         ReleaseAll();
+        CoopLoadingReady_OnDeviceReset();
+        PathTracing_HdrDeviceReset();
+        pt::Capture::EndFrame();
+        pt::Backend::OnDeviceReset();
         shReset.thiscall<void>(self, presentParameters);
     }
 
     void __fastcall ReleaseDevice(uint8_t* self, void*)
     {
         ReleaseAll();
+        CoopLoadingReady_OnDeviceReset();
+        PathTracing_HdrDeviceReset();
+        pt::Capture::EndFrame();
+        pt::Backend::OnDeviceRelease();
         shRelease.thiscall<void>(self);
     }
 }

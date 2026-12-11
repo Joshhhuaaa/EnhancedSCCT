@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "feature.hpp"
+#include "pathtracing/pathtracing.hpp"
 
 #include <cstring>
 #include <d3d9.h>
@@ -801,7 +802,7 @@ namespace
 
     // Before the final draw: our bloom in place of the stock one, with only the half-pixel offset since it has no drift.
     // With tone mapping, stage 5 holds this frame's exposure.
-    void HdrFinal_Hook(SafetyHookContext& ctx)
+    void ReplaceHdrBloom(SafetyHookContext& ctx)
     {
         if (!g_hdr.ready)
             return;
@@ -828,6 +829,20 @@ namespace
         Field<IDirect3DBaseTexture9*>(renderDevice, TextureBindings + 4) = g_hdrBloom;
         const float transform[4] = { 1.0f, -1.0f, 0.5f / w, 1.0f + 0.5f / h };
         device->SetVertexShaderConstantF(103, transform, 1);
+    }
+
+    // The final draw makes the frame as the scene times the exposure (stage 5, with tone mapping) plus the bloom (stage
+    // 1); the HDR output rebuilds what the back buffer clips of it
+    void HdrFinal_Hook(SafetyHookContext& ctx)
+    {
+        ReplaceHdrBloom(ctx);
+        uint8_t* renderDevice = Field<uint8_t*>(reinterpret_cast<uint8_t*>(ctx.esi), RenderDevice);
+        if (!renderDevice)
+            return;
+        IDirect3DBaseTexture9* exposure = Field<uint8_t>(renderDevice, ToneMapping)
+            ? Field<IDirect3DBaseTexture9*>(renderDevice, TextureBindings + 4 * 5) : nullptr;
+        PathTracing_HdrFinalInputs(exposure, Field<IDirect3DBaseTexture9*>(renderDevice, TextureBindings + 4),
+            Field<IDirect3DBaseTexture9*>(renderDevice, TextureBindings));
     }
 
     uint8_t* BranchTarget(uint8_t* call)
