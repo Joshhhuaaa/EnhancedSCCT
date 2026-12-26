@@ -12,7 +12,7 @@ namespace
 {
 
     constexpr size_t Slot_OnEvent    = 3;
-    constexpr size_t Slot_Initialise = 13;
+    constexpr size_t Slot_Initialize = 13;
     constexpr size_t Slot_Localize   = 18;
     constexpr size_t Slot_Apply      = 20;
     constexpr size_t Slot_Refresh    = 21;
@@ -22,7 +22,7 @@ namespace
     // Display settings handler
     constexpr ptrdiff_t Handler_Menus       = 0x14;
     constexpr ptrdiff_t Handler_Page        = 0x38;
-    constexpr ptrdiff_t Handler_Initialised = 0x3C;   // bool
+    constexpr ptrdiff_t Handler_Initialized = 0x3C;   // bool
     constexpr ptrdiff_t Handler_Modified    = 0x40;   // bool
     constexpr ptrdiff_t Handler_PendingX    = 0x44;   // resolution picked in the list
     constexpr ptrdiff_t Handler_PendingY    = 0x48;
@@ -84,7 +84,7 @@ namespace
     constexpr int32_t DefaultFps  = 60;   // default in EnhancedSCCT.ini
 
     using OnEvent_t      = bool(__thiscall*)(void* self, void* event);
-    using Initialise_t   = bool(__thiscall*)(void* self, void* package);
+    using Initialize_t   = bool(__thiscall*)(void* self, void* package);
     using Action_t       = void(__thiscall*)(void* self);
     using FindChild_t    = uint8_t*(__thiscall*)(void* page, uint32_t id);
     using SetFocus_t     = void(__thiscall*)(void* page, void* child);
@@ -317,11 +317,11 @@ namespace
         return Original<OnEvent_t>(Slot_OnEvent)(self, event);
     }
 
-    bool __fastcall Initialise(uint8_t* self, void*, void* package)
+    bool __fastcall Initialize(uint8_t* self, void*, void* package)
     {
-        const bool wasInitialised = Field<bool>(self, Handler_Initialised);
-        const bool ok = Original<Initialise_t>(Slot_Initialise)(self, package);
-        if (!ok || wasInitialised)
+        const bool wasInitialized = Field<bool>(self, Handler_Initialized);
+        const bool ok = Original<Initialize_t>(Slot_Initialize)(self, package);
+        if (!ok || wasInitialized)
             return ok;
 
         if (auto fpsList = Element(FindChild(self, Lst_FPSLimit)))
@@ -434,7 +434,7 @@ FEATURE(PreInit, DisplayPage)
 
     const Patch patches[] = {
         { Slot_OnEvent,    reinterpret_cast<void*>(&OnEvent) },
-        { Slot_Initialise, reinterpret_cast<void*>(&Initialise) },
+        { Slot_Initialize, reinterpret_cast<void*>(&Initialize) },
         { Slot_Localize,   reinterpret_cast<void*>(&Localize) },
         { Slot_Apply,      reinterpret_cast<void*>(&Apply) },
         { Slot_Refresh,    reinterpret_cast<void*>(&Refresh) },

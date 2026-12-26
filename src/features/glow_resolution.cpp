@@ -338,7 +338,7 @@ namespace
         float uv[4][2];
     };
 
-    // Pre-transformed quad; pixel centres sample the matching uv point, each set moved by its tap offset
+    // Pre-transformed quad; pixel centers sample the matching uv point, each set moved by its tap offset
     void DrawQuad(IDirect3DDevice9* device, float x, float y, float w, float h,
         float u0, float v0, float u1, float v1, const float (&taps)[4][2])
     {

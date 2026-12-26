@@ -3,6 +3,7 @@
 #include "feature.hpp"
 #include "scct_globals.hpp"
 
+#include <atomic>
 #include <hidusage.h>
 
 static constexpr bool bRawInput = true;
@@ -50,9 +51,17 @@ namespace
     HWND    hGameWindow = nullptr;
     void*   gViewport   = nullptr;
 
-    bool    bLegacyOff = false;
-    int32_t deltaX     = 0;
-    int32_t deltaY     = 0;
+    std::atomic<HWND>    hInputWindow = nullptr;
+    std::atomic<bool>    bLegacyOff   = false;
+    std::atomic<int32_t> deltaX       = 0;
+    std::atomic<int32_t> deltaY       = 0;
+
+    constexpr UINT WM_REREGISTER = WM_APP + 1;
+
+    // Buttons and the wheel arrive on the input thread, CauseInputEvent has to run on the game thread
+    struct PendingEvent { int Key; int Action; float Delta; bool bButton; };
+    std::mutex                pendingLock;
+    std::vector<PendingEvent> pendingEvents;
 
     template <typename T>
     T& At(void* object, ptrdiff_t offset)
@@ -76,6 +85,7 @@ namespace
         }
     }
 
+    // Runs on the input thread, which owns the target window
     void RegisterRawInput(HWND hWnd, bool bNoLegacy)
     {
         RAWINPUTDEVICE rid{};
@@ -88,18 +98,30 @@ namespace
             spdlog::error("RawInput: RegisterRawInputDevices failed, GetLastError {}", GetLastError());
     }
 
+    void RequestRegister()
+    {
+        if (HWND hWnd = hInputWindow)
+            PostMessageW(hWnd, WM_REREGISTER, 0, 0);
+    }
+
     void SetRawMode(bool bRaw)
     {
         bLegacyOff = bRaw;
         deltaX = deltaY = 0;
-        RegisterRawInput(hGameWindow, bRaw);
+        RequestRegister();
         spdlog::info("RawInput: {}", bRaw ? "raw mouse on, legacy messages off" : "raw mouse off, the game's own mouse path");
     }
 
-    LRESULT CALLBACK RawInputWndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
+    void Queue(int key, int action, float delta, bool bButton)
+    {
+        std::lock_guard<std::mutex> lock(pendingLock);
+        pendingEvents.push_back({ key, action, delta, bButton });
+    }
+
+    LRESULT CALLBACK RawInputSinkProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
     {
         // RIM_INPUTSINK is input that went to another window, before the next frame turns raw mode off
-        if (msg == WM_INPUT && GET_RAWINPUT_CODE_WPARAM(wParam) == RIM_INPUT && bLegacyOff && gViewport)
+        if (msg == WM_INPUT && GET_RAWINPUT_CODE_WPARAM(wParam) == RIM_INPUT && bLegacyOff)
         {
             RAWINPUT raw{};
             UINT size = sizeof(raw);
@@ -118,25 +140,56 @@ namespace
                 for (auto& button : MouseButtons)
                 {
                     if (flags & (button.Down | button.Up))
-                    {
-                        bool bDown = (flags & button.Down) != 0;
-                        CauseInputEvent(gViewport, button.Key, bDown ? IST_Press : IST_Release, 1.0f);
-                        SetButtonState(button.Key, bDown);
-                    }
+                        Queue(button.Key, (flags & button.Down) ? IST_Press : IST_Release, 1.0f, true);
                 }
 
                 auto wheel = static_cast<SHORT>(raw.data.mouse.usButtonData);
                 if ((flags & RI_MOUSE_WHEEL) && wheel)
                 {
                     int key = wheel > 0 ? IK_MouseWheelUp : IK_MouseWheelDown;
-                    CauseInputEvent(gViewport, IK_MouseW, IST_Axis, static_cast<float>(wheel));
-                    CauseInputEvent(gViewport, key, IST_Press, 1.0f);
-                    CauseInputEvent(gViewport, key, IST_Release, 1.0f);
+                    Queue(IK_MouseW, IST_Axis, static_cast<float>(wheel), false);
+                    Queue(key, IST_Press, 1.0f, false);
+                    Queue(key, IST_Release, 1.0f, false);
                 }
             }
         }
+        else if (msg == WM_REREGISTER)
+        {
+            RegisterRawInput(hWnd, bLegacyOff);
+        }
+        return DefWindowProcW(hWnd, msg, wParam, lParam);
+    }
+
+    // Every mouse report is its own WM_INPUT; at 8000 Hz dispatching them on the game thread costs frames
+    DWORD WINAPI RawInputThread(LPVOID)
+    {
+        WNDCLASSEXW wc{ sizeof(wc) };
+        wc.lpfnWndProc   = &RawInputSinkProc;
+        wc.hInstance     = GetModuleHandleW(nullptr);
+        wc.lpszClassName = L"EnhancedSCCTRawInput";
+        HWND hWnd = RegisterClassExW(&wc)
+            ? CreateWindowExW(0, wc.lpszClassName, nullptr, 0, 0, 0, 0, 0, HWND_MESSAGE, nullptr, wc.hInstance, nullptr)
+            : nullptr;
+        if (!hWnd)
+        {
+            spdlog::error("RawInput: input window creation failed, GetLastError {}", GetLastError());
+            return 0;
+        }
+
+        hInputWindow = hWnd;
+        RegisterRawInput(hWnd, bLegacyOff);
+        spdlog::info("RawInput: input thread running");
+
+        MSG m;
+        while (GetMessageW(&m, nullptr, 0, 0) > 0)
+            DispatchMessageW(&m);
+        return 0;
+    }
+
+    LRESULT CALLBACK RawInputWndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
+    {
         // A system menu runs its own modal loop, so UpdateInput cannot hand the mouse back to it
-        else if (msg == WM_ENTERMENULOOP && bLegacyOff)
+        if (msg == WM_ENTERMENULOOP && bLegacyOff)
         {
             SetRawMode(false);
         }
@@ -156,7 +209,19 @@ namespace
         gameWndProc = reinterpret_cast<WNDPROC>(SetWindowLongPtrW(hWnd, GWLP_WNDPROC, reinterpret_cast<LONG_PTR>(RawInputWndProc)));
 
         bLegacyOff = false;
-        RegisterRawInput(hWnd, false);
+        static bool bThreadStarted = false;
+        if (!std::exchange(bThreadStarted, true))
+        {
+            HANDLE thread = CreateThread(nullptr, 0, RawInputThread, nullptr, 0, nullptr);
+            if (thread)
+                CloseHandle(thread);
+            else
+                spdlog::error("RawInput: input thread failed to start, GetLastError {}", GetLastError());
+        }
+        else
+        {
+            RequestRegister();
+        }
         spdlog::info("RawInput: attached to hwnd {:#x}", reinterpret_cast<uintptr_t>(hWnd));
     }
 
@@ -191,6 +256,18 @@ namespace
         if (bRaw != bLegacyOff)
             SetRawMode(bRaw);
 
+        std::vector<PendingEvent> events;
+        {
+            std::lock_guard<std::mutex> lock(pendingLock);
+            events.swap(pendingEvents);
+        }
+        for (auto& event : events)
+        {
+            CauseInputEvent(self, event.Key, event.Action, event.Delta);
+            if (event.bButton)
+                SetButtonState(event.Key, event.Action == IST_Press);
+        }
+
         UpdateInput(self, reset);
 
         if (!bLegacyOff)
@@ -199,23 +276,23 @@ namespace
         // Keep the cursor centered on the game's monitor
         RECT client{};
         GetClientRect(hWnd, &client);
-        POINT centre{ (client.left + client.right) / 2, (client.top + client.bottom) / 2 };
-        ClientToScreen(hWnd, &centre);
-        SetCursorPos(centre.x, centre.y);
+        POINT center{ (client.left + client.right) / 2, (client.top + client.bottom) / 2 };
+        ClientToScreen(hWnd, &center);
+        SetCursorPos(center.x, center.y);
 
+        int32_t dx = deltaX.exchange(0);
+        int32_t dy = deltaY.exchange(0);
         if (!reset)
         {
             float sensitivity = fLookSensitivity;
 
             // Match the game's mouse-axis direction
-            if (deltaX)
-                CauseInputEvent(self, IK_MouseX, IST_Axis, static_cast<float>(deltaX) * sensitivity);
+            if (dx)
+                CauseInputEvent(self, IK_MouseX, IST_Axis, static_cast<float>(dx) * sensitivity);
 
-            if (deltaY)
-                CauseInputEvent(self, IK_MouseY, IST_Axis, static_cast<float>(deltaY) * sensitivity);
+            if (dy)
+                CauseInputEvent(self, IK_MouseY, IST_Axis, static_cast<float>(dy) * sensitivity);
         }
-
-        deltaX = deltaY = 0;
     }
 }
 

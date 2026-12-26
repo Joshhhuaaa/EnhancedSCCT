@@ -20,7 +20,7 @@ namespace
 
 
     constexpr size_t Slot_OnEvent    = 3;    // thiscall(event) -> bool, RET 4
-    constexpr size_t Slot_Initialise = 13;   // thiscall(package) -> bool, RET 4
+    constexpr size_t Slot_Initialize = 13;   // thiscall(package) -> bool, RET 4
     constexpr size_t Slot_Uninit     = 14;   // thiscall() -> bool
     constexpr size_t Slot_Bind       = 17;   // thiscall() -> bool
     constexpr size_t Slot_Localize   = 18;   // thiscall()
@@ -30,7 +30,7 @@ namespace
     constexpr ptrdiff_t Handler_Menus       = 0x14;
     constexpr ptrdiff_t Handler_Package     = 0x34;
     constexpr ptrdiff_t Handler_Page        = 0x38;
-    constexpr ptrdiff_t Handler_Initialised = 0x3C;   // bool
+    constexpr ptrdiff_t Handler_Initialized = 0x3C;   // bool
     constexpr ptrdiff_t Sound_VoiceOn       = 0x70;   // the page's unsaved Voice Chat
     constexpr ptrdiff_t Sound_VoiceUsable   = 0x78;   // byte, whether voice can start at all
     constexpr ptrdiff_t Menus_Handled       = 0x14;   // bool
@@ -84,7 +84,7 @@ namespace
     using Malloc_t       = void*(__thiscall*)(void* malloc, uint32_t size, const wchar_t* tag);
     using Ctor_t         = void*(__thiscall*)(void* self, void* menus);
     using OnEvent_t      = bool(__thiscall*)(void* self, void* event);
-    using Initialise_t   = bool(__thiscall*)(void* self, void* package);
+    using Initialize_t   = bool(__thiscall*)(void* self, void* package);
     using Bool_t         = bool(__thiscall*)(void* self);
     using Action_t       = void(__thiscall*)(void* self);
     using FindArea_t     = void*(__thiscall*)(void* package, uint32_t id);
@@ -271,24 +271,24 @@ namespace
         set(page, B_Accept, GameSection, L"AcceptShaderOptions", GamePackage, true);
     }
 
-    bool __fastcall PopupInitialise(uint8_t* self, void*, void* package)
+    bool __fastcall PopupInitialize(uint8_t* self, void*, void* package)
     {
-        if (Field<bool>(self, Handler_Initialised))
+        if (Field<bool>(self, Handler_Initialized))
             return true;
 
-        const bool ok = Slot<Initialise_t>(PageBase(), Slot_Initialise)(self, package);
-        Field<bool>(self, Handler_Initialised) = ok;
+        const bool ok = Slot<Initialize_t>(PageBase(), Slot_Initialize)(self, package);
+        Field<bool>(self, Handler_Initialized) = ok;
         if (ok)
             Reset(self);
         return ok;
     }
 
-    bool __fastcall PopupUninitialise(uint8_t* self, void*)
+    bool __fastcall PopupUninitialize(uint8_t* self, void*)
     {
-        if (Field<bool>(self, Handler_Initialised))
+        if (Field<bool>(self, Handler_Initialized))
         {
             Slot<Bool_t>(PageBase(), Slot_Uninit)(self);
-            Field<bool>(self, Handler_Initialised) = false;
+            Field<bool>(self, Handler_Initialized) = false;
         }
         return true;
     }
@@ -363,9 +363,9 @@ namespace
         Show(button, on);
     }
 
-    bool __fastcall SoundInitialise(uint8_t* self, void*, void* package)
+    bool __fastcall SoundInitialize(uint8_t* self, void*, void* package)
     {
-        const bool ok = Slot<Initialise_t>(g_soundOriginal, Slot_Initialise)(self, package);
+        const bool ok = Slot<Initialize_t>(g_soundOriginal, Slot_Initialize)(self, package);
         if (!ok || !package || !g_findArea(package, P_VoiceOptions))
             return ok;
 
@@ -376,16 +376,16 @@ namespace
             g_menus = menus;
         }
 
-        const bool bound = g_popup && Slot<Initialise_t>(g_popupVTable, Slot_Initialise)(g_popup, package);
-        spdlog::info("VoiceOptions: P_VoiceOptions handler {} {}", static_cast<void*>(g_popup), bound ? "initialised" : "FAILED to initialise");
+        const bool bound = g_popup && Slot<Initialize_t>(g_popupVTable, Slot_Initialize)(g_popup, package);
+        spdlog::info("VoiceOptions: P_VoiceOptions handler {} {}", static_cast<void*>(g_popup), bound ? "initialized" : "FAILED to initialize");
         ShowButton(self);
         return ok;
     }
 
-    bool __fastcall SoundUninitialise(uint8_t* self, void*)
+    bool __fastcall SoundUninitialize(uint8_t* self, void*)
     {
         if (g_popup)
-            PopupUninitialise(g_popup, nullptr);
+            PopupUninitialize(g_popup, nullptr);
         return Slot<Bool_t>(g_soundOriginal, Slot_Uninit)(self);
     }
 
@@ -411,7 +411,7 @@ namespace
     bool __fastcall SoundOnEvent(uint8_t* self, void*, uint8_t* event)
     {
         const uint32_t id = Field<uint32_t>(event, Event_Id);
-        if (id == B_VoiceOptions && g_popup && Field<bool>(g_popup, Handler_Initialised))
+        if (id == B_VoiceOptions && g_popup && Field<bool>(g_popup, Handler_Initialized))
             Reset(g_popup);
 
         const bool result = Slot<OnEvent_t>(g_soundOriginal, Slot_OnEvent)(self, event);
@@ -429,8 +429,8 @@ FEATURE(PreInit, VoiceOptions)
     struct Patch { size_t slot; void* replacement; };
     const Patch soundPatches[] = {
         { Slot_OnEvent,    reinterpret_cast<void*>(&SoundOnEvent) },
-        { Slot_Initialise, reinterpret_cast<void*>(&SoundInitialise) },
-        { Slot_Uninit,     reinterpret_cast<void*>(&SoundUninitialise) },
+        { Slot_Initialize, reinterpret_cast<void*>(&SoundInitialize) },
+        { Slot_Uninit,     reinterpret_cast<void*>(&SoundUninitialize) },
         { Slot_Localize,   reinterpret_cast<void*>(&SoundLocalize) },
         { Slot_Refresh,    reinterpret_cast<void*>(&SoundRefresh) },
         { Slot_Defaults,   reinterpret_cast<void*>(&SoundDefaults) },
@@ -486,8 +486,8 @@ FEATURE(PreInit, VoiceOptions)
         }
     }
 
-    // The popup inherits the base's OnEvent, Initialise and Uninit; Bind is pure there
-    for (size_t slot : { Slot_OnEvent, Slot_Initialise, Slot_Uninit })
+    // The popup inherits the base's OnEvent, Initialize and Uninit; Bind is pure there
+    for (size_t slot : { Slot_OnEvent, Slot_Initialize, Slot_Uninit })
     {
         if (!scct::IsExeCode(PageBase()[slot]))
         {
@@ -504,8 +504,8 @@ FEATURE(PreInit, VoiceOptions)
 
     std::copy_n(PageBase(), PageSlots, g_popupVTable);
     g_popupVTable[Slot_OnEvent]    = reinterpret_cast<uintptr_t>(&PopupOnEvent);
-    g_popupVTable[Slot_Initialise] = reinterpret_cast<uintptr_t>(&PopupInitialise);
-    g_popupVTable[Slot_Uninit]     = reinterpret_cast<uintptr_t>(&PopupUninitialise);
+    g_popupVTable[Slot_Initialize] = reinterpret_cast<uintptr_t>(&PopupInitialize);
+    g_popupVTable[Slot_Uninit]     = reinterpret_cast<uintptr_t>(&PopupUninitialize);
     g_popupVTable[Slot_Bind]       = reinterpret_cast<uintptr_t>(&PopupBind);
     g_popupVTable[Slot_Localize]   = reinterpret_cast<uintptr_t>(&PopupLocalize);
 

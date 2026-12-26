@@ -22,13 +22,13 @@ namespace
 
     constexpr ptrdiff_t Handler_Package     = 0x34;
     constexpr ptrdiff_t Handler_Page        = 0x38;
-    constexpr ptrdiff_t Handler_Initialised = 0x3C;    // bool
+    constexpr ptrdiff_t Handler_Initialized = 0x3C;    // bool
     constexpr ptrdiff_t Handler_Modified    = 0x40;    // bool
 
     constexpr size_t SettingsSlots    = 24;
     constexpr size_t Slot_OnEvent      = 3;
-    constexpr size_t Slot_Initialise   = 13;
-    constexpr size_t Slot_Uninitialise = 14;
+    constexpr size_t Slot_Initialize   = 13;
+    constexpr size_t Slot_Uninitialize = 14;
     constexpr size_t Slot_Bind         = 17;
     constexpr size_t Slot_Localize     = 18;
     constexpr size_t Slot_Apply        = 20;
@@ -104,8 +104,8 @@ namespace
     using GetPackage_t   = void*(__thiscall*)(void* menus, const char* name);
     using FindArea_t     = void*(__thiscall*)(void* package, uint32_t id);
     using SettingsCtor_t = void*(__thiscall*)(void* self, void* menus);
-    using Initialise_t   = bool(__thiscall*)(void* self, void* package);
-    using Uninitialise_t = bool(__thiscall*)(void* self);
+    using Initialize_t   = bool(__thiscall*)(void* self, void* package);
+    using Uninitialize_t = bool(__thiscall*)(void* self);
     using Malloc_t       = void*(__thiscall*)(void* malloc, uint32_t size, const wchar_t* tag);
     using OnEvent_t      = bool(__thiscall*)(void* self, void* event);
     using Action_t       = void(__thiscall*)(void* self);
@@ -208,10 +208,10 @@ namespace
         return Field<void*>(self, Handler_Page) != nullptr;
     }
 
-    bool __fastcall Uninitialise(uint8_t* self, void*)
+    bool __fastcall Uninitialize(uint8_t* self, void*)
     {
-        reinterpret_cast<Uninitialise_t>(BaseSlot(Slot_Uninitialise))(self);
-        Field<bool>(self, Handler_Initialised) = false;
+        reinterpret_cast<Uninitialize_t>(BaseSlot(Slot_Uninitialize))(self);
+        Field<bool>(self, Handler_Initialized) = false;
         return true;
     }
 
@@ -372,7 +372,7 @@ namespace
         return static_cast<uint8_t*>(memory);
     }
 
-    void Initialise(uint8_t* controller)
+    void Initialize(uint8_t* controller)
     {
         auto menus = Field<void*>(controller, Controller_Menus);
         if (!menus)
@@ -395,13 +395,13 @@ namespace
             return;
         }
 
-        auto initialise = reinterpret_cast<Initialise_t>(g_vtable[Slot_Initialise]);
-        const bool ok = initialise(handler.object, package);
-        Field<bool>(handler.object, Handler_Initialised) = ok;
+        auto initialize = reinterpret_cast<Initialize_t>(g_vtable[Slot_Initialize]);
+        const bool ok = initialize(handler.object, package);
+        Field<bool>(handler.object, Handler_Initialized) = ok;
         if (ok)
             Refresh(handler.object, nullptr);
         spdlog::info("EnhancedSettings: page handler {} for P_EnhancedSettings {} {}", static_cast<void*>(handler.object),
-            Field<void*>(handler.object, Handler_Page), ok ? "initialised" : "FAILED to initialise");
+            Field<void*>(handler.object, Handler_Page), ok ? "initialized" : "FAILED to initialize");
     }
 
     uint8_t* ControlsPage(uint8_t* controller, ptrdiff_t handler)
@@ -456,7 +456,7 @@ namespace
 
         if (loaded && !wasLoaded)
         {
-            Initialise(controller);
+            Initialize(controller);
             if (auto keyboard = ControlsPage(controller, Controller_Controls))
                 g_joystickPages[keyboard] = ControlsPage(controller, Controller_Joystick);
         }
@@ -484,7 +484,7 @@ namespace
     uint8_t* OurHandler(uint8_t* controller)
     {
         auto it = g_handlers.find(controller);
-        if (it == g_handlers.end() || !it->second.object || !Field<bool>(it->second.object, Handler_Initialised))
+        if (it == g_handlers.end() || !it->second.object || !Field<bool>(it->second.object, Handler_Initialized))
             return nullptr;
         return it->second.object;
     }
@@ -519,8 +519,8 @@ namespace
     bool __fastcall UnloadOptions_Hook(uint8_t* controller, void*)
     {
         auto it = g_handlers.find(controller);
-        if (it != g_handlers.end() && it->second.object && Field<bool>(it->second.object, Handler_Initialised))
-            Uninitialise(it->second.object, nullptr);
+        if (it != g_handlers.end() && it->second.object && Field<bool>(it->second.object, Handler_Initialized))
+            Uninitialize(it->second.object, nullptr);
         g_joystickPages.erase(ControlsPage(controller, Controller_Controls));
 
         return g_unloadOptions.thiscall<bool>(controller);
@@ -578,7 +578,7 @@ FEATURE(PreInit, EnhancedSettings)
     }
     g_vtable[Slot_OnEvent]      = reinterpret_cast<uintptr_t>(&OnEvent);
     g_vtable[Slot_Localize]     = reinterpret_cast<uintptr_t>(&Localize);
-    g_vtable[Slot_Uninitialise] = reinterpret_cast<uintptr_t>(&Uninitialise);
+    g_vtable[Slot_Uninitialize] = reinterpret_cast<uintptr_t>(&Uninitialize);
     g_vtable[Slot_Bind]         = reinterpret_cast<uintptr_t>(&Bind);
     g_vtable[Slot_Apply]        = reinterpret_cast<uintptr_t>(&Apply);
     g_vtable[Slot_Refresh]      = reinterpret_cast<uintptr_t>(&Refresh);

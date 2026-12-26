@@ -219,7 +219,7 @@ namespace
         float uv[4][2];
     };
 
-    // The mean of the four diagonal neighbours step texels away, into target
+    // The mean of the four diagonal neighbors step texels away, into target
     void MeanOfFour(IDirect3DDevice9* device, IDirect3DTexture9* target, IDirect3DTexture9* source, UINT size, float step)
     {
         IDirect3DSurface9* surface = nullptr;

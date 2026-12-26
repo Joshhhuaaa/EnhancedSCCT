@@ -25,7 +25,7 @@ namespace
 
     constexpr size_t HandlerSlots    = 19;
     constexpr size_t Slot_OnEvent    = 3;
-    constexpr size_t Slot_Initialise = 13;
+    constexpr size_t Slot_Initialize = 13;
     constexpr size_t Slot_Uninit     = 14;
     constexpr size_t Slot_Show       = 15;
     constexpr size_t Slot_Bind       = 17;
@@ -34,7 +34,7 @@ namespace
     constexpr ptrdiff_t Handler_Menus       = 0x14;
     constexpr ptrdiff_t Handler_Package     = 0x34;
     constexpr ptrdiff_t Handler_Page        = 0x38;
-    constexpr ptrdiff_t Handler_Initialised = 0x3C;   // bool
+    constexpr ptrdiff_t Handler_Initialized = 0x3C;   // bool
     constexpr ptrdiff_t Prompt_Edit         = 0x40;
     constexpr ptrdiff_t Lan_Tick            = 0x08;   // where the tick interface's this points
     constexpr ptrdiff_t Lan_Listener        = 0x40;   // where the search listener's this points
@@ -120,7 +120,7 @@ namespace
     using Malloc_t       = void*(__thiscall*)(void* malloc, uint32_t size, const wchar_t* tag);
     using Ctor_t         = void*(__thiscall*)(void* self, void* menus);
     using OnEvent_t      = bool(__thiscall*)(void* self, void* event);
-    using Initialise_t   = bool(__thiscall*)(void* self, void* package);
+    using Initialize_t   = bool(__thiscall*)(void* self, void* package);
     using Action_t       = bool(__thiscall*)(void* self);
     using Show_t         = void(__thiscall*)(void* self, bool show);
     using Tick_t         = uint32_t(__thiscall*)(void* self, int unknown, float seconds);
@@ -184,8 +184,8 @@ namespace
             spdlog::info("IpJoin: the requested join waits: {}", why);
         g_waiting = std::move(why);
     }
-    Initialise_t g_gameModeInitialise = nullptr;
-    Action_t     g_gameModeUninitialise = nullptr;
+    Initialize_t g_gameModeInitialize = nullptr;
+    Action_t     g_gameModeUninitialize = nullptr;
     uint32_t* g_onlineFlag = nullptr;    // 0 for LAN, as COOP's LAN choice sets it
 
     FindChild_t    g_findChild = nullptr;
@@ -434,9 +434,9 @@ namespace
         return true;
     }
 
-    bool __fastcall PromptInitialise(uint8_t* self, void*, void* package)
+    bool __fastcall PromptInitialize(uint8_t* self, void*, void* package)
     {
-        const bool ok = reinterpret_cast<Initialise_t>(g_promptBase[Slot_Initialise])(self, package);
+        const bool ok = reinterpret_cast<Initialize_t>(g_promptBase[Slot_Initialize])(self, package);
         if (ok && Edit(self))
             Field<uint16_t>(Edit(self), Edit_Limit) = InputLimit;   // the stock one allows a 15-letter password
         return ok;
@@ -507,9 +507,9 @@ namespace
 
     // --- Games List handler slots
 
-    bool __fastcall LanInitialise(uint8_t* self, void*, void* package)
+    bool __fastcall LanInitialize(uint8_t* self, void*, void* package)
     {
-        const bool ok = Slot<Initialise_t>(g_lanOriginal, Slot_Initialise)(self, package);
+        const bool ok = Slot<Initialize_t>(g_lanOriginal, Slot_Initialize)(self, package);
         if (ok)
             g_gamesList = self;
         if (!ok || !g_findArea(package, P_IPJoin))
@@ -522,17 +522,17 @@ namespace
             g_menus = menus;
         }
 
-        const bool bound = g_prompt && Slot<Initialise_t>(g_promptVTable, Slot_Initialise)(g_prompt, package);
-        spdlog::info("IpJoin: P_IPJoin handler {} {}", static_cast<void*>(g_prompt), bound ? "initialised" : "FAILED to initialise");
+        const bool bound = g_prompt && Slot<Initialize_t>(g_promptVTable, Slot_Initialize)(g_prompt, package);
+        spdlog::info("IpJoin: P_IPJoin handler {} {}", static_cast<void*>(g_prompt), bound ? "initialized" : "FAILED to initialize");
         return ok;
     }
 
-    bool __fastcall LanUninitialise(uint8_t* self, void*)
+    bool __fastcall LanUninitialize(uint8_t* self, void*)
     {
         if (g_search)
             ShowJoining(g_search->lan, false);
         g_search.reset();
-        if (g_prompt && Field<bool>(g_prompt, Handler_Initialised))
+        if (g_prompt && Field<bool>(g_prompt, Handler_Initialized))
             Slot<Action_t>(g_promptVTable, Slot_Uninit)(g_prompt);
         if (g_gamesList == self)
             g_gamesList = nullptr;
@@ -553,7 +553,7 @@ namespace
 
     bool __fastcall LanOnEvent(uint8_t* self, void*, uint8_t* event)
     {
-        if (Field<uint32_t>(event, Event_Id) == B_Filter && g_prompt && Field<bool>(g_prompt, Handler_Initialised))
+        if (Field<uint32_t>(event, Event_Id) == B_Filter && g_prompt && Field<bool>(g_prompt, Handler_Initialized))
         {
             g_lan = self;
             g_search.reset();
@@ -595,19 +595,19 @@ namespace
             g_search->finished = true;
     }
 
-    bool __fastcall GameModeInitialise(uint8_t* self, void*, void* package)
+    bool __fastcall GameModeInitialize(uint8_t* self, void*, void* package)
     {
-        const bool ok = g_gameModeInitialise(self, package);
+        const bool ok = g_gameModeInitialize(self, package);
         if (ok)
             g_gameMode = self;
         return ok;
     }
 
-    bool __fastcall GameModeUninitialise(uint8_t* self, void*)
+    bool __fastcall GameModeUninitialize(uint8_t* self, void*)
     {
         if (g_gameMode == self)
             g_gameMode = nullptr;
-        return g_gameModeUninitialise(self);
+        return g_gameModeUninitialize(self);
     }
 
     bool BytesAre(uintptr_t at, std::initializer_list<uint8_t> expected)
@@ -812,11 +812,11 @@ FEATURE(PreInit, IpJoin)
     struct Patch { size_t slot; void* replacement; };
     const Patch lanPatches[] = {
         { Slot_OnEvent,    reinterpret_cast<void*>(&LanOnEvent) },
-        { Slot_Initialise, reinterpret_cast<void*>(&LanInitialise) },
-        { Slot_Uninit,     reinterpret_cast<void*>(&LanUninitialise) },
+        { Slot_Initialize, reinterpret_cast<void*>(&LanInitialize) },
+        { Slot_Uninit,     reinterpret_cast<void*>(&LanUninitialize) },
         { Slot_Localize,   reinterpret_cast<void*>(&LanLocalize) },
     };
-    const size_t promptSlots[] = { Slot_OnEvent, Slot_Initialise, Slot_Uninit, Slot_Show, Slot_Bind, Slot_Localize };
+    const size_t promptSlots[] = { Slot_OnEvent, Slot_Initialize, Slot_Uninit, Slot_Show, Slot_Bind, Slot_Localize };
 
     auto lanCtor      = hook::pattern("C7 06 ? ? ? ? C7 46 08 ? ? ? ? C7 46 10 ? ? ? ? C7 46 40 ? ? ? ? 89 5E 44 89 5E 48 89 5E 4C");
     auto promptCtor   = hook::pattern("8B 44 24 04 56 50 8B F1 E8 ? ? ? ? C7 06 ? ? ? ? C7 46 08 ? ? ? ? C7 46 10 ? ? ? ? 33 C0 89 46 40 88 46 54");
@@ -886,7 +886,7 @@ FEATURE(PreInit, IpJoin)
 
     std::copy_n(prompt, HandlerSlots, g_promptVTable);
     g_promptVTable[Slot_OnEvent]    = reinterpret_cast<uintptr_t>(&PromptOnEvent);
-    g_promptVTable[Slot_Initialise] = reinterpret_cast<uintptr_t>(&PromptInitialise);
+    g_promptVTable[Slot_Initialize] = reinterpret_cast<uintptr_t>(&PromptInitialize);
     g_promptVTable[Slot_Bind]       = reinterpret_cast<uintptr_t>(&PromptBind);
     g_promptVTable[Slot_Localize]   = reinterpret_cast<uintptr_t>(&PromptLocalize);
 
@@ -947,12 +947,12 @@ FEATURE(PreInit, IpJoin)
     auto loadProfile  = hook::pattern("83 EC 3C 53 56 8B F1 8B 46 14 8B 48 04 85 C9 74 07 E8 ? ? ? ? EB 02 33 C0 8B 88 D4 01 00 00 8D 44 24 08 50");
     auto gameMode = gameModeCtor.size() == 1 ? *gameModeCtor.get_first<uintptr_t*>(2) : nullptr;
     if (lanChoice.size() == 1 && loadProfile.size() == 1 && gameMode &&
-        scct::IsExeCode(gameMode[Slot_Initialise]) && scct::IsExeCode(gameMode[Slot_Uninit]))
+        scct::IsExeCode(gameMode[Slot_Initialize]) && scct::IsExeCode(gameMode[Slot_Uninit]))
     {
-        g_gameModeInitialise = reinterpret_cast<Initialise_t>(gameMode[Slot_Initialise]);
-        g_gameModeUninitialise = reinterpret_cast<Action_t>(gameMode[Slot_Uninit]);
-        if (!PatchSlot(&gameMode[Slot_Initialise], gameMode[Slot_Initialise], reinterpret_cast<uintptr_t>(&GameModeInitialise)) ||
-            !PatchSlot(&gameMode[Slot_Uninit], gameMode[Slot_Uninit], reinterpret_cast<uintptr_t>(&GameModeUninitialise)))
+        g_gameModeInitialize = reinterpret_cast<Initialize_t>(gameMode[Slot_Initialize]);
+        g_gameModeUninitialize = reinterpret_cast<Action_t>(gameMode[Slot_Uninit]);
+        if (!PatchSlot(&gameMode[Slot_Initialize], gameMode[Slot_Initialize], reinterpret_cast<uintptr_t>(&GameModeInitialize)) ||
+            !PatchSlot(&gameMode[Slot_Uninit], gameMode[Slot_Uninit], reinterpret_cast<uintptr_t>(&GameModeUninitialize)))
         {
             spdlog::error("IpJoin: GAME MODE vtable could not be patched; a requested join waits for the Games List");
             return;

@@ -15,7 +15,7 @@
 namespace
 {
     constexpr size_t Slot_OnEvent    = 3;    // thiscall(event) -> bool, RET 4
-    constexpr size_t Slot_Initialise = 13;   // thiscall(package) -> bool, RET 4
+    constexpr size_t Slot_Initialize = 13;   // thiscall(package) -> bool, RET 4
     constexpr size_t Slot_Localize   = 18;   // thiscall()
     constexpr size_t Slot_Apply      = 20;   // thiscall()
     constexpr size_t Slot_Refresh    = 21;   // thiscall()
@@ -25,7 +25,7 @@ namespace
     // Advanced settings handler
     constexpr ptrdiff_t Handler_Menus        = 0x14;
     constexpr ptrdiff_t Handler_Page         = 0x38;
-    constexpr ptrdiff_t Handler_Initialised  = 0x3C;   // bool
+    constexpr ptrdiff_t Handler_Initialized  = 0x3C;   // bool
     constexpr ptrdiff_t Handler_Modified     = 0x40;   // bool
     constexpr ptrdiff_t Handler_CatchAll     = 0x64;   // B_EmptyCatchAllButton child
     constexpr ptrdiff_t Handler_Refocus      = 0x6C;   // button child the catch-all gives focus back to
@@ -85,7 +85,7 @@ namespace
     constexpr float Distances[] = { 1.0f, 2.0f, 4.0f, 8.0f };   // TurnOffDistanceScale
 
     using OnEvent_t     = bool(__thiscall*)(void* self, void* event);
-    using Initialise_t  = bool(__thiscall*)(void* self, void* package);
+    using Initialize_t  = bool(__thiscall*)(void* self, void* package);
     using Action_t      = void(__thiscall*)(void* self);
     using ListAddItem_t = void(__thiscall*)(void* list, const wchar_t* text, int unknown);
     using ListLayout_t  = void(__thiscall*)(void* list);
@@ -307,11 +307,11 @@ namespace
         return result;
     }
 
-    bool __fastcall Initialise(uint8_t* self, void*, void* package)
+    bool __fastcall Initialize(uint8_t* self, void*, void* package)
     {
-        const bool wasInitialised = Field<bool>(self, Handler_Initialised);
-        const bool ok = Original<Initialise_t>(Slot_Initialise)(self, package);
-        if (!ok || wasInitialised)
+        const bool wasInitialized = Field<bool>(self, Handler_Initialized);
+        const bool ok = Original<Initialize_t>(Slot_Initialize)(self, package);
+        if (!ok || wasInitialized)
             return ok;
 
         auto distanceChild = FindChild(self, Lst_ShadowDistance);
@@ -436,7 +436,7 @@ FEATURE(PreInit, AdvancedPage)
 
     const Patch patches[] = {
         { Slot_OnEvent,    reinterpret_cast<void*>(&OnEvent) },
-        { Slot_Initialise, reinterpret_cast<void*>(&Initialise) },
+        { Slot_Initialize, reinterpret_cast<void*>(&Initialize) },
         { Slot_Localize,   reinterpret_cast<void*>(&Localize) },
         { Slot_Apply,      reinterpret_cast<void*>(&Apply) },
         { Slot_Refresh,    reinterpret_cast<void*>(&Refresh) },

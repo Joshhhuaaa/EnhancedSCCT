@@ -12,7 +12,7 @@ constexpr bool bScreenQuadCoverage = true;
 
 namespace
 {
-    // vs_1_1, as the stock shader but with the position scaled about the centre and v0 rebuilt from it:
+    // vs_1_1, as the stock shader but with the position scaled about the center and v0 rebuilt from it:
     //   def c95, 3, 3, 0, 0
     //   dcl_position v0
     //   mad r0.xy, v0, c0.w, -c0.z         (the stock position)

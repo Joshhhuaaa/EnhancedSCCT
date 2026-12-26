@@ -259,6 +259,21 @@ FEATURE(PostInit, SteamInvites)
         return;
     }
 
+    // steam_api only looks for an app ID after connecting to the Steam client, so without one that is skipped
+    char appId[32] = {};
+    char gameId[32] = {};
+    GetEnvironmentVariableA("SteamAppId", appId, sizeof(appId));
+    GetEnvironmentVariableA("SteamGameId", gameId, sizeof(gameId));
+    std::error_code ec;
+    const bool appIdFile = std::filesystem::exists("steam_appid.txt", ec) || std::filesystem::exists(sExePath / "steam_appid.txt", ec);
+    spdlog::info("SteamInvites: SteamAppId \"{}\", SteamGameId \"{}\", steam_appid.txt {}", appId, gameId, appIdFile ? "found" : "not found");
+    if (!appId[0] && !gameId[0] && !appIdFile)
+    {
+        spdlog::info("SteamInvites: not launched from Steam, Steam invites off");
+        return;
+    }
+
+    spdlog::info("SteamInvites: loading steam_api.dll");
     const auto dllPath = sAsiPath / "steam_api.dll";
     HMODULE steam = LoadLibraryW(dllPath.c_str());
     if (!steam)
@@ -288,6 +303,7 @@ FEATURE(PostInit, SteamInvites)
         return;
     }
 
+    spdlog::info("SteamInvites: connecting to Steam");
     SteamErrMsg error{};
     const ESteamAPIInitResult result = initFlat(&error);
     if (result != k_ESteamAPIInitResult_OK)
@@ -298,10 +314,14 @@ FEATURE(PostInit, SteamInvites)
     }
 
     // Callbacks are fetched by hand each frame, as the flat API has no callback objects
+    spdlog::info("SteamInvites: connected, starting the callbacks");
     dispatchInit();
+    spdlog::info("SteamInvites: getting the pipe");
     g_pipe = getPipe();
+    spdlog::info("SteamInvites: getting the friends interface");
     g_friends = steamFriends();
 
+    spdlog::info("SteamInvites: hooking the menu tick");
     g_menuTick = safetyhook::create_inline(menuTick.get_first(0), MenuTick_Hook);
     if (!g_menuTick)
     {
@@ -310,5 +330,6 @@ FEATURE(PostInit, SteamInvites)
     }
 
     UPnP_AddHostingListener(OnHosting);
+    spdlog::info("SteamInvites: reading the app ID and name");
     spdlog::info("SteamInvites: Steam initialized as app {} for {}", getAppId(steamUtils()), getPersonaName(g_friends));
 }

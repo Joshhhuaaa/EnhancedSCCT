@@ -247,7 +247,7 @@ namespace
     bool    s_pickStick = false;   // the move keys drive the stick this frame
     float   s_pickX     = 0.0f;
     float   s_pickY     = 0.0f;
-    bool    s_pickFed   = false;   // JoyX/JoyY hold the keys' stick, to be centred when the pick ends
+    bool    s_pickFed   = false;   // JoyX/JoyY hold the keys' stick, to be centered when the pick ends
 
     bool LocalPlayerPicking(void* vp)
     {

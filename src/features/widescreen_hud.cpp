@@ -9,7 +9,7 @@
 #include <span>
 
 // Magma lays every page out at 640x480 and stretches it over the viewport. Its drawers' page-to-clip
-// scale and offset are pointed at our own, which keep the page 4:3 and centred; the originals are
+// scale and offset are pointed at our own, which keep the page 4:3 and centered; the originals are
 // shared constants, so they are not written.
 
 static constexpr bool bWidescreenHUD = true;
@@ -81,7 +81,7 @@ namespace
         Left,
         Right,
         Stretch,    // the stock mapping, page width onto screen width
-        Spread,     // centred, with image edges outside the middle moving outward as the screen widens
+        Spread,     // centered, with image edges outside the middle moving outward as the screen widens
         Split,      // each child decides; a child not listed goes by which half of the page it is in
         Frame,      // 4:3 picture over the whole page, with black sides and the rest kept at 4:3 unless the picture has sides
     };

@@ -334,8 +334,13 @@ namespace
     }
 }
 
+bool EditorLaunchRequested();
+
 FEATURE(PreInit, HitTest)
 {
+    if (!EditorLaunchRequested())
+        return;
+
     if (!kFastHitTest)
     {
         spdlog::info("HitTest: stock hit testing (kFastHitTest = false)");
@@ -348,7 +353,6 @@ FEATURE(PreInit, HitTest)
     auto setRes     = hook::pattern("A1 ? ? ? ? 81 EC 80 00 00 00 85 C0");
     auto arrayAdd   = hook::pattern("8B 44 24 04 56 8B F1 57 8B 7E 04 8D 0C 07 3B 4E 08 89 4E 04 7E 29");
     auto popRemove  = hook::pattern("E8 ? ? ? ? 5F 5E 5D 5B 83 C4 20 C2 0C 00");
-    // SetRes first: outside the editor DisplayMode has already hooked it
     if (setRes.size() != 1 || pushHit.size() != 1 || popHit.size() != 1 || unlock.size() != 1 ||
         arrayAdd.size() != 1 || popRemove.size() != 1)
     {
