@@ -14,12 +14,12 @@
 
 // Allow controller input while the window is in the background
 static Config::Value bBackgroundInput("Controller", "BackgroundInput", false);
+static Config::Float fLeftStickDeadzone("Controller", "LeftStickDeadzone", 0.3f);
+static Config::Float fRightStickDeadzone("Controller", "RightStickDeadzone", 0.3f);
 
 constexpr bool  bEnableSDLController = true;
 constexpr bool  bInvertLookY         = false;
 constexpr bool  bInvertMoveY         = true;
-constexpr float fLeftStickDeadzone   = 0.15f;
-constexpr float fRightStickDeadzone  = 0.15f;
 constexpr float fTriggerThreshold    = 0.25f;
 
 namespace
@@ -232,6 +232,26 @@ namespace
         At<int>(input, Input_RecordingEvent) = 1;
         directAxis(input, key, value, delta);
         At<int>(input, Input_RecordingEvent) = 0;
+    }
+
+    // The Axis command rescales past its binding's DeadZone, so start there and only our deadzone is left.
+    // Not patched in the command itself: co-op replays the axes through it on both machines.
+    float PastBindingDeadzone(void* vp, int key, float value)
+    {
+        constexpr std::wstring_view DeadZone = L"DeadZone=";
+
+        auto input = At<void*>(vp, Viewport_Input);
+        auto binding = input ? At<const wchar_t*>(input, Input_Bindings + key * FString_Size) : nullptr;
+        if (!binding || value == 0.0f)
+            return value;
+
+        while (*binding && _wcsnicmp(binding, DeadZone.data(), DeadZone.size()) != 0)
+            ++binding;
+        if (!*binding)
+            return value;
+
+        const float dz = std::clamp(static_cast<float>(_wtof(binding + DeadZone.size())), 0.0f, 1.0f);
+        return std::copysign(dz + (1.0f - dz) * std::abs(value), value);
     }
 
     // The lockpick reads the stick's diagonals, so while the local player picks, the move keys are the stick: one quadrant
@@ -455,11 +475,11 @@ namespace
     }
 
     // Apply a radial deadzone with a linear ramp to full deflection
-    // Clamp before re-projecting so the engine's deadzone doesn't reduce diagonals
+    // Clamp before re-projecting so a full diagonal stays full
     void ApplyStick(float& x, float& y, float dz)
     {
         float mag = std::sqrt(x * x + y * y);
-        if (mag <= dz || mag <= 0.0f)
+        if (mag <= dz || mag <= 0.0f || dz >= 1.0f)
         {
             x = y = 0.0f;
             return;
@@ -583,7 +603,7 @@ namespace
         if (bInvertLookY) ry = -ry;
 
         // Moving the stick takes the lockpick back from the keys
-        float sx = lx, sy = ly;
+        float sx = PastBindingDeadzone(vp, IK_JoyX, lx), sy = PastBindingDeadzone(vp, IK_JoyY, ly);
         if (s_pickStick && (lx != 0.0f || ly != 0.0f))
             s_pickKey = -1, s_pickStick = false;
         else if (s_pickStick)
@@ -592,8 +612,8 @@ namespace
 
         FeedAxis(vp, IK_JoyX, sx);
         FeedAxis(vp, IK_JoyY, sy);
-        FeedAxis(vp, IK_JoyZ, rx);
-        FeedAxis(vp, IK_JoyV, ry);
+        FeedAxis(vp, IK_JoyZ, PastBindingDeadzone(vp, IK_JoyZ, rx));
+        FeedAxis(vp, IK_JoyV, PastBindingDeadzone(vp, IK_JoyV, ry));
 
         const bool onMap = LocalPlayerOnMap(vp);
         const bool onCamera = ButtonPrompts_OnStickyCamera();
