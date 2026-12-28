@@ -27,7 +27,7 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "Deactivated =" @ Deactivated $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Deactivated =" @ Deactivated $ "LINE_BREAK";
 
     return strOutput;
 }

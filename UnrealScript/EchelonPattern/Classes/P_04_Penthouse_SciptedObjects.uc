@@ -31,9 +31,9 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "Elevator_volume_disable =" @ Elevator_volume_disable $ "LINE_BREAK" ;
-    strOutput = strOutput @ "helico_is_coming =" @ helico_is_coming $ "LINE_BREAK" ;
-    strOutput = strOutput @ "legumes =" @ legumes $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Elevator_volume_disable =" @ Elevator_volume_disable $ "LINE_BREAK";
+    strOutput = strOutput @ "helico_is_coming =" @ helico_is_coming $ "LINE_BREAK";
+    strOutput = strOutput @ "legumes =" @ legumes $ "LINE_BREAK";
 
     return strOutput;
 }

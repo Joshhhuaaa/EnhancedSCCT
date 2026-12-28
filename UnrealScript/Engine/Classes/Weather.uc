@@ -156,8 +156,8 @@ event PlayWeatherAmbiance()
 	if (m_levelInfo != None)
 	{
 		// @removeme: weather sound ambience are now managed through zoneinfo::applyweather method
-		//m_levelInfo.PlayOnFourSpeakers( curWeather.info.stopSounds[0], curWeather.info.stopSounds[1], curWeather.info.stopSounds[2], curWeather.info.stopSounds[3] );
-		//m_levelInfo.PlayOnFourSpeakers( curWeather.info.sounds[0], curWeather.info.sounds[1], curWeather.info.sounds[2], curWeather.info.sounds[3] );
+		//m_levelInfo.PlayOnFourSpeakers(curWeather.info.stopSounds[0], curWeather.info.stopSounds[1], curWeather.info.stopSounds[2], curWeather.info.stopSounds[3]);
+		//m_levelInfo.PlayOnFourSpeakers(curWeather.info.sounds[0], curWeather.info.sounds[1], curWeather.info.sounds[2], curWeather.info.sounds[3]);
 	}
 }
 

@@ -31,7 +31,7 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "AlreadyPlayed =" @ AlreadyPlayed $ "LINE_BREAK" ;
+    strOutput = strOutput @ "AlreadyPlayed =" @ AlreadyPlayed $ "LINE_BREAK";
 
     return strOutput;
 }

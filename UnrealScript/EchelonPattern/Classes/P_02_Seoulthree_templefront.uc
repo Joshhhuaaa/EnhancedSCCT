@@ -30,8 +30,8 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "light_flash =" @ light_flash $ "LINE_BREAK" ;
-    strOutput = strOutput @ "look_tanky =" @ look_tanky $ "LINE_BREAK" ;
+    strOutput = strOutput @ "light_flash =" @ light_flash $ "LINE_BREAK";
+    strOutput = strOutput @ "look_tanky =" @ look_tanky $ "LINE_BREAK";
 
     return strOutput;
 }

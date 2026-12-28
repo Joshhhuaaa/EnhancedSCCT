@@ -60,15 +60,15 @@ state s_Flying
 		fRatio = float(Smoke.Emitters[smokeEmitterIdx].LivingParticles) / Smoke.Emitters[smokeEmitterIdx].MaxParticles;
 		fRatio = fclamp(fRatio * 5.f, 0.f, 1.f);
 
-		//log("smoke ratio"@fRatio@Smoke.Emitters[smokeEmitterIdx].LivingParticles@Smoke.Emitters[smokeEmitterIdx].MaxParticles);
-		//log("DetectionVolume Radius: "$(fRatio*fSmokeRadius));
+		//log("smoke ratio" @ fRatio @ Smoke.Emitters[smokeEmitterIdx].LivingParticles @ Smoke.Emitters[smokeEmitterIdx].MaxParticles);
+		//log("DetectionVolume Radius: " $ (fRatio * fSmokeRadius));
 
 		DetectionVolume.SetCollisionSize(fRatio * fSmokeRadius, fRatio * fSmokeRadius);
 		ForEach VisibleCollidingActors(class'EGameplayObject', S, fRatio * fSmokeRadius)
 		{
 			if (S.IsA('ESprinkler'))
 			{
-				//log("Hitting s"@S);
+				//log("Hitting s" @ S);
 				S.TakeDamage(2, Controller.Pawn, S.Location, Vect(0, 0, 0), Vect(0, 0, 0), DM_Gas);
 			}
 		}

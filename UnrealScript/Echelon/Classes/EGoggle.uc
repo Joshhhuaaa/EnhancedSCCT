@@ -242,7 +242,7 @@ function Activate()
 
 function GogLog(coerce string s)
 {
-	//log(s@" EPC "$EPC.Name$"--- CurrentMode["$CurrentMode$"] TargetMode["$TargetMode$"] Move["$GetEnum(enum'eGoggleMovement',eMove)$"] Force["$GetEnum(enum'eForceSwitch',eSwitch)$"] State:"$GetStateName());
+	//log(s @ " EPC " $ EPC.Name $ "--- CurrentMode[" $ CurrentMode $ "] TargetMode[" $ TargetMode $ "] Move[" $ GetEnum(enum'eGoggleMovement', eMove) $ "] Force[" $ GetEnum(enum'eForceSwitch', eSwitch) $ "] State:" $ GetStateName());
 }
 
 function SwitchGoggle();

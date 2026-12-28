@@ -17,13 +17,13 @@ function String GetLevelVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "AgentInjectedAntidote =" @ AgentInjectedAntidote $ "LINE_BREAK" ;
-    strOutput = strOutput @ "AllBombsDisarmed =" @ AllBombsDisarmed $ "LINE_BREAK" ;
-    strOutput = strOutput @ "BombADisarmed =" @ BombADisarmed $ "LINE_BREAK" ;
-    strOutput = strOutput @ "BombBDisarmed =" @ BombBDisarmed $ "LINE_BREAK" ;
-    strOutput = strOutput @ "BombCDisarmed =" @ BombCDisarmed $ "LINE_BREAK" ;
-    strOutput = strOutput @ "CheckChemical =" @ CheckChemical $ "LINE_BREAK" ;
-    strOutput = strOutput @ "ChuHangedUpPhone =" @ ChuHangedUpPhone $ "LINE_BREAK" ;
+    strOutput = strOutput @ "AgentInjectedAntidote =" @ AgentInjectedAntidote $ "LINE_BREAK";
+    strOutput = strOutput @ "AllBombsDisarmed =" @ AllBombsDisarmed $ "LINE_BREAK";
+    strOutput = strOutput @ "BombADisarmed =" @ BombADisarmed $ "LINE_BREAK";
+    strOutput = strOutput @ "BombBDisarmed =" @ BombBDisarmed $ "LINE_BREAK";
+    strOutput = strOutput @ "BombCDisarmed =" @ BombCDisarmed $ "LINE_BREAK";
+    strOutput = strOutput @ "CheckChemical =" @ CheckChemical $ "LINE_BREAK";
+    strOutput = strOutput @ "ChuHangedUpPhone =" @ ChuHangedUpPhone $ "LINE_BREAK";
 
     return strOutput;
 }

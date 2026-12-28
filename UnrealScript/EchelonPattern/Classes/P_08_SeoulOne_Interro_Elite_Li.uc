@@ -31,9 +31,9 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "Interro_end_played =" @ Interro_end_played $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Interro_played =" @ Interro_played $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Interro_take2_played =" @ Interro_take2_played $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Interro_end_played =" @ Interro_end_played $ "LINE_BREAK";
+    strOutput = strOutput @ "Interro_played =" @ Interro_played $ "LINE_BREAK";
+    strOutput = strOutput @ "Interro_take2_played =" @ Interro_take2_played $ "LINE_BREAK";
 
     return strOutput;
 }

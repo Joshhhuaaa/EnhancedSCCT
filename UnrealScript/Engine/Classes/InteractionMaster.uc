@@ -197,7 +197,7 @@ event bool Process_KeyEvent(array<Interaction> InteractionArray,
 	for (Index = 0; Index < InteractionArray.Length; Index++)
 	{
 		// Give each Interaction the chance to process the key event
-	//	Log("*-*-*- I m in interaction master i : "$Index$" : "$InteractionArray[Index]$" "$InteractionArray[Index].Name);
+	//	Log("*-*-*- I m in interaction master i : " $ Index $ " : " $ InteractionArray[Index] $ " " $ InteractionArray[Index].Name);
 
 		if ((InteractionArray[Index].bActive) && (InteractionArray[Index].KeyEvent(Key, Action, Delta)))
 		{

@@ -28,8 +28,8 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "NK_teleport =" @ NK_teleport $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SK_convo =" @ SK_convo $ "LINE_BREAK" ;
+    strOutput = strOutput @ "NK_teleport =" @ NK_teleport $ "LINE_BREAK";
+    strOutput = strOutput @ "SK_convo =" @ SK_convo $ "LINE_BREAK";
 
     return strOutput;
 }

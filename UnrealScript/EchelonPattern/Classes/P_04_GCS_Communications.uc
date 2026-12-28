@@ -33,11 +33,11 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "AntiVirusCommDone =" @ AntiVirusCommDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "BombACommDone =" @ BombACommDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "BombBCommDone =" @ BombBCommDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "BombCCommDone =" @ BombCCommDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "ScareChuCommDone =" @ ScareChuCommDone $ "LINE_BREAK" ;
+    strOutput = strOutput @ "AntiVirusCommDone =" @ AntiVirusCommDone $ "LINE_BREAK";
+    strOutput = strOutput @ "BombACommDone =" @ BombACommDone $ "LINE_BREAK";
+    strOutput = strOutput @ "BombBCommDone =" @ BombBCommDone $ "LINE_BREAK";
+    strOutput = strOutput @ "BombCCommDone =" @ BombCCommDone $ "LINE_BREAK";
+    strOutput = strOutput @ "ScareChuCommDone =" @ ScareChuCommDone $ "LINE_BREAK";
 
     return strOutput;
 }

@@ -42,11 +42,11 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "CurrentAction_OpenShutters_12 =" @ CurrentAction_OpenShutters_12 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "CurrentAction_OpenShutters_34 =" @ CurrentAction_OpenShutters_34 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "CurrentAction_RepairShutters_12 =" @ CurrentAction_RepairShutters_12 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "CurrentAction_RepairShutters_34 =" @ CurrentAction_RepairShutters_34 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "DrillState =" @ DrillState $ "LINE_BREAK" ;
+    strOutput = strOutput @ "CurrentAction_OpenShutters_12 =" @ CurrentAction_OpenShutters_12 $ "LINE_BREAK";
+    strOutput = strOutput @ "CurrentAction_OpenShutters_34 =" @ CurrentAction_OpenShutters_34 $ "LINE_BREAK";
+    strOutput = strOutput @ "CurrentAction_RepairShutters_12 =" @ CurrentAction_RepairShutters_12 $ "LINE_BREAK";
+    strOutput = strOutput @ "CurrentAction_RepairShutters_34 =" @ CurrentAction_RepairShutters_34 $ "LINE_BREAK";
+    strOutput = strOutput @ "DrillState =" @ DrillState $ "LINE_BREAK";
 
     return strOutput;
 }

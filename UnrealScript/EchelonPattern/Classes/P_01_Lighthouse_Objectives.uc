@@ -35,15 +35,15 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "cFrontCourtyardCrateScanned =" @ cFrontCourtyardCrateScanned $ "LINE_BREAK" ;
-    strOutput = strOutput @ "cLookoutCrateScanned =" @ cLookoutCrateScanned $ "LINE_BREAK" ;
-    strOutput = strOutput @ "cRearCourtyardCrateScanned =" @ cRearCourtyardCrateScanned $ "LINE_BREAK" ;
-    strOutput = strOutput @ "cRearDungeonCrateScanned =" @ cRearDungeonCrateScanned $ "LINE_BREAK" ;
-    strOutput = strOutput @ "cWineCellarCrateScanned =" @ cWineCellarCrateScanned $ "LINE_BREAK" ;
-    strOutput = strOutput @ "ExtractionObjectivePopupShown =" @ ExtractionObjectivePopupShown $ "LINE_BREAK" ;
-    strOutput = strOutput @ "NumCratesScanned =" @ NumCratesScanned $ "LINE_BREAK" ;
-    strOutput = strOutput @ "ScanObjectiveAdded =" @ ScanObjectiveAdded $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SecondaryObjComplete =" @ SecondaryObjComplete $ "LINE_BREAK" ;
+    strOutput = strOutput @ "cFrontCourtyardCrateScanned =" @ cFrontCourtyardCrateScanned $ "LINE_BREAK";
+    strOutput = strOutput @ "cLookoutCrateScanned =" @ cLookoutCrateScanned $ "LINE_BREAK";
+    strOutput = strOutput @ "cRearCourtyardCrateScanned =" @ cRearCourtyardCrateScanned $ "LINE_BREAK";
+    strOutput = strOutput @ "cRearDungeonCrateScanned =" @ cRearDungeonCrateScanned $ "LINE_BREAK";
+    strOutput = strOutput @ "cWineCellarCrateScanned =" @ cWineCellarCrateScanned $ "LINE_BREAK";
+    strOutput = strOutput @ "ExtractionObjectivePopupShown =" @ ExtractionObjectivePopupShown $ "LINE_BREAK";
+    strOutput = strOutput @ "NumCratesScanned =" @ NumCratesScanned $ "LINE_BREAK";
+    strOutput = strOutput @ "ScanObjectiveAdded =" @ ScanObjectiveAdded $ "LINE_BREAK";
+    strOutput = strOutput @ "SecondaryObjComplete =" @ SecondaryObjComplete $ "LINE_BREAK";
 
     return strOutput;
 }

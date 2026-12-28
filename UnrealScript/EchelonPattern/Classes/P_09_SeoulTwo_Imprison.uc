@@ -39,8 +39,8 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "seung_out =" @ seung_out $ "LINE_BREAK" ;
-    strOutput = strOutput @ "yeung_out =" @ yeung_out $ "LINE_BREAK" ;
+    strOutput = strOutput @ "seung_out =" @ seung_out $ "LINE_BREAK";
+    strOutput = strOutput @ "yeung_out =" @ yeung_out $ "LINE_BREAK";
 
     return strOutput;
 }

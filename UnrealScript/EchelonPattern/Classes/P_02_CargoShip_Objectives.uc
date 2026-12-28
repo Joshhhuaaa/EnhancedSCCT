@@ -34,15 +34,15 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "FifthContenerFound =" @ FifthContenerFound $ "LINE_BREAK" ;
-    strOutput = strOutput @ "FindLacerdaObjAlreadyDone =" @ FindLacerdaObjAlreadyDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "FindLacerdaObjGived =" @ FindLacerdaObjGived $ "LINE_BREAK" ;
-    strOutput = strOutput @ "FirstContenerFound =" @ FirstContenerFound $ "LINE_BREAK" ;
-    strOutput = strOutput @ "FourthContenerFound =" @ FourthContenerFound $ "LINE_BREAK" ;
-    strOutput = strOutput @ "OppotunityObjDone =" @ OppotunityObjDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SecondaryOBJDone =" @ SecondaryOBJDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SecondContenerFound =" @ SecondContenerFound $ "LINE_BREAK" ;
-    strOutput = strOutput @ "ThierdContenerFound =" @ ThierdContenerFound $ "LINE_BREAK" ;
+    strOutput = strOutput @ "FifthContenerFound =" @ FifthContenerFound $ "LINE_BREAK";
+    strOutput = strOutput @ "FindLacerdaObjAlreadyDone =" @ FindLacerdaObjAlreadyDone $ "LINE_BREAK";
+    strOutput = strOutput @ "FindLacerdaObjGived =" @ FindLacerdaObjGived $ "LINE_BREAK";
+    strOutput = strOutput @ "FirstContenerFound =" @ FirstContenerFound $ "LINE_BREAK";
+    strOutput = strOutput @ "FourthContenerFound =" @ FourthContenerFound $ "LINE_BREAK";
+    strOutput = strOutput @ "OppotunityObjDone =" @ OppotunityObjDone $ "LINE_BREAK";
+    strOutput = strOutput @ "SecondaryOBJDone =" @ SecondaryOBJDone $ "LINE_BREAK";
+    strOutput = strOutput @ "SecondContenerFound =" @ SecondContenerFound $ "LINE_BREAK";
+    strOutput = strOutput @ "ThierdContenerFound =" @ ThierdContenerFound $ "LINE_BREAK";
 
     return strOutput;
 }

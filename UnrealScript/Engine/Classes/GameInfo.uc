@@ -169,20 +169,20 @@ function string GetDefaultPlayerClassName(Controller C)
 	PlayerPawn.AirControl = PlayerPawn.Default.AirControl;
 }*/
 
-/*function NotifyKilled(Controller Killer, Controller Killed, Pawn KilledPawn )
+/*function NotifyKilled(Controller Killer, Controller Killed, Pawn KilledPawn)
 {
 	local Controller C;
 
-	for ( C=Level.ControllerList; C!=None; C=C.nextController )
+	for (C = Level.ControllerList; C != None; C = C.nextController)
 		C.NotifyKilled(Killer, Killed, KilledPawn);
 }*/
 
-/*function Killed( Controller Killer, Controller Killed, Pawn KilledPawn, EDamageType DamageType )
+/*function Killed(Controller Killer, Controller Killed, Pawn KilledPawn, EDamageType DamageType)
 {
 	local String Message, KillerWeapon, OtherWeapon;
 	local name logtype;
 
-	NotifyKilled(Killer,Killed,KilledPawn);
+	NotifyKilled(Killer, Killed, KilledPawn);
 }*/
 
 //-------------------------------------------------------------------------------------

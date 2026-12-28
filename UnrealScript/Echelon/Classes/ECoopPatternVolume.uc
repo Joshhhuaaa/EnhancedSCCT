@@ -42,18 +42,18 @@ function Touch(actor Other)
 
 	if ((EPC != None) && (PatternID != '') && (JumpLabel != ''))
 	{
-		Level.SendPatternEvent(PatternID , JumpLabel , P.Controller);
+		Level.SendPatternEvent(PatternID, JumpLabel, P.Controller);
 		bTriggered = true;
 
 		if (PatternVolumeTriggerMode == AlwaysBoth)
-			Level.SendPatternEvent(PatternID , JumpLabel , EPC.GetPeerEPC());
+			Level.SendPatternEvent(PatternID, JumpLabel, EPC.GetPeerEPC());
 		else if (PatternVolumeTriggerMode == ByDistance)
 		{
 			peerEPC = ECoopPlayerController(EPC.GetPeerEPC());
 			Delta = EPC.Pawn.Location - peerEPC.Pawn.Location;
 			Delta.Z = 0; // 2D
 			if (VSize(Delta) < MaxDistance)
-				Level.SendPatternEvent(PatternID , JumpLabel , peerEPC);
+				Level.SendPatternEvent(PatternID, JumpLabel, peerEPC);
 		}
 	}
 }

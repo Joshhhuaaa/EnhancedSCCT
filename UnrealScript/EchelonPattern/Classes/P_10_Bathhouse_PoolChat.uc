@@ -31,9 +31,9 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "FromLockers =" @ FromLockers $ "LINE_BREAK" ;
-    strOutput = strOutput @ "FromMainBath =" @ FromMainBath $ "LINE_BREAK" ;
-    strOutput = strOutput @ "PatternPlayed =" @ PatternPlayed $ "LINE_BREAK" ;
+    strOutput = strOutput @ "FromLockers =" @ FromLockers $ "LINE_BREAK";
+    strOutput = strOutput @ "FromMainBath =" @ FromMainBath $ "LINE_BREAK";
+    strOutput = strOutput @ "PatternPlayed =" @ PatternPlayed $ "LINE_BREAK";
 
     return strOutput;
 }

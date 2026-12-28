@@ -32,10 +32,10 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "DisarmBombPopupDone =" @ DisarmBombPopupDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "EliminateSoldierPopupDone =" @ EliminateSoldierPopupDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "PlaceBug =" @ PlaceBug $ "LINE_BREAK" ;
-    strOutput = strOutput @ "ToxinSecured =" @ ToxinSecured $ "LINE_BREAK" ;
+    strOutput = strOutput @ "DisarmBombPopupDone =" @ DisarmBombPopupDone $ "LINE_BREAK";
+    strOutput = strOutput @ "EliminateSoldierPopupDone =" @ EliminateSoldierPopupDone $ "LINE_BREAK";
+    strOutput = strOutput @ "PlaceBug =" @ PlaceBug $ "LINE_BREAK";
+    strOutput = strOutput @ "ToxinSecured =" @ ToxinSecured $ "LINE_BREAK";
 
     return strOutput;
 }

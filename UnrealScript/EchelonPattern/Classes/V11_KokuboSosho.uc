@@ -24,20 +24,20 @@ function String GetLevelVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "BaseAlertActive =" @ BaseAlertActive $ "LINE_BREAK" ;
-    strOutput = strOutput @ "BeenCaptured =" @ BeenCaptured $ "LINE_BREAK" ;
-    strOutput = strOutput @ "BonusGot =" @ BonusGot $ "LINE_BREAK" ;
-    strOutput = strOutput @ "FailFlag =" @ FailFlag $ "LINE_BREAK" ;
-    strOutput = strOutput @ "GarageOpened =" @ GarageOpened $ "LINE_BREAK" ;
-    strOutput = strOutput @ "GSDFaccessed =" @ GSDFaccessed $ "LINE_BREAK" ;
-    strOutput = strOutput @ "InfoOnLTL =" @ InfoOnLTL $ "LINE_BREAK" ;
-    strOutput = strOutput @ "ISDFserversOUT =" @ ISDFserversOUT $ "LINE_BREAK" ;
-    strOutput = strOutput @ "LoobyConversationPlayed =" @ LoobyConversationPlayed $ "LINE_BREAK" ;
-    strOutput = strOutput @ "MeetingStarted =" @ MeetingStarted $ "LINE_BREAK" ;
-    strOutput = strOutput @ "NonLethal =" @ NonLethal $ "LINE_BREAK" ;
-    strOutput = strOutput @ "OfficersMet =" @ OfficersMet $ "LINE_BREAK" ;
-    strOutput = strOutput @ "OtomoSpeech =" @ OtomoSpeech $ "LINE_BREAK" ;
-    strOutput = strOutput @ "WarRoomIsDone =" @ WarRoomIsDone $ "LINE_BREAK" ;
+    strOutput = strOutput @ "BaseAlertActive =" @ BaseAlertActive $ "LINE_BREAK";
+    strOutput = strOutput @ "BeenCaptured =" @ BeenCaptured $ "LINE_BREAK";
+    strOutput = strOutput @ "BonusGot =" @ BonusGot $ "LINE_BREAK";
+    strOutput = strOutput @ "FailFlag =" @ FailFlag $ "LINE_BREAK";
+    strOutput = strOutput @ "GarageOpened =" @ GarageOpened $ "LINE_BREAK";
+    strOutput = strOutput @ "GSDFaccessed =" @ GSDFaccessed $ "LINE_BREAK";
+    strOutput = strOutput @ "InfoOnLTL =" @ InfoOnLTL $ "LINE_BREAK";
+    strOutput = strOutput @ "ISDFserversOUT =" @ ISDFserversOUT $ "LINE_BREAK";
+    strOutput = strOutput @ "LoobyConversationPlayed =" @ LoobyConversationPlayed $ "LINE_BREAK";
+    strOutput = strOutput @ "MeetingStarted =" @ MeetingStarted $ "LINE_BREAK";
+    strOutput = strOutput @ "NonLethal =" @ NonLethal $ "LINE_BREAK";
+    strOutput = strOutput @ "OfficersMet =" @ OfficersMet $ "LINE_BREAK";
+    strOutput = strOutput @ "OtomoSpeech =" @ OtomoSpeech $ "LINE_BREAK";
+    strOutput = strOutput @ "WarRoomIsDone =" @ WarRoomIsDone $ "LINE_BREAK";
 
     return strOutput;
 }

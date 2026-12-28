@@ -28,8 +28,8 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "NPC1_ps_done =" @ NPC1_ps_done $ "LINE_BREAK" ;
-    strOutput = strOutput @ "NPC2_ps_done =" @ NPC2_ps_done $ "LINE_BREAK" ;
+    strOutput = strOutput @ "NPC1_ps_done =" @ NPC1_ps_done $ "LINE_BREAK";
+    strOutput = strOutput @ "NPC2_ps_done =" @ NPC2_ps_done $ "LINE_BREAK";
 
     return strOutput;
 }

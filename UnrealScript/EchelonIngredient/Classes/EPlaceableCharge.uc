@@ -11,7 +11,7 @@ state s_PawnPlacement
 {
 	function Timer()
 	{
-		//log("Timer"@Interaction@epc);
+		//log("Timer" @ Interaction @ epc);
 		if (epc != None)
 			Interaction.PostInteract(epc);
 		//EGameplayObject(Base).DestroyObject();

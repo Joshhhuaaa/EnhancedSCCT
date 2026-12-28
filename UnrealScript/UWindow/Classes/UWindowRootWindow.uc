@@ -211,13 +211,13 @@ function DrawMouse(Canvas C)
 	C.DrawColor.G = 0;
 	C.DrawColor.B = 0;
 	C.SetPos(MouseX * GUIScale - MouseWindow.Cursor.HotX, MouseY * GUIScale - MouseWindow.Cursor.HotY);
-	C.DrawText( GetPlayerOwner().GetItemName(string(MouseWindow))$" "$int(MouseX * GUIScale)$", "$int(MouseY * GUIScale)$" ("$int(X)$", "$int(Y)$")");
+	C.DrawText(GetPlayerOwner().GetItemName(string(MouseWindow)) $ " " $ int(MouseX * GUIScale) $ ", " $ int(MouseY * GUIScale) $ " (" $ int(X) $ ", " $ int(Y) $ ")");
 
 	C.DrawColor.R = 255;
 	C.DrawColor.G = 255;
 	C.DrawColor.B = 0;
 	C.SetPos(-1 + MouseX * GUIScale - MouseWindow.Cursor.HotX, -1 + MouseY * GUIScale - MouseWindow.Cursor.HotY);
-	C.DrawText( GetPlayerOwner().GetItemName(string(MouseWindow))$" "$int(MouseX * GUIScale)$", "$int(MouseY * GUIScale)$" ("$int(X)$", "$int(Y)$")");
+	C.DrawText(GetPlayerOwner().GetItemName(string(MouseWindow)) $ " " $ int(MouseX * GUIScale) $ ", " $ int(MouseY * GUIScale) $ " (" $ int(X) $ ", " $ int(Y) $ ")");
 
 	*/
 }
@@ -262,7 +262,7 @@ function CaptureMouse(optional UWindowWindow W)
 	bMouseCapture = true;
 	if (W != None)
 		MouseWindow = W;
-	//Log(MouseWindow.Class$": Captured Mouse");
+	//Log(MouseWindow.Class $ ": Captured Mouse");
 }
 
 function Texture GetLookAndFeelTexture()
@@ -277,7 +277,7 @@ function bool IsActive()
 
 function AddHotkeyWindow(UWindowWindow W)
 {
-//	Log("Adding hotkeys for "$W);
+//	Log("Adding hotkeys for " $ W);
 	UWindowHotkeyWindowList(HotkeyWindows.Insert(class'UWindowHotkeyWindowList')).Window = W;
 }
 
@@ -285,7 +285,7 @@ function RemoveHotkeyWindow(UWindowWindow W)
 {
 	local UWindowHotkeyWindowList L;
 
-//	Log("Removing hotkeys for "$W);
+//	Log("Removing hotkeys for " $ W);
 
 	L = HotkeyWindows.FindWindow(W);
 	if (L != None)

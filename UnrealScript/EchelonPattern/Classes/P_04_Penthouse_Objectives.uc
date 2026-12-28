@@ -28,8 +28,8 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "Bump_already_called =" @ Bump_already_called $ "LINE_BREAK" ;
-    strOutput = strOutput @ "opp2_cancelled =" @ opp2_cancelled $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Bump_already_called =" @ Bump_already_called $ "LINE_BREAK";
+    strOutput = strOutput @ "opp2_cancelled =" @ opp2_cancelled $ "LINE_BREAK";
 
     return strOutput;
 }

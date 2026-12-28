@@ -184,7 +184,7 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "GotOut =" @ GotOut $ "LINE_BREAK" ;
+    strOutput = strOutput @ "GotOut =" @ GotOut $ "LINE_BREAK";
 
     return strOutput;
 }

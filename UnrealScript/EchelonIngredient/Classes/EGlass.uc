@@ -25,7 +25,7 @@ function Destructed()
 	//    thus messing with the array while looping
 	while (Attached.Length > 0)
 	{
-		//Log(self$" broken loses attach"@Attached[i]);
+		//Log(self $ " broken loses attach" @ Attached[i]);
 		if (Attached[0].bIsGameplayObject)
 			EGameplayObject(Attached[0]).TakeHit();
 		else

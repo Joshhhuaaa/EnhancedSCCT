@@ -33,7 +33,7 @@ function PostBeginPlay()
 function Deactivate(bool Success)
 {
 	// Only send when defuse is good.
-	//if( Success )
+	//if (Success)
 }
 
 event Destroyed()
@@ -298,7 +298,7 @@ state() s_OnWall
 		else
 			MovementThreshold = default.MovementThreshold;
 
-		//Log("VolumeTriggered Emitting="$Emitting$" Displacement="$VSize(EventInstigator.Velocity)$" MovementThreshold="$MovementThreshold);
+		//Log("VolumeTriggered Emitting=" $ Emitting $ " Displacement=" $ VSize(EventInstigator.Velocity) $ " MovementThreshold=" $ MovementThreshold);
 		if (Emitting && VSize(EventInstigator.Velocity) > MovementThreshold)
 		{
 			Hit = Trace(HitLocation, HitNormal, EventInstigator.Location, Location, , , ETT_AsProj);
@@ -317,7 +317,7 @@ state() s_OnWall
 		// No more need for this
 		DetectionVolume.Destroy();
 
-		//log("trying to deactivate .. will explode?"@Emitting@Success);
+		//log("trying to deactivate .. will explode?" @ Emitting @ Success);
 
 		Global.Deactivate(Success);
 	}

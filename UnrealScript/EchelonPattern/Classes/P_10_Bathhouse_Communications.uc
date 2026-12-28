@@ -29,7 +29,7 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "Com_SpyNotFoundMeetingStart_Played =" @ Com_SpyNotFoundMeetingStart_Played $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Com_SpyNotFoundMeetingStart_Played =" @ Com_SpyNotFoundMeetingStart_Played $ "LINE_BREAK";
 
     return strOutput;
 }

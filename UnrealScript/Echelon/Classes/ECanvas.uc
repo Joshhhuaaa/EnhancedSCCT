@@ -34,10 +34,10 @@ var color TextBlack;
 var color TextGreen;
 
 native(3000) final function BeginScene(int X, int Y, int Width, int Height, float RWidth, float RHeight, optional int ClearFlags);
-native(3001) final function DrawPlayerPortal(PlayerController Player, optional int ClearFlags , optional float blur_coef);
+native(3001) final function DrawPlayerPortal(PlayerController Player, optional int ClearFlags, optional float blur_coef);
 native(3002) final function DrawCameraPortal(vector CamLocation, rotator CamRotation, optional float FOV, optional int ClearFlags, optional float blur_coef);
 native(3003) final function DrawScaleText(coerce string Text, float Scale, optional bool CR);
-//native(3004) final function DrawTextZone( coerce string Text, float Scale, int Line1, int Line2, optional bool CR );
+//native(3004) final function DrawTextZone(coerce string Text, float Scale, int Line1, int Line2, optional bool CR);
 native(3005) final function SetRenderState(int State, bool Value);
 native(3006) final function DrawActorPortal(actor Actor, vector CamLocation, rotator CamRotation, optional int FOV, optional int ClearFlags, optional bool WireFrame);
 native(3007) final function CreateDepthMask(int X, int Y, int Width, int Height, texture clear_mask, byte alpha_ref, bool inv);

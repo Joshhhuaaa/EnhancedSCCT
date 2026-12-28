@@ -27,7 +27,7 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "WhereIsNPC =" @ WhereIsNPC $ "LINE_BREAK" ;
+    strOutput = strOutput @ "WhereIsNPC =" @ WhereIsNPC $ "LINE_BREAK";
 
     return strOutput;
 }

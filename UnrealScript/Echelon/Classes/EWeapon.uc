@@ -95,7 +95,7 @@ native(1056) final function bool FireEffectsNecessary();
 event AnimEnd(int Channel)
 {
 }
-function ForceReload ()
+function ForceReload()
 {
 }
 //------------------------------------------------------------------------
@@ -127,13 +127,13 @@ function bool NotifyPickup(Controller Instigator)
 
 event ResetAttachment(EWeaponAttachment Attachment, vector AttachmentOffset)
 {
-	//Log("ResetAttachment"@Attachment@AttachmentOffset);
+	//Log("ResetAttachment" @ Attachment @ AttachmentOffset);
 	if (Attachment == None)
 		return;
 
 	Attachment.SetBase(self);
-	//if( AttachmentOffset == Vect(0,0,0) )
-	//	Log(self$" WARNING: ResetAttachment called with invalid offset");
+	//if (AttachmentOffset == Vect(0, 0, 0))
+	//	Log(self $ " WARNING: ResetAttachment called with invalid offset");
 	Attachment.SetRelativeLocation(AttachmentOffset);
 	Attachment.SetRelativeRotation(rot(0, 0, 0));
 	Attachment.bHidden = false;
@@ -197,7 +197,7 @@ event bool ReloadAttach();
 
 function bool Reload()
 {
-	//Log("Reload"@Controller@Controller.MayReload()@AmmoPool.ClipAmmo@AmmoPool.ClipCapacity@AmmoPool.TotalAmmo > AmmoPool.ClipAmmo);
+	//Log("Reload" @ Controller @ Controller.MayReload() @ AmmoPool.ClipAmmo @ AmmoPool.ClipCapacity @ AmmoPool.TotalAmmo > AmmoPool.ClipAmmo);
 	if (Controller != None &&
 		Controller.MayReload() &&						// Can actually reload
 		AmmoPool.ClipAmmo < AmmoPool.ClipCapacity &&	// Clip not full
@@ -213,7 +213,7 @@ function StepSwitchAttach(int Step);
 
 function OutOfAmmo()
 {
-	//if( Controller != none )
+	//if (Controller != none)
 	//	Controller.NotifyOutOfAmmo();
 }
 
@@ -224,9 +224,9 @@ function bool SwitchROF()
 {
 	switch (eROFMode)
 	{
-		case ROF_Single : eROFMode = ROF_Burst; return true;
-		case ROF_Burst : eROFMode = ROF_Auto; return true;
-		case ROF_Auto :	eROFMode = ROF_Single; return true;
+		case ROF_Single: eROFMode = ROF_Burst; return true;
+		case ROF_Burst: eROFMode = ROF_Auto; return true;
+		case ROF_Auto:	eROFMode = ROF_Single; return true;
 	}
 }
 
@@ -239,11 +239,11 @@ function int GetNbBulletsFromROF()
 {
 	switch (eROFMode)
 	{
-		case ROF_Single :
+		case ROF_Single:
 			return 1;
-		case ROF_Burst :
+		case ROF_Burst:
 			return Min(3, AmmoPool.ClipAmmo);
-		case ROF_Auto :
+		case ROF_Auto:
 			return AmmoPool.ClipAmmo;
 	}
 }
@@ -262,8 +262,8 @@ state s_Flying
 		bBounce				= false;
 		//bFixedRotationDir	= false;
 		//bRotateToDesired	= true;
-		//RotationRate		= Rot(65535,65535,65535);
-		//DesiredRotation		= Rot(0,0,16383); // Should be floor normal
+		//RotationRate		= Rot(65535, 65535, 65535);
+		//DesiredRotation		= Rot(0, 0, 16383); // Should be floor normal
 	}
 
 	function Landed(vector HitNormal)
@@ -320,7 +320,7 @@ state s_Selected
 			Fire();
 	}
 
-	function ForceReload ()
+	function ForceReload()
 	{
 		ReloadAmmo();
 	}
@@ -408,7 +408,7 @@ state s_Reloading
 		GotoState('s_Selected');
 	}
 
-	function ForceReload ()
+	function ForceReload()
 	{
 		// Change clip
 		ReloadAmmo();
@@ -429,18 +429,18 @@ state s_Reloading
 			return;
 		switch (Step)
 		{
-			case 1 :
+			case 1:
 				EPawn(Controller.Pawn).AttachToBone(Magazine, MagazineTag);
 				Magazine.SetRelativeLocation(vect(0, 0, 0));
 				Magazine.SetRelativeRotation(rot(0, 0, 0));
 				break;
-			case 2 :
+			case 2:
 				Magazine.bHidden = true;
 				break;
-			case 3 :
+			case 3:
 				Magazine.bHidden = false;
 				break;
-			case 4 :
+			case 4:
 				EPawn(Controller.Pawn).DetachFromBone(Magazine);
 				ResetAttachment(Magazine, Magazine.AttachOffset);
 				break;
@@ -463,15 +463,15 @@ state s_Firing
 
 		switch (eROFMode)
 		{
-			case ROF_Single :
+			case ROF_Single:
 				if (Controller.bIsPlayer)
 					Controller(owner).pawn.PlaySound(FireSingleShotSound, SLOT_SFXNoOcc, 0.0f, FADE_LINEAR, FireNoiseLevel);
 				else
 					PlaySound(FireSingleShotSound, SLOT_SFXNoOcc);
 				break;
-			case ROF_Burst :
+			case ROF_Burst:
 				break;
-			case ROF_Auto :
+			case ROF_Auto:
 				if (Controller.bIsPlayer)
 					Controller(owner).pawn.PlaySound(FireAutomaticSound, SLOT_SFXNoOcc, 0.0f, FADE_LINEAR, FireNoiseLevel);
 				else
@@ -535,8 +535,8 @@ state s_Firing
 				{
 					FireEffectInstance = spawn(FireEffect, self, , muzzlePos);
 					FireEffectInstance.AutoDestroy = false;
-					//for(idxEmitter=0; idxEmitter<FireEffectInstance.Emitters.Length; ++idxEmitter)
-					//	FireEffectInstance.Emitters[idxEmitter].AutoDestroy=false;
+					//for (idxEmitter = 0; idxEmitter < FireEffectInstance.Emitters.Length; ++idxEmitter)
+					//	FireEffectInstance.Emitters[idxEmitter].AutoDestroy = false;
 				}
 
 				// move the fire effect, reset

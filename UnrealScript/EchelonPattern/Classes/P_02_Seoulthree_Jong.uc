@@ -51,8 +51,8 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "escapes =" @ escapes $ "LINE_BREAK" ;
-    strOutput = strOutput @ "talkedalready =" @ talkedalready $ "LINE_BREAK" ;
+    strOutput = strOutput @ "escapes =" @ escapes $ "LINE_BREAK";
+    strOutput = strOutput @ "talkedalready =" @ talkedalready $ "LINE_BREAK";
 
     return strOutput;
 }

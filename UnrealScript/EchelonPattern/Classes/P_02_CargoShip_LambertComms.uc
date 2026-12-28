@@ -46,10 +46,10 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "FisherEntersTheHold3A =" @ FisherEntersTheHold3A $ "LINE_BREAK" ;
-    strOutput = strOutput @ "GetLacLocSpeechDone =" @ GetLacLocSpeechDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "PumpActivat =" @ PumpActivat $ "LINE_BREAK" ;
-    strOutput = strOutput @ "ShouldHaveInterDone =" @ ShouldHaveInterDone $ "LINE_BREAK" ;
+    strOutput = strOutput @ "FisherEntersTheHold3A =" @ FisherEntersTheHold3A $ "LINE_BREAK";
+    strOutput = strOutput @ "GetLacLocSpeechDone =" @ GetLacLocSpeechDone $ "LINE_BREAK";
+    strOutput = strOutput @ "PumpActivat =" @ PumpActivat $ "LINE_BREAK";
+    strOutput = strOutput @ "ShouldHaveInterDone =" @ ShouldHaveInterDone $ "LINE_BREAK";
 
     return strOutput;
 }

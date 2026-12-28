@@ -28,8 +28,8 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "LobbyExecPolConvoNPC =" @ LobbyExecPolConvoNPC $ "LINE_BREAK" ;
-    strOutput = strOutput @ "LobbyExecPolConvoSam =" @ LobbyExecPolConvoSam $ "LINE_BREAK" ;
+    strOutput = strOutput @ "LobbyExecPolConvoNPC =" @ LobbyExecPolConvoNPC $ "LINE_BREAK";
+    strOutput = strOutput @ "LobbyExecPolConvoSam =" @ LobbyExecPolConvoSam $ "LINE_BREAK";
 
     return strOutput;
 }

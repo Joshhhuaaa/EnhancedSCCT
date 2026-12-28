@@ -141,7 +141,7 @@ function Paint(Canvas C, float MouseX, float MouseY)
 	{
 		SkipCount = VertSB.Pos;
 		L = UWindowDynamicTextRow(List.Next);
-		for (i = 0; i < SkipCount && (L != None) ; i++)
+		for (i = 0; i < SkipCount && (L != None); i++)
 			L = UWindowDynamicTextRow(L.Next);
 
 		if (bVCenter && Count <= VisibleRows)
@@ -184,7 +184,7 @@ function Paint(Canvas C, float MouseX, float MouseY)
 	{
 		SkipCount = Max(0, Count - (VisibleRows + VertSB.Pos));
 		L = UWindowDynamicTextRow(List.Last);
-		for (i = 0; i < SkipCount && (L != List) ; i++)
+		for (i = 0; i < SkipCount && (L != List); i++)
 			L = UWindowDynamicTextRow(L.Prev);
 
 		Y = WinHeight - DefaultTextHeight;

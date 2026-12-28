@@ -18,7 +18,7 @@ state s_Flying
 		ImpactPlayed = false;
 
 		//detection volume
-		DetectionZone = Spawn(class'EDetect' , self);
+		DetectionZone = Spawn(class'EDetect', self);
 
 		// No pickup once thrown
 		bPickable = false;

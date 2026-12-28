@@ -114,78 +114,78 @@ function LinkNPCAnims()
 	}
 
 	//map specific - to be remove eventually
-	/*if(Mesh != None && !EchelonGameInfo(Level.Game).m_bRemoveSpecificAnims )
+	/*if (Mesh != None && !EchelonGameInfo(Level.Game).m_bRemoveSpecificAnims)
 	{
 		Anim = MeshAnimation(DynamicLoadObject("NPC.ButnAnims", class'MeshAnimation'));
-		LinkSkelAnim( Anim );
+		LinkSkelAnim(Anim);
 		Anim = MeshAnimation(DynamicLoadObject("NPC.FixxAnims", class'MeshAnimation'));
-		LinkSkelAnim( Anim );
+		LinkSkelAnim(Anim);
 		Anim = MeshAnimation(DynamicLoadObject("NPC.InvAnims", class'MeshAnimation'));
-		LinkSkelAnim( Anim );
+		LinkSkelAnim(Anim);
 		Anim = MeshAnimation(DynamicLoadObject("NPC.LtopAnims", class'MeshAnimation'));
-		LinkSkelAnim( Anim );
+		LinkSkelAnim(Anim);
 		Anim = MeshAnimation(DynamicLoadObject("NPC.MappAnims", class'MeshAnimation'));
-		LinkSkelAnim( Anim );
+		LinkSkelAnim(Anim);
 		Anim = MeshAnimation(DynamicLoadObject("NPC.PhoneAnims", class'MeshAnimation'));
-		LinkSkelAnim( Anim );
+		LinkSkelAnim(Anim);
 		Anim = MeshAnimation(DynamicLoadObject("NPC.PissAnims", class'MeshAnimation'));
-		LinkSkelAnim( Anim );
+		LinkSkelAnim(Anim);
 		Anim = MeshAnimation(DynamicLoadObject("NPC.ReadAnims", class'MeshAnimation'));
-		LinkSkelAnim( Anim );
+		LinkSkelAnim(Anim);
 		Anim = MeshAnimation(DynamicLoadObject("NPC.SalutAnims", class'MeshAnimation'));
-		LinkSkelAnim( Anim );
+		LinkSkelAnim(Anim);
 		Anim = MeshAnimation(DynamicLoadObject("NPC.OrdiAnims", class'MeshAnimation'));
-		LinkSkelAnim( Anim );
+		LinkSkelAnim(Anim);
 		Anim = MeshAnimation(DynamicLoadObject("NPC.MicrAnims", class'MeshAnimation'));
-		LinkSkelAnim( Anim );
+		LinkSkelAnim(Anim);
 		Anim = MeshAnimation(DynamicLoadObject("NPC.ValvAnims", class'MeshAnimation'));
-		LinkSkelAnim( Anim );
+		LinkSkelAnim(Anim);
 		Anim = MeshAnimation(DynamicLoadObject("NPC.WetAnims", class'MeshAnimation'));
-		LinkSkelAnim( Anim );
+		LinkSkelAnim(Anim);
 		Anim = MeshAnimation(DynamicLoadObject("NPC.CarrAnims", class'MeshAnimation'));
-		LinkSkelAnim( Anim );
+		LinkSkelAnim(Anim);
 		Anim = MeshAnimation(DynamicLoadObject("NPC.DoorAnims", class'MeshAnimation'));
-		LinkSkelAnim( Anim );
+		LinkSkelAnim(Anim);
 		Anim = MeshAnimation(DynamicLoadObject("NPC.FlarAnims", class'MeshAnimation'));
-		LinkSkelAnim( Anim );
+		LinkSkelAnim(Anim);
 		Anim = MeshAnimation(DynamicLoadObject("NPC.FlashlightAnims", class'MeshAnimation'));
-		LinkSkelAnim( Anim );
+		LinkSkelAnim(Anim);
 		Anim = MeshAnimation(DynamicLoadObject("NPC.FlipAnims", class'MeshAnimation'));
-		LinkSkelAnim( Anim );
+		LinkSkelAnim(Anim);
 		Anim = MeshAnimation(DynamicLoadObject("NPC.JumpAnims", class'MeshAnimation'));
-		LinkSkelAnim( Anim );
+		LinkSkelAnim(Anim);
 		Anim = MeshAnimation(DynamicLoadObject("NPC.KickAnims", class'MeshAnimation'));
-		LinkSkelAnim( Anim );
+		LinkSkelAnim(Anim);
 		Anim = MeshAnimation(DynamicLoadObject("NPC.KPadAnims", class'MeshAnimation'));
-		LinkSkelAnim( Anim );
+		LinkSkelAnim(Anim);
 		Anim = MeshAnimation(DynamicLoadObject("NPC.LaddAnims", class'MeshAnimation'));
-		LinkSkelAnim( Anim );
+		LinkSkelAnim(Anim);
 		Anim = MeshAnimation(DynamicLoadObject("NPC.LaidAnims", class'MeshAnimation'));
-		LinkSkelAnim( Anim );
+		LinkSkelAnim(Anim);
 		Anim = MeshAnimation(DynamicLoadObject("NPC.MoppAnims", class'MeshAnimation'));
-		LinkSkelAnim( Anim );
+		LinkSkelAnim(Anim);
 		Anim = MeshAnimation(DynamicLoadObject("NPC.PickAnims", class'MeshAnimation'));
-		LinkSkelAnim( Anim );
+		LinkSkelAnim(Anim);
 		Anim = MeshAnimation(DynamicLoadObject("NPC.ProMAnims", class'MeshAnimation'));
-		LinkSkelAnim( Anim );
+		LinkSkelAnim(Anim);
 		Anim = MeshAnimation(DynamicLoadObject("NPC.RadiAnims", class'MeshAnimation'));
-		LinkSkelAnim( Anim );
+		LinkSkelAnim(Anim);
 		Anim = MeshAnimation(DynamicLoadObject("NPC.ScanAnims", class'MeshAnimation'));
-		LinkSkelAnim( Anim );
+		LinkSkelAnim(Anim);
 		Anim = MeshAnimation(DynamicLoadObject("NPC.SDorAnims", class'MeshAnimation'));
-		LinkSkelAnim( Anim );
+		LinkSkelAnim(Anim);
 		Anim = MeshAnimation(DynamicLoadObject("NPC.SittAnims", class'MeshAnimation'));
-		LinkSkelAnim( Anim );
+		LinkSkelAnim(Anim);
 		Anim = MeshAnimation(DynamicLoadObject("NPC.SrchAnims", class'MeshAnimation'));
-		LinkSkelAnim( Anim );
+		LinkSkelAnim(Anim);
 		Anim = MeshAnimation(DynamicLoadObject("NPC.SrchMiAnims", class'MeshAnimation'));
-		LinkSkelAnim( Anim );
+		LinkSkelAnim(Anim);
 		Anim = MeshAnimation(DynamicLoadObject("NPC.SwitchAnims", class'MeshAnimation'));
-		LinkSkelAnim( Anim );
+		LinkSkelAnim(Anim);
 		Anim = MeshAnimation(DynamicLoadObject("NPC.TeleAnims", class'MeshAnimation'));
-		LinkSkelAnim( Anim );
+		LinkSkelAnim(Anim);
 		Anim = MeshAnimation(DynamicLoadObject("NPC.ZippAnims", class'MeshAnimation'));
-		LinkSkelAnim( Anim );
+		LinkSkelAnim(Anim);
 	}*/
 }
 
@@ -295,12 +295,12 @@ function Trigger(actor Other, pawn EventInstigator, optional Name EventID)
 		bUseNonLethalWeapon = false;
 		bUseLethalWeapon	= true;
 		SetWeaponLethalness();
-		//if( CurrentWeapon != None )
+		//if (CurrentWeapon != None)
 		//{
 		//	CurrentWeapon.AmmoPool.BulletType = BU_Standard;
 		//	CurrentWeapon.bOnlySingle = false;
-		//	CurrentWeapon.FireSingleShotSound=Sound'SCX_Gun.Play_Switch_Ak101_Sin';
-		//	if(CurrentWeapon.MuzzleFlash == None)
+		//	CurrentWeapon.FireSingleShotSound = Sound'SCX_Gun.Play_Switch_Ak101_Sin';
+		//	if (CurrentWeapon.MuzzleFlash == None)
 		//	{
 		//		CurrentWeapon.RefreshMuzzleFlash();
 		//	}
@@ -311,12 +311,12 @@ function Trigger(actor Other, pawn EventInstigator, optional Name EventID)
 		bUseNonLethalWeapon = true;
 		bUseLethalWeapon	= false;
 		SetWeaponLethalness();
-		//if( CurrentWeapon != None )
+		//if (CurrentWeapon != None)
 		//{
 		//	CurrentWeapon.AmmoPool.BulletType = BU_Shocker;
 		//	CurrentWeapon.bOnlySingle = true;
-		//	CurrentWeapon.FireSingleShotSound=Sound'FisherEquipement.Play_FN2000Launch';
-		//	if(CurrentWeapon.MuzzleFlash != None)
+		//	CurrentWeapon.FireSingleShotSound = Sound'FisherEquipement.Play_FN2000Launch';
+		//	if (CurrentWeapon.MuzzleFlash != None)
 		//	{
 		//		CurrentWeapon.MuzzleFlash.Destroy();
 		//	}
@@ -395,7 +395,7 @@ function InitAnims()
 {
 	// fill most anim reference's w/ dummy names so if something is called w/out being set,
 	// we know which animation is missing
-	//plog("************************* InitAnims ******************************* PAWN: "$self);
+	//plog("************************* InitAnims ******************************* PAWN: " $ self);
 
 	switch (WeaponHandedness)
 	{
@@ -1315,7 +1315,7 @@ function InitAnims()
 //-----------------------------------[Frederic Blais - 28 Aug 2003]-----
 // SetSpecialSet (This function should be call every frame)
 //------------------------------------------------------------------------
-event SetSpecialSet(AnimSet NewSet , bool bIsSetA)
+event SetSpecialSet(AnimSet NewSet, bool bIsSetA)
 {
 	bAdditiveSet = true;
 
@@ -1599,9 +1599,9 @@ function NotifyShotJustMissed(Pawn Instigator)
 //------------------------------------------------------------------------
 function SetVolumeZone(bool bEntering, EVolume Volume)
 {
-	/*if ( Volume.bFlashlightVolume )
+	/*if (Volume.bFlashlightVolume)
 	{
-		if ( bEntering )
+		if (bEntering)
 			AI.bInFlashlightVolume = true;
 		else
 			AI.bInFlashLightVolume = false;
@@ -1687,13 +1687,13 @@ function name GetWeaponSelectAnim()
 		// weapon selection depends on the handedness of the weapon this AI owns
 		switch (WeaponHandedness)
 		{
-			case 0 :
+			case 0:
 				return '';
 
-			case 1 :
+			case 1:
 				return 'DrawCrAlLb1';
 
-			case 2 :
+			case 2:
 				return 'DrawCrAlBg2';
 		}
 	}
@@ -1702,13 +1702,13 @@ function name GetWeaponSelectAnim()
 		// weapon selection depends on the handedness of the weapon this AI owns
 		switch (WeaponHandedness)
 		{
-			case 0 :
+			case 0:
 				return '';
 
-			case 1 :
+			case 1:
 				return 'DrawStAlLb1';
 
-			case 2 :
+			case 2:
 				return 'DrawStAlBg2';
 		}
 	}
@@ -1763,40 +1763,40 @@ function PlayHitE(int PillTag, Vector HitLocation, Vector Momentum)
 
 	Switch (PillTag)
 	{
-		case P_Head :
-		case P_LBody :
-		case P_LChest :
-		case P_RBody :
-		case P_RChest :
+		case P_Head:
+		case P_LBody:
+		case P_LChest:
+		case P_RBody:
+		case P_RChest:
 			AnimName = AHurtHead;
 			break;
 
-		case P_LUpperArm :
-		case P_LForeArm :
-		case P_LHand :
+		case P_LUpperArm:
+		case P_LForeArm:
+		case P_LHand:
 			AnimName = AHurtHandLeft;
 			break;
 
-		case P_RUpperArm :
-		case P_RForeArm :
-		case P_RHand :
+		case P_RUpperArm:
+		case P_RForeArm:
+		case P_RHand:
 			AnimName = AHurtHandRight;
 			break;
 
-		case P_LThigh :
-		case P_LCalf :
-		case P_LFoot :
+		case P_LThigh:
+		case P_LCalf:
+		case P_LFoot:
 			AnimName = AHurtFootLeft;
 			break;
 
-		case P_RThigh :
-		case P_RCalf :
-		case P_RFoot :
+		case P_RThigh:
+		case P_RCalf:
+		case P_RFoot:
 			AnimName = AHurtFootRight;
 			break;
 	}
 
-	//log( "*** PillTag: "$PillTag$" Anim name: "$AnimName );
+	//log("*** PillTag: " $ PillTag $ " Anim name: " $ AnimName);
 
 	if (AnimName == '')
 	{

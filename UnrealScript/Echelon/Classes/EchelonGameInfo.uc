@@ -136,7 +136,7 @@ function PostBeginPlay()
 		//spawn variable class
 		VarObject = spawn(VarObjectClassName, self);
 
-		//log("Variable class for the game spawned: "$VarObject);
+		//log("Variable class for the game spawned: " $ VarObject);
 	}
 
 	// set EchelonLevelInfo reference
@@ -215,7 +215,7 @@ event Setup(int playerID, PlayerController newPlayer)
 	switch (playerID)
 	{
 
-		case 0 :
+		case 0:
 			log("EchelonGameInfo.Setup Local Player");
 			pPlayer = EPlayerController(newPlayer);
 			PlayerC = newPlayer;
@@ -254,7 +254,7 @@ function SpawnNewPlayerController(string Portal, string Options, out PlayerContr
 		NewPlayerC = none;
 	}
 	//else
-	//	Log("StartSpot found :"$StartSpot.Location.X$","$StartSpot.Location.Y$","$StartSpot.Location.Z$"");
+	//	Log("StartSpot found :" $ StartSpot.Location.X $ "," $ StartSpot.Location.Y $ "," $ StartSpot.Location.Z $ "");
 
 
 	if (PlayerControllerClass == None)
@@ -356,7 +356,7 @@ function RestartPlayer(Controller aPlayer)
 	if (StartSpot == None)
 		return;
 	//else
-	//	Log("StartSpot :"$StartSpot.Location.X$","$StartSpot.Location.Y$","$StartSpot.Location.Z$"");
+	//	Log("StartSpot :" $ StartSpot.Location.X $ "," $ StartSpot.Location.Y $ "," $ StartSpot.Location.Z $ "");
 
 	//normalize the rotation to avoid glitches in humanik
 	if (aPlayer.PawnClass != None)

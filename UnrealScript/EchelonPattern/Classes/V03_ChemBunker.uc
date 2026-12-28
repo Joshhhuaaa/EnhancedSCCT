@@ -17,13 +17,13 @@ function String GetLevelVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "GotMonkeyBlood =" @ GotMonkeyBlood $ "LINE_BREAK" ;
-    strOutput = strOutput @ "MainLabGuard02ChangeComputer =" @ MainLabGuard02ChangeComputer $ "LINE_BREAK" ;
-    strOutput = strOutput @ "MiisileRoomConversationPlayed =" @ MiisileRoomConversationPlayed $ "LINE_BREAK" ;
-    strOutput = strOutput @ "MonkeyConversationPlayed =" @ MonkeyConversationPlayed $ "LINE_BREAK" ;
-    strOutput = strOutput @ "OBJ_BloodSerum_Done =" @ OBJ_BloodSerum_Done $ "LINE_BREAK" ;
-    strOutput = strOutput @ "OBJ_RecoverProtocol_Done =" @ OBJ_RecoverProtocol_Done $ "LINE_BREAK" ;
-    strOutput = strOutput @ "OBJ_VirusSample_Done =" @ OBJ_VirusSample_Done $ "LINE_BREAK" ;
+    strOutput = strOutput @ "GotMonkeyBlood =" @ GotMonkeyBlood $ "LINE_BREAK";
+    strOutput = strOutput @ "MainLabGuard02ChangeComputer =" @ MainLabGuard02ChangeComputer $ "LINE_BREAK";
+    strOutput = strOutput @ "MiisileRoomConversationPlayed =" @ MiisileRoomConversationPlayed $ "LINE_BREAK";
+    strOutput = strOutput @ "MonkeyConversationPlayed =" @ MonkeyConversationPlayed $ "LINE_BREAK";
+    strOutput = strOutput @ "OBJ_BloodSerum_Done =" @ OBJ_BloodSerum_Done $ "LINE_BREAK";
+    strOutput = strOutput @ "OBJ_RecoverProtocol_Done =" @ OBJ_RecoverProtocol_Done $ "LINE_BREAK";
+    strOutput = strOutput @ "OBJ_VirusSample_Done =" @ OBJ_VirusSample_Done $ "LINE_BREAK";
 
     return strOutput;
 }

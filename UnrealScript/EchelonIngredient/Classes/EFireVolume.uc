@@ -45,7 +45,7 @@ function RemovePawn(EPawn Pawn)
 
 	if (PawnsInFire[index].bInFire)
 	{
-		//log(Pawn$" stops in Fire");
+		//log(Pawn $ " stops in Fire");
 		if (bNoCatchOnFire)
 			Pawn.AddAmbientDamage(-DamagePerSec);
 		else
@@ -72,7 +72,7 @@ function CheckForCatchOnFire(EPawn Pawn)
 
 	if (!PawnsInFire[i].bInFire)
 	{
-		//log(Pawn$" is in Fire");
+		//log(Pawn $ " is in Fire");
 		PawnsInFire[i].bInFire		  = true;
 		if (bNoCatchOnFire)
 			Pawn.AddAmbientDamage(DamagePerSec);

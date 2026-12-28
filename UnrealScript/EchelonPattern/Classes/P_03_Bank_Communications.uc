@@ -30,8 +30,8 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "BaseAlertSpokeOfInVault =" @ BaseAlertSpokeOfInVault $ "LINE_BREAK" ;
-    strOutput = strOutput @ "NoExtractTold =" @ NoExtractTold $ "LINE_BREAK" ;
+    strOutput = strOutput @ "BaseAlertSpokeOfInVault =" @ BaseAlertSpokeOfInVault $ "LINE_BREAK";
+    strOutput = strOutput @ "NoExtractTold =" @ NoExtractTold $ "LINE_BREAK";
 
     return strOutput;
 }

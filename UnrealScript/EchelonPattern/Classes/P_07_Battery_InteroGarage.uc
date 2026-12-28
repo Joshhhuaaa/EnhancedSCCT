@@ -29,7 +29,7 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "AlreadySpokeGarage =" @ AlreadySpokeGarage $ "LINE_BREAK" ;
+    strOutput = strOutput @ "AlreadySpokeGarage =" @ AlreadySpokeGarage $ "LINE_BREAK";
 
     return strOutput;
 }

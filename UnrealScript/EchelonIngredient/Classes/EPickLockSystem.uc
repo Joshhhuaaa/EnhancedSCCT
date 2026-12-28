@@ -76,7 +76,7 @@ function MoveAxis(float aUpDown, float aLeftRight)
 	}
 
 	// if we moved the pick in the same quadrant
-	//log("PrevF"@PrevF@"aUpDown"@aUpDown@"PrevS"@PrevS@"aLeftRight"@aLeftRight@"MoveThreshold"@PickLockSetting.MoveThreshold);
+	//log("PrevF" @ PrevF @ "aUpDown" @ aUpDown @ "PrevS" @ PrevS @ "aLeftRight" @ aLeftRight @ "MoveThreshold" @ PickLockSetting.MoveThreshold);
 	if (Quadrant == CurrentQuadrant && Abs(PrevF - aUpDown) + Abs(PrevS - aLeftRight) > PickLockSetting.MoveThreshold)
 	{
 		// Send event
@@ -85,10 +85,10 @@ function MoveAxis(float aUpDown, float aLeftRight)
 	// if we moved in a different Quadrant
 	else if (Quadrant != CurrentQuadrant)
 	{
-		//Log("Changing to quadrant:"@getenum(enum'ePickLockQuadrant',Quadrant));
+		//Log("Changing to quadrant:" @ getenum(enum'ePickLockQuadrant', Quadrant));
 		if (bUseTelemetric && Quadrant != PL_None && eDeviceState == eTELEMSTATE_Transfering)
 		{
-			//log("ABORT"@GetStateName());
+			//log("ABORT" @ GetStateName());
 			bInterpolating = true;
 			GotoState('s_Idle');
 			return;
@@ -122,15 +122,15 @@ function ePickLockQuadrant FindCurrentQuadrant(float aUpDown, float aLeftRight)
 	// LPS: Taken from Pandora PC
 	// For the PC, we want a single direction to avoid the wiggling on the keyboard.
 	// UpLeft == up, UpRigth == right, DownLeft == left, DownRight == right
-//	if ( aUpDown > 0.99 )
+//	if (aUpDown > 0.99)
 //		return PL_UpLeft; // up
-//	else if( aLeftRight > 0.99 )
+//	else if (aLeftRight > 0.99)
 //		return PL_UpRight; // right
-//	else if( aLeftRight < -0.99 )
+//	else if (aLeftRight < -0.99)
 //		return PL_DownLeft; // left
-//	else if( aUpDown < -0.99 )
+//	else if (aUpDown < -0.99)
 //		return PL_DownRight; // down
-//	else if( abs(aUpDown) == 1 && abs(aLeftRight) == 1 )	// 2 keys are pressed, invalid selection
+//	else if (abs(aUpDown) == 1 && abs(aLeftRight) == 1)	// 2 keys are pressed, invalid selection
 //		return PL_None;
 //	else										// no quadrant change if border lines
 //		return CurrentQuadrant;
@@ -155,7 +155,7 @@ function ChangeQuadrant(ePickLockQuadrant Q);
 function ClickNext()
 {
 	local name Anim;
-	//Log("s_PickLocking::ClickNext Pin Down:"$CurrentPin+1);
+	//Log("s_PickLocking::ClickNext Pin Down:" $ CurrentPin + 1);
 
 	if (CurrentPin == 0 || PickLockSetting.Combinaison[CurrentPin - 1] == PL_None)
 	{
@@ -166,11 +166,11 @@ function ClickNext()
 	{
 		switch (CurrentPin)
 		{
-			case 1 : Anim = 'Nt1'; break;
-			case 2 : Anim = 'Nt2'; break;
-			case 3 : Anim = 'Nt3'; break;
-			case 4 : Anim = 'Nt4'; break;
-			case 5 : Anim = 'Nt5'; break;
+			case 1: Anim = 'Nt1'; break;
+			case 2: Anim = 'Nt2'; break;
+			case 3: Anim = 'Nt3'; break;
+			case 4: Anim = 'Nt4'; break;
+			case 5: Anim = 'Nt5'; break;
 		}
 		PlayAnim(Anim, , 0.05);
 
@@ -191,7 +191,7 @@ event SwitchLed(int lightID, eTelemLedAction eAction)
 	local EchelonLevelInfo linfo;
 	linfo = EchelonLevelInfo(Level);
 
-	//log("    Led id:"$lightid@"action:"$GetEnum(enum'eTelemLedAction',eAction));
+	//log("    Led id:" $ lightid @ "action:" $ GetEnum(enum'eTelemLedAction', eAction));
 
 	switch (eAction)
 	{
@@ -241,7 +241,7 @@ function ResetLeds()
 
 function Timer()
 {
-	//log("Timer"@iBlinkTimes@getenum(enum'eTelemDeviceState',eDeviceState));
+	//log("Timer" @ iBlinkTimes @ getenum(enum'eTelemDeviceState', eDeviceState));
 	// If currently transfering to receiver
 	if (eDeviceState == eTELEMSTATE_Transfering)
 	{
@@ -294,11 +294,11 @@ state s_PickLocking
 {
 	function BeginState()
 	{
-//		Log("s_PickLocking::BeginState Valid pin["$CurrentPin+1$"] found ...");
+//		Log("s_PickLocking::BeginState Valid pin[" $ CurrentPin + 1 $ "] found ...");
 
 		if (PickLocker != None)
 		{
-//			log("picklockrumble="$PickLocker);
+//			log("picklockrumble=" $ PickLocker);
 			PickLocker.RumbleShake(0.05f, 1.f, 0.0);
 		}
 
@@ -321,7 +321,7 @@ state s_PickLocking
 		}
 
 		// After [TimePerQuadrant] sec. in this quadrant and [TiltInQuadrant] Tilt, change to next
-		//Log("s_PickLocking::Tick"@DeltaTime@fTimeElapsedInQuadrant@TiltInQuadrant);
+		//Log("s_PickLocking::Tick" @ DeltaTime @ fTimeElapsedInQuadrant @ TiltInQuadrant);
 		if (fTimeElapsedInQuadrant >= PickLockSetting.TimePerQuadrant && TiltInQuadrant > PickLockSetting.TiltPerQuadrant)
 			ClickNext();
 	}
@@ -333,11 +333,11 @@ state s_PickLocking
 		// Can't tilt until animation is done - gives much better results
 		if (IsAnimating())
 			return;
-//		Log("s_PickLocking::Tilt same quadrant:"$getenum(enum'ePickLockQuadrant',CurrentQuadrant)$" tilt:"$TiltInQuadrant$" time:"$fTimeElapsedInQuadrant$" u/d:"$UpDown$" l/r:"$LeftRight);
+//		Log("s_PickLocking::Tilt same quadrant:" $ getenum(enum'ePickLockQuadrant', CurrentQuadrant) $ " tilt:" $ TiltInQuadrant $ " time:" $ fTimeElapsedInQuadrant $ " u/d:" $ UpDown $ " l/r:" $ LeftRight);
 
 		if (PickLocker != None)
 		{
-//			log("picklockrumble="$PickLocker);
+//			log("picklockrumble=" $ PickLocker);
 			PickLocker.RumbleShake(0.05f, FRand() / 5.f, 0.0);
 		}
 
@@ -356,12 +356,12 @@ state s_PickLocking
 
 		switch (CurrentPin)
 		{
-			case 0 : Anim = 'Pin1'; break;
-			case 1 : Anim = 'Pin2'; break;
-			case 2 : Anim = 'Pin3'; break;
-			case 3 : Anim = 'Pin4'; break;
-			case 4 : Anim = 'Pin5'; break;
-			case 5 : Anim = 'Pin6'; break;
+			case 0: Anim = 'Pin1'; break;
+			case 1: Anim = 'Pin2'; break;
+			case 2: Anim = 'Pin3'; break;
+			case 3: Anim = 'Pin4'; break;
+			case 4: Anim = 'Pin5'; break;
+			case 5: Anim = 'Pin6'; break;
 		}
 
 		PlayAnim(Anim);
@@ -369,7 +369,7 @@ state s_PickLocking
 
 	function ChangeQuadrant(ePickLockQuadrant Q)
 	{
-		//log("s_PickLocking::ChangeQuadrant"@getenum(enum'ePickLockQuadrant',Q));
+		//log("s_PickLocking::ChangeQuadrant" @ getenum(enum'ePickLockQuadrant', Q));
 		GotoState('s_Idle', 'NoReset');
 	}
 }
@@ -392,18 +392,18 @@ state s_Picked
 	}
 }
 /*
-function Tick( float DeltaTime )
+function Tick(float DeltaTime)
 {
 	screenlog("*****************************************************************************");
 	screenlog(self);
-	screenlog("CurrentPin:"$CurrentPin);
-	screenlog("CurrentQuadrant:"$getenum(enum'ePickLockQuadrant',CurrentQuadrant));
-	screenlog("WantedQuadrant:"$getenum(enum'ePickLockQuadrant',PickLockSetting.Combinaison[CurrentPin]));
-	screenlog("base:"@base);
-	screenlog("bHidden:"@bHidden);
-	screenlog("bRenderAtEndOfFrame:"@bRenderAtEndOfFrame);
-	screenlog("state:"@getenum(enum'eTelemDeviceState',eDeviceState));
-	screenlog("blinks:"@iBlinkTimes);
+	screenlog("CurrentPin:" $ CurrentPin);
+	screenlog("CurrentQuadrant:" $ getenum(enum'ePickLockQuadrant', CurrentQuadrant));
+	screenlog("WantedQuadrant:" $ getenum(enum'ePickLockQuadrant', PickLockSetting.Combinaison[CurrentPin]));
+	screenlog("base:" @ base);
+	screenlog("bHidden:" @ bHidden);
+	screenlog("bRenderAtEndOfFrame:" @ bRenderAtEndOfFrame);
+	screenlog("state:" @ getenum(enum'eTelemDeviceState', eDeviceState));
+	screenlog("blinks:" @ iBlinkTimes);
 	screenlog("*****************************************************************************");
 }
 */

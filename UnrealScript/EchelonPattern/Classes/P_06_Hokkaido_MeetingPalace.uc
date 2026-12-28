@@ -41,15 +41,15 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "AlreadyStarted =" @ AlreadyStarted $ "LINE_BREAK" ;
-    strOutput = strOutput @ "coins_sound =" @ coins_sound $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Disturbed =" @ Disturbed $ "LINE_BREAK" ;
-    strOutput = strOutput @ "popup =" @ popup $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SequenceADone =" @ SequenceADone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SequenceBDone =" @ SequenceBDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SequenceCDone =" @ SequenceCDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SequenceDDone =" @ SequenceDDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SoldierSpreading =" @ SoldierSpreading $ "LINE_BREAK" ;
+    strOutput = strOutput @ "AlreadyStarted =" @ AlreadyStarted $ "LINE_BREAK";
+    strOutput = strOutput @ "coins_sound =" @ coins_sound $ "LINE_BREAK";
+    strOutput = strOutput @ "Disturbed =" @ Disturbed $ "LINE_BREAK";
+    strOutput = strOutput @ "popup =" @ popup $ "LINE_BREAK";
+    strOutput = strOutput @ "SequenceADone =" @ SequenceADone $ "LINE_BREAK";
+    strOutput = strOutput @ "SequenceBDone =" @ SequenceBDone $ "LINE_BREAK";
+    strOutput = strOutput @ "SequenceCDone =" @ SequenceCDone $ "LINE_BREAK";
+    strOutput = strOutput @ "SequenceDDone =" @ SequenceDDone $ "LINE_BREAK";
+    strOutput = strOutput @ "SoldierSpreading =" @ SoldierSpreading $ "LINE_BREAK";
 
     return strOutput;
 }

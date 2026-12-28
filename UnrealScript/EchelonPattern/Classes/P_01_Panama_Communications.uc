@@ -33,10 +33,10 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "AlreadyEnterTheArchaveRoom =" @ AlreadyEnterTheArchaveRoom $ "LINE_BREAK" ;
-    strOutput = strOutput @ "ArchaveSpeechDone =" @ ArchaveSpeechDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SeverSpeechDone =" @ SeverSpeechDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "VPKoSpeechDone =" @ VPKoSpeechDone $ "LINE_BREAK" ;
+    strOutput = strOutput @ "AlreadyEnterTheArchaveRoom =" @ AlreadyEnterTheArchaveRoom $ "LINE_BREAK";
+    strOutput = strOutput @ "ArchaveSpeechDone =" @ ArchaveSpeechDone $ "LINE_BREAK";
+    strOutput = strOutput @ "SeverSpeechDone =" @ SeverSpeechDone $ "LINE_BREAK";
+    strOutput = strOutput @ "VPKoSpeechDone =" @ VPKoSpeechDone $ "LINE_BREAK";
 
     return strOutput;
 }

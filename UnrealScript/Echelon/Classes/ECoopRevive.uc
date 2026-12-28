@@ -27,9 +27,9 @@ function SetInteractLocation(Pawn InteractPawn)
 //	EPlayerController(PeerPC).EPawn.GetPelvinSpineOrigin(peerPelvis, peerSpine);
 
 //	PelvisToSpine = peerSpine - peerPelvis;
-//	GetAxes(rotator(PelvisToSpine), X,Y,Z);
+//	GetAxes(rotator(PelvisToSpine), X, Y, Z);
 //	lPawn.m_orientationEnd		= rotator(PelvisToSpine);
-//	lPawn.m_locationEnd			= peerPelvis - X*lPawn.CollisionRadius - Y*lPawn.CollisionRadius ;
+//	lPawn.m_locationEnd			= peerPelvis - X * lPawn.CollisionRadius - Y * lPawn.CollisionRadius;
 	lPawn.m_orientationEnd = Rotator(PeerPC.Pawn.Location - InteractPawn.Location);
 	lPawn.m_locationEnd = lPawn.m_locationStart;
 

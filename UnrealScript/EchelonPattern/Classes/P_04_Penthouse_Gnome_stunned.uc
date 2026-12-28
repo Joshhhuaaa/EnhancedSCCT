@@ -32,7 +32,7 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "conversation_done =" @ conversation_done $ "LINE_BREAK" ;
+    strOutput = strOutput @ "conversation_done =" @ conversation_done $ "LINE_BREAK";
 
     return strOutput;
 }

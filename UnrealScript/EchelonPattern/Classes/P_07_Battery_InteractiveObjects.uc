@@ -32,9 +32,9 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "ForkliftEastUp =" @ ForkliftEastUp $ "LINE_BREAK" ;
-    strOutput = strOutput @ "ForkliftWestUp =" @ ForkliftWestUp $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SamHackedElevator =" @ SamHackedElevator $ "LINE_BREAK" ;
+    strOutput = strOutput @ "ForkliftEastUp =" @ ForkliftEastUp $ "LINE_BREAK";
+    strOutput = strOutput @ "ForkliftWestUp =" @ ForkliftWestUp $ "LINE_BREAK";
+    strOutput = strOutput @ "SamHackedElevator =" @ SamHackedElevator $ "LINE_BREAK";
 
     return strOutput;
 }

@@ -30,8 +30,8 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "NDTlight =" @ NDTlight $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Trucklight =" @ Trucklight $ "LINE_BREAK" ;
+    strOutput = strOutput @ "NDTlight =" @ NDTlight $ "LINE_BREAK";
+    strOutput = strOutput @ "Trucklight =" @ Trucklight $ "LINE_BREAK";
 
     return strOutput;
 }

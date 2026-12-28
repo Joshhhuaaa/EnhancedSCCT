@@ -39,19 +39,19 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "Data_Recovered =" @ Data_Recovered $ "LINE_BREAK" ;
-    strOutput = strOutput @ "first_pilotsafe_played =" @ first_pilotsafe_played $ "LINE_BREAK" ;
-    strOutput = strOutput @ "PilotAsafe =" @ PilotAsafe $ "LINE_BREAK" ;
-    strOutput = strOutput @ "PilotBsafe =" @ PilotBsafe $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Plane_reached =" @ Plane_reached $ "LINE_BREAK" ;
-    strOutput = strOutput @ "radar_fail =" @ radar_fail $ "LINE_BREAK" ;
-    strOutput = strOutput @ "radar_objective =" @ radar_objective $ "LINE_BREAK" ;
-    strOutput = strOutput @ "RadarAdisabled =" @ RadarAdisabled $ "LINE_BREAK" ;
-    strOutput = strOutput @ "RadarBdisabled =" @ RadarBdisabled $ "LINE_BREAK" ;
-    strOutput = strOutput @ "RadarCdisabled =" @ RadarCdisabled $ "LINE_BREAK" ;
-    strOutput = strOutput @ "RadarDdisabled =" @ RadarDdisabled $ "LINE_BREAK" ;
-    strOutput = strOutput @ "RadarEdisabled =" @ RadarEdisabled $ "LINE_BREAK" ;
-    strOutput = strOutput @ "uav_obj =" @ uav_obj $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Data_Recovered =" @ Data_Recovered $ "LINE_BREAK";
+    strOutput = strOutput @ "first_pilotsafe_played =" @ first_pilotsafe_played $ "LINE_BREAK";
+    strOutput = strOutput @ "PilotAsafe =" @ PilotAsafe $ "LINE_BREAK";
+    strOutput = strOutput @ "PilotBsafe =" @ PilotBsafe $ "LINE_BREAK";
+    strOutput = strOutput @ "Plane_reached =" @ Plane_reached $ "LINE_BREAK";
+    strOutput = strOutput @ "radar_fail =" @ radar_fail $ "LINE_BREAK";
+    strOutput = strOutput @ "radar_objective =" @ radar_objective $ "LINE_BREAK";
+    strOutput = strOutput @ "RadarAdisabled =" @ RadarAdisabled $ "LINE_BREAK";
+    strOutput = strOutput @ "RadarBdisabled =" @ RadarBdisabled $ "LINE_BREAK";
+    strOutput = strOutput @ "RadarCdisabled =" @ RadarCdisabled $ "LINE_BREAK";
+    strOutput = strOutput @ "RadarDdisabled =" @ RadarDdisabled $ "LINE_BREAK";
+    strOutput = strOutput @ "RadarEdisabled =" @ RadarEdisabled $ "LINE_BREAK";
+    strOutput = strOutput @ "uav_obj =" @ uav_obj $ "LINE_BREAK";
 
     return strOutput;
 }

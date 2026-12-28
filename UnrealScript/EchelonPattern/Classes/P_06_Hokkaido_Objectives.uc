@@ -28,8 +28,8 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "LicencePlate_A =" @ LicencePlate_A $ "LINE_BREAK" ;
-    strOutput = strOutput @ "LicencePlate_B =" @ LicencePlate_B $ "LINE_BREAK" ;
+    strOutput = strOutput @ "LicencePlate_A =" @ LicencePlate_A $ "LINE_BREAK";
+    strOutput = strOutput @ "LicencePlate_B =" @ LicencePlate_B $ "LINE_BREAK";
 
     return strOutput;
 }

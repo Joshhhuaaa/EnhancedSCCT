@@ -24,7 +24,7 @@ event PlayerInput(float DeltaTime)
 	local float inputMagnitude;
 
 	// Add mouse
-	//log("[PlayerInput update] "$Name$" | aTurn "$aTurn$" | aLookUp "$aLookUp$" | aMouseX "$aMouseX$" | aMouseY "$aMouseY);
+	//log("[PlayerInput update] " $ Name $ " | aTurn " $ aTurn $ " | aLookUp " $ aLookUp $ " | aMouseX " $ aMouseX $ " | aMouseY " $ aMouseY);
 	aTurn += aMouseX / DeltaTime;
 	aLookUp += aMouseY / DeltaTime;
 

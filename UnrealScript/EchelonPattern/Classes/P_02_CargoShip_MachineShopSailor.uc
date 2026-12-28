@@ -30,8 +30,8 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "EmitterActive =" @ EmitterActive $ "LINE_BREAK" ;
-    strOutput = strOutput @ "NPCDeadOrKo =" @ NPCDeadOrKo $ "LINE_BREAK" ;
+    strOutput = strOutput @ "EmitterActive =" @ EmitterActive $ "LINE_BREAK";
+    strOutput = strOutput @ "NPCDeadOrKo =" @ NPCDeadOrKo $ "LINE_BREAK";
 
     return strOutput;
 }

@@ -206,7 +206,7 @@ exec function CheatView(class<actor> aClass, optional bool bQuiet)
 
 /*exec function ViewSelf(optional bool bQuiet)
 {
-	if ( Pawn != None )
+	if (Pawn != None)
 		SetViewTarget(Pawn);
 	else
 		SetViewtarget(outer);
@@ -442,7 +442,7 @@ exec function RA()
 //
 // Description : Enable an EAIZone from the console
 //------------------------------------------------------------------------
-exec function En (Name ZoneName)
+exec function En(Name ZoneName)
 {
 	local EAIZone A;
 
@@ -463,7 +463,7 @@ exec function En (Name ZoneName)
 //
 // Description : Disable an EAIZone from the console
 //------------------------------------------------------------------------
-exec function Dis (Name ZoneName)
+exec function Dis(Name ZoneName)
 {
 	local EAIZone A;
 

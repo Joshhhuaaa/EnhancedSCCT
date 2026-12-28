@@ -63,7 +63,7 @@ function TakeDamage(int Damage, Pawn EventInstigator, vector HitLocation, vector
 function Trigger(actor Other, Pawn EventInstigator, optional name EventID)
 {
 	Super.Trigger(Other, EventInstigator, EventID);
-	//log(self@"Trigger"@EventID@"from"@other);
+	//log(self @ "Trigger" @ EventID @ "from" @ other);
 	switch (EventID)
 	{
 		case 'SwitchOn':

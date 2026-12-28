@@ -28,14 +28,14 @@ function FadeSound()
 
 function Touch(Actor Other)
 {
-	//Log("Touch"@Other);
+	//Log("Touch" @ Other);
 	if (Other.bIsPawn)
 		GotoState('s_RayTracing');
 }
 function UnTouch(Actor Other)
 {
 	local int i;
-	//Log("UnTouch"@Other);
+	//Log("UnTouch" @ Other);
 	for (i = 0; i < Touching.Length; i++)
 	{
 		if (Touching[i].bIsPawn && (Other == None || Touching[i] != Other))
@@ -50,7 +50,7 @@ function Tick(float DeltaTime)
 		return;
 
 	ElapsedTime += DeltaTime;
-	//log(Self$" Tick "$ElapsedTime);
+	//log(Self $ " Tick " $ ElapsedTime);
 	if (ElapsedTime > StopDamageTime)
 	{
 		GotoState('s_FadingOut');
@@ -59,7 +59,7 @@ function Tick(float DeltaTime)
 
 function StopDamage()
 {
-	//LOG("DAMAGE TIMER STOPPED"@StopDamageTime);
+	//LOG("DAMAGE TIMER STOPPED" @ StopDamageTime);
 	Disable('Tick');
 	Disable('Touch');
 	Disable('UnTouch');
@@ -83,7 +83,7 @@ state s_RayTracing
 		{
 			PawnDir = Normal(P.Location - Location);
 			DotP = EmittingDir Dot PawnDir;
-			//log(P@DotP);
+			//log(P @ DotP);
 			if (DotP > 0.5)
 				P.TakeDamage(SprayDamage, InstigatorPawn, P.Location, Vect(0, 0, 0), Vect(0, 0, 0), DamageType);
 		}

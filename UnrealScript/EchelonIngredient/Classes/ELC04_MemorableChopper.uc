@@ -74,7 +74,7 @@ function SetHide(Actor obj, bool b)
 
 function InitPawn(stChopperPawnInfo i, vector rel)
 {
-	//log("InitPawn"@i.Pawn);
+	//log("InitPawn" @ i.Pawn);
 	if (i.Pawn == None)
 		return;
 
@@ -93,7 +93,7 @@ function InitPawn(stChopperPawnInfo i, vector rel)
 }
 function PlaySequence(out stChopperPawnInfo i)
 {
-	//log("PlaySequence"@i.Pawn@GetEnum(enum'ePawnState', i.State));
+	//log("PlaySequence" @ i.Pawn @ GetEnum(enum'ePawnState', i.State));
 	if (i.Pawn == None || i.Pawn.bIsInert)
 		return;
 	switch (i.State)
@@ -140,7 +140,7 @@ function PlaySequence(out stChopperPawnInfo i)
 function ChopperSendEvent(name p, name l)
 {
 	if (p != '' && l != '')
-		EchelonLevelInfo(Level).SendPatternEvent(p , l);
+		EchelonLevelInfo(Level).SendPatternEvent(p, l);
 	p = '';
 }
 
@@ -149,7 +149,7 @@ function ChopperSendEvent(name p, name l)
 //
 function ChopperStart()
 {
-	//log("ChopperStart"@bAlerted);
+	//log("ChopperStart" @ bAlerted);
 	eEvent = eChopEvent_Start;
 	PlayAnim(AnimChopperLanding);
 	if (bAlerted)
@@ -165,20 +165,20 @@ function ChopperStart()
 }
 function ChopperFrame25()
 {
-	//log("ChopperFrame25"@bAlerted);
+	//log("ChopperFrame25" @ bAlerted);
 	eEvent = eChopEvent_Frame25;
-	//if( bAlerted )
+	//if (bAlerted)
 	//	ChopperSendEvent(FleePatternID, FleePatternLabel);
 }
 function ChopperFrame32()
 {
-	//log("ChopperFrame32"@bAlerted);
+	//log("ChopperFrame32" @ bAlerted);
 	eEvent = eChopEvent_Frame32;
 	PlaySequence(PilotInfo);
 }
 function ChopperFrame56()
 {
-	//log("ChopperFrame56"@bAlerted);
+	//log("ChopperFrame56" @ bAlerted);
 	eEvent = eChopEvent_Frame56;
 	PlaySequence(TechInfo);
 }
@@ -188,7 +188,7 @@ function UnTrigger(Actor Other, Pawn EventInstigator)
 {
 	if (Other != Chopper)
 		return;
-	//log("UnTrigger on"@EventInstigator);
+	//log("UnTrigger on" @ EventInstigator);
 	if (EventInstigator == PilotInfo.Pawn)
 		PlaySequence(PilotInfo);
 	else
@@ -212,7 +212,7 @@ function Trigger(Actor Other, Pawn EventInstigator, optional Name EventID)
 
 function AnimEnd(int Channel)
 {
-//	log(self@"AnimEnd"@bAlerted);
+//	log(self @ "AnimEnd" @ bAlerted);
 	ChopperSendEvent(LandPatternID, LandPatternLabel);
 
 	if (bAlerted)
@@ -227,7 +227,7 @@ function ReceiveMessage(EGameplayObject Sender, EGOMsgEvent Event)
 	if (Event == GOEV_TakeDamage && Sender == Chopper)
 		bAlerted = true;
 
-	//log("*** ReceiveMessage"@Sender@GetEnum(enum'EGOMsgEvent', Event)@bAlerted);
+	//log("*** ReceiveMessage" @ Sender @ GetEnum(enum'EGOMsgEvent', Event) @ bAlerted);
 }
 
 auto state s_Start
@@ -240,14 +240,14 @@ auto state s_Start
 		if (Chopper != None)
 		{
 			AttachToBone(Chopper, 'tagChopper');
-			//log("Chopper"@Chopper@Chopper.base@Chopper.relativeLocation@Chopper.relativerotation);
+			//log("Chopper" @ Chopper @ Chopper.base @ Chopper.relativeLocation @ Chopper.relativerotation);
 		}
 	}
 }
 /*
-function tick( float d )
+function tick(float d)
 {
-	log("Pilot"@getenum(enum'ephysics',PilotInfo.Pawn.Physics)@PilotInfo.Pawn.Base@PilotInfo.Pawn.relativelocation);
+	log("Pilot" @ getenum(enum'ephysics', PilotInfo.Pawn.Physics) @ PilotInfo.Pawn.Base @ PilotInfo.Pawn.relativelocation);
 }
 */
 

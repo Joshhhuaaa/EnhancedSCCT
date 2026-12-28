@@ -394,7 +394,7 @@ native(1382) final function AddTotals(EGameStatType Type, float delta);
 
 // AI
 native(1383) final function NotifyNPCofNavMeshChanges(ENavMesh aNavMesh);
-native(1541) final function SendPatternEvent(name PatternID, name JumpLabel , optional Controller PlayerControllerInstigator);
+native(1541) final function SendPatternEvent(name PatternID, name JumpLabel, optional Controller PlayerControllerInstigator);
 native(1384) final function TriggerDynamicEvent(name DynamicEventName, optional bool bOnDestroy);
 native(1385) final function RumbleShake(float duration, float Strenth, float Buildup);
 native(1386) final function RumbleVibrate(float duration, float Strenth, float Buildup);
@@ -461,7 +461,7 @@ function RemoveFromObstacleList(Actor A)
 {
 	local int i;
 
-	for (i = 0 ; i < NavObstacles.Length; i++)
+	for (i = 0; i < NavObstacles.Length; i++)
 	{
 		if (NavObstacles[i] == A)
 		{
@@ -506,13 +506,13 @@ event PostBeginPlay()
 	if (VarObjectClassName == None)
 		VarObjectClassName = class<EVariable>(DynamicLoadObject("EchelonPattern_" $ temp $ ".V" $ temp, class'Class'));
 
-	//log("Variable ClassName : "$ClassName);
+	//log("Variable ClassName : " $ ClassName);
 
 	//spawn variable class
 	if (VarObjectClassName != None)
 		VarObject = spawn(VarObjectClassName, self);
 //	else
-//		Log(self$" Variable class for the level could not be spawned");
+//		Log(self $ " Variable class for the level could not be spawned");
 
 	// keep a list of all watervolumes
 	foreach AllActors(class'PhysicsVolume', PV)

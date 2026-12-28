@@ -13,7 +13,7 @@ var	  bool		bAdTexActive;
 
 function ChangeDisplay(optional Material newMaterial, optional bool bClear, optional bool bAdTex)
 {
-	//log("*** Global ChangeDisplay mat:"$newMaterial$" clear:"$bClear$" BackupScreenMaterial:"$BackupScreenMaterial$" bForceNoImage:"$bForceNoImage);
+	//log("*** Global ChangeDisplay mat:" $ newMaterial $ " clear:" $ bClear $ " BackupScreenMaterial:" $ BackupScreenMaterial $ " bForceNoImage:" $ bForceNoImage);
 	bAdTexActive = bAdTex;
 	if (bClear)
 	{
@@ -26,7 +26,7 @@ function ChangeDisplay(optional Material newMaterial, optional bool bClear, opti
 		Skins[ScreenMaterialIndex] = OffMaterial;
 	else if (newMaterial != None)
 		Skins[ScreenMaterialIndex] = newMaterial;
-	//log("Global ChangeDisplay mat:"$newMaterial$" clear:"$bClear$" BackupScreenMaterial:"$BackupScreenMaterial);
+	//log("Global ChangeDisplay mat:" $ newMaterial $ " clear:" $ bClear $ " BackupScreenMaterial:" $ BackupScreenMaterial);
 }
 
 function ChangeMalfunctionEVENT(name eventID)
@@ -42,11 +42,11 @@ auto state() s_DisplayOn
 {
 	function BeginState()
 	{
-		//log(self@"s_DisplayOn");
+		//log(self @ "s_DisplayOn");
 		TurnOn(AI_CHANGED_LIGHT_SWITCHED);
 
 		// Reset display (maybe to backup material)
-		//log("BeginOn current:"$Skins[ScreenMaterialIndex]$" BackupScreenMaterial:"$BackupScreenMaterial);
+		//log("BeginOn current:" $ Skins[ScreenMaterialIndex] $ " BackupScreenMaterial:" $ BackupScreenMaterial);
 		ChangeDisplay(BackupScreenMaterial, BackupScreenMaterial == None);
 		BackupScreenMaterial = None;
 
@@ -79,9 +79,9 @@ state() s_DisplayOff
 
 	function BeginState()
 	{
-		//log(self@"s_DisplayOff");
+		//log(self @ "s_DisplayOff");
 		TurnOff(AI_CHANGED_LIGHT_SWITCHED);
-		//log("BeginOff current:"$Skins[ScreenMaterialIndex]$" BackupScreenMaterial:"$BackupScreenMaterial);
+		//log("BeginOff current:" $ Skins[ScreenMaterialIndex] $ " BackupScreenMaterial:" $ BackupScreenMaterial);
 		if (Skins.Length > ScreenMaterialIndex)
 			BackupScreenMaterial = Skins[ScreenMaterialIndex];
 		ChangeDisplay(OffMaterial);
@@ -109,11 +109,11 @@ state() s_DisplayOff
 
 	function ChangeDisplay(optional Material newMaterial, optional bool bClear, optional bool bAdTex)
 	{
-		//log("*** OFF ChangeDisplay:"$newMaterial$" clear:"$bClear$" BackupScreenMaterial:"$BackupScreenMaterial);
+		//log("*** OFF ChangeDisplay:" $ newMaterial $ " clear:" $ bClear $ " BackupScreenMaterial:" $ BackupScreenMaterial);
 		Global.ChangeDisplay(OffMaterial);
 		if (newMaterial != OffMaterial || bClear)
 			BackupScreenMaterial = newMaterial;
-		//log("OFF ChangeDisplay:"$newMaterial$" clear:"$bClear$" BackupScreenMaterial:"$BackupScreenMaterial);
+		//log("OFF ChangeDisplay:" $ newMaterial $ " clear:" $ bClear $ " BackupScreenMaterial:" $ BackupScreenMaterial);
 	}
 }
 
@@ -121,7 +121,7 @@ state s_Malfunctioning
 {
 	function BeginState()
 	{
-		//log(self@"s_Malfunctioning");
+		//log(self @ "s_Malfunctioning");
 		Super.BeginState();
 		ChangeDisplay(MalfunctionMaterial);
 	}
@@ -153,7 +153,7 @@ state s_Destructed
 {
 	function BeginState()
 	{
-		//log(self@"s_Destructed");
+		//log(self @ "s_Destructed");
 		// TurnOff called in Super::BeginState()
 		if (!bUseStateAsDamaged)
 			ChangeDisplay(OffMaterial);

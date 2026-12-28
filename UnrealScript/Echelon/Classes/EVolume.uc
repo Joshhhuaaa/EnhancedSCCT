@@ -98,7 +98,7 @@ function Touch(actor Other)
 			if (IsRelevant(Other))
 			{
 				if (PatternID != '' && JumpLabel != '')
-					EchelonLevelInfo(Level).SendPatternEvent(PatternID , JumpLabel , EPawn(Other).Controller);
+					EchelonLevelInfo(Level).SendPatternEvent(PatternID, JumpLabel, EPawn(Other).Controller);
 				//set visited flag
 				bAlreadyVisited = true;
 			}
@@ -123,7 +123,7 @@ function Touch(actor Other)
 				if (PlayCinematicName != '')
 				{
 					Level.bPlayCinematic = true;
-					for (i = 0 ; i < Level.Cinematics.Length ; i++)
+					for (i = 0; i < Level.Cinematics.Length; i++)
 					{
 						if (Level.Cinematics[i].ID == PlayCinematicName)
 						{
@@ -172,9 +172,9 @@ function Touch(actor Other)
 	}
 
 	/*EGO = EGameplayObject(Other);
-	if ( EGO != None && bLiquid )
+	if (EGO != None && bLiquid)
 	{
-		if ( EGO.bIsProjectile )
+		if (EGO.bIsProjectile)
 	}*/
 }
 

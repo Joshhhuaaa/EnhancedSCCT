@@ -76,7 +76,7 @@ function bool EEVZoom(bool bReset, optional float delta)
 		ZoomIdx = 0;
 		CurrentFOV = FOVs[ZoomIdx];
 	}
-	/*else if( delta != 0 )
+	/*else if (delta != 0)
 	{
 		CurrentFOV = EPC.FovAngle;
 		CurrentFOV -= delta * 20;

@@ -203,7 +203,7 @@ state s_TargetLock
 	{
 		bInSearch = false;
 		bInAttack = true;
-		//AI.EPawn.CurrentEAIZone.StartAlarm( AI.EPawn, AI.EPawn.Location );
+		//AI.EPawn.CurrentEAIZone.StartAlarm(AI.EPawn, AI.EPawn.Location);
 		AI.bFocusWithGun = true;
 	}
 

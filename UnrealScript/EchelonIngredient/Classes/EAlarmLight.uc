@@ -20,7 +20,7 @@ auto state s_Off
 		bTickMe = false;
 	}
 
-	function Trigger(Actor Other, Pawn EventInstigator , optional Name EventID)
+	function Trigger(Actor Other, Pawn EventInstigator, optional Name EventID)
 	{
 		Super.Trigger(Other, EventInstigator, EventID);
 
@@ -40,18 +40,18 @@ state s_On
 		Skins[1] = EchelonLevelInfo(Level).Led_Red_ON;
 		bTickMe = true;
 
-		//log(Self$" TurnedOn");
+		//log(Self $ " TurnedOn");
 
 		if (!IsPlayingAnyActor(EchelonLevelInfo(Level).AlertSound))
 			PlaySound(EchelonLevelInfo(Level).AlertSound, SLOT_Ambient);
-		//MakeNoise( GetSoundRad( 120.0f ), AI_HEAR_ALARM, Location );
+		//MakeNoise(GetSoundRad(120.0f), AI_HEAR_ALARM, Location);
 		SetTimer(8.0f, false);
 	}
 	function EndState()
 	{
 		PlaySound(EchelonLevelInfo(Level).AlertStopSound, SLOT_Ambient);
 	}
-	function Trigger(Actor Other, Pawn EventInstigator , optional Name EventID)
+	function Trigger(Actor Other, Pawn EventInstigator, optional Name EventID)
 	{
 		Super.Trigger(Other, EventInstigator, EventID);
 

@@ -31,8 +31,8 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "GunLoopFirstTime =" @ GunLoopFirstTime $ "LINE_BREAK" ;
-    strOutput = strOutput @ "IntHighTechGunPlayed =" @ IntHighTechGunPlayed $ "LINE_BREAK" ;
+    strOutput = strOutput @ "GunLoopFirstTime =" @ GunLoopFirstTime $ "LINE_BREAK";
+    strOutput = strOutput @ "IntHighTechGunPlayed =" @ IntHighTechGunPlayed $ "LINE_BREAK";
 
     return strOutput;
 }

@@ -120,11 +120,11 @@ event TurnOn(optional AIEventType type, optional pawn EventInstigator)
 		}
 	}
 	//Instigated by the NPC
-	else if (EventInstigator == None)//else if( EventInstigator != None && EventInstigator.bIsNPCPawn )
+	else if (EventInstigator == None)//else if (EventInstigator != None && EventInstigator.bIsNPCPawn)
 	{
 		// Don't ever change this value when object has not been script initialized yet
 		// As this will change all other linked lights state
-		//log("TurnOn Owner="@Owner@"Owner.InitialState="@Owner.InitialState);
+		//log("TurnOn Owner=" @ Owner @ "Owner.InitialState=" @ Owner.InitialState);
 		if (Owner != None && Owner.bScriptInitialized && Owner.InitialState == 's_Off')
 		{
 			Owner.InitialState = 's_On';
@@ -139,7 +139,7 @@ event TurnOn(optional AIEventType type, optional pawn EventInstigator)
 function TurnOff(AIEventType type, optional pawn EventInstigator)
 {
 	local bool bStateAsChanged;
-	//log("TurnOff type"@type);
+	//log("TurnOff type" @ type);
 	if (ObjectState != EObjectState_off)
 		bStateAsChanged = true;
 	else
@@ -164,7 +164,7 @@ function TurnOff(AIEventType type, optional pawn EventInstigator)
 		return;
 
 	//Instigated by Sam
-	//log("bStateAsChanged"@bStateAsChanged@"EventInstigator"@EventInstigator@"Owner"@Owner@"Owner.InitialState"@Owner.InitialState);
+	//log("bStateAsChanged" @ bStateAsChanged @ "EventInstigator" @ EventInstigator @ "Owner" @ Owner @ "Owner.InitialState" @ Owner.InitialState);
 	if (bStateAsChanged)
 	{
 		if ((EventInstigator != None && EventInstigator.bIsPlayerPawn) &&	// Is player

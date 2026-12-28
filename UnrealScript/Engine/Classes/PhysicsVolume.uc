@@ -112,7 +112,7 @@ event touch(Actor Other)
 	Super.Touch(Other);
 	if (bMoveProjectiles && (ZoneVelocity != vect(0, 0, 0)))
 	{
-		//if ( Other.Physics == PHYS_Projectile )
+		//if (Other.Physics == PHYS_Projectile)
 		//	Other.Velocity += ZoneVelocity;
 	}
 	if (bPainCausing)

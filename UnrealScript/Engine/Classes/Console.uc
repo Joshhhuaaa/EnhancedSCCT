@@ -53,11 +53,11 @@ function bool KeyEvent(EInputKey Key, EInputAction Action, FLOAT Delta)
 {
 	//LPS: Remove console popup on key event
 
-	//if( Action!=IST_Press )
+	//if (Action != IST_Press)
 	//	return false;
 	////LPS: Disable TAB key for console
-	////else if( Key==/*ConsoleKey*/IK_Tab || Key==IK_Tilde )
-	//else if( Key==IK_Tilde )
+	////else if (Key ==/*ConsoleKey*/IK_Tab || Key == IK_Tilde)
+	//else if (Key == IK_Tilde)
 	//{
 	//	if (GetStateName() == 'Typing')
 	//		GotoState('');

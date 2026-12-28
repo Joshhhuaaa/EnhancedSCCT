@@ -33,9 +33,9 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "CourtyardRadioOn =" @ CourtyardRadioOn $ "LINE_BREAK" ;
-    strOutput = strOutput @ "KeepRadioOn =" @ KeepRadioOn $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SWTowerRadioOn =" @ SWTowerRadioOn $ "LINE_BREAK" ;
+    strOutput = strOutput @ "CourtyardRadioOn =" @ CourtyardRadioOn $ "LINE_BREAK";
+    strOutput = strOutput @ "KeepRadioOn =" @ KeepRadioOn $ "LINE_BREAK";
+    strOutput = strOutput @ "SWTowerRadioOn =" @ SWTowerRadioOn $ "LINE_BREAK";
 
     return strOutput;
 }

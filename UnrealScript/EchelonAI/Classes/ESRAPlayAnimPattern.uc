@@ -34,7 +34,7 @@ SRABegin:
 	WaitForGoal(GOAL_Anim, 1, 'SRAEnd', 'SRAPlayAnim_AnimA');
 
 	/*GOAL_Anim('SRAPlayAnim_AnimB', 3, SRARef.AnimB_AnimName, MOVE_NotSpecified, , SRARef.GetFocus().Location);
-	Talk(SRARef.AnimB_Sound, 4, , FALSE, 0);
+	Talk(SRARef.AnimB_Sound, 4, , false, 0);
 	WaitForGoal(GOAL_Anim, 1, 'SRAEnd', 'SRAPlayAnim_AnimB');*/
 
 SRAEnd:

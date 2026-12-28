@@ -103,8 +103,8 @@ function Created()
 	Options = OptionsItem.CreateMenu(class 'UWindowPulldownMenu');
 	Options.MyMenuBar = self;
 	Options.AddMenuItem("&Video", None);
-//	Options.AddMenuItem("&Audio",None);
-//	Options.AddMenuItem("&Keys",None);
+//	Options.AddMenuItem("&Audio", None);
+//	Options.AddMenuItem("&Keys", None);
 
 	bShowMenu = true;
 	Spacing = 12;
@@ -248,28 +248,28 @@ function MenuItemSelected(UWindowBase Sender, UWindowBase Item)
 			case Game:
 				switch (I.Tag)
 				{
-					case 1 :
+					case 1:
 						// Open the Map Menu
 						Root.ShowModal(Root.CreateWindow(class'UDebugMapListWindow', (Root.WinWidth / 2) - 200, (Root.WinHeight / 2) - 107, 400, 214, self));
 						return;
 						break;
 
-					case 3 :
+					case 3:
 						// Open the Map Menu
 						Root.ShowModal(Root.CreateWindow(class'UDebugOpenWindow', (Root.WinWidth / 2) - 150, (Root.WinHeight / 2) - 45, 300, 90, self));
 						return;
 						break;
 
-					case 5 : Root.ConsoleCommand("Shot"); break;
-					case 6 : Root.ConsoleCommand("Flush"); break;
+					case 5: Root.ConsoleCommand("Shot"); break;
+					case 6: Root.ConsoleCommand("Flush"); break;
 // ***********************************************************************************************
 // * BEGIN UBI MODIF dchabot (25 janv. 2002)
 // ***********************************************************************************************
-					case 7 : Root.ConsoleCommand("DumpMapToRaw"); break;
+					case 7: Root.ConsoleCommand("DumpMapToRaw"); break;
 // ***********************************************************************************************
 // * END UBI MODIF
 // ***********************************************************************************************
-					case 9 : Root.ConsoleCommand("Quit"); break;
+					case 9: Root.ConsoleCommand("Quit"); break;
 				}
 				break;
 			case RModes:
@@ -283,17 +283,17 @@ function MenuItemSelected(UWindowBase Sender, UWindowBase Item)
 			case Rend:
 				switch (I.Tag)
 				{
-					case 1 : Root.ConsoleCommand("rend blend"); break;
-					case 2 : Root.ConsoleCommand("rend bone"); break;
-					case 3 : Root.ConsoleCommand("rend skin"); break;
+					case 1: Root.ConsoleCommand("rend blend"); break;
+					case 2: Root.ConsoleCommand("rend bone"); break;
+					case 3: Root.ConsoleCommand("rend skin"); break;
 // ***********************************************************************************************
 // * BEGIN UBI MODIF dchabot (25 janv. 2002)
 // ***********************************************************************************************
-					case 4 : Root.ConsoleCommand("rend pill"); break;
-					case 5 : Root.ConsoleCommand("rend DUMMYROOT"); break;
-					case 6 : Root.ConsoleCommand("rend DUMMYATTACHS"); break;
-					case 7 : Root.ConsoleCommand("rend havok"); break;
-					case 8 : Root.ConsoleCommand("rend pointspring"); break;
+					case 4: Root.ConsoleCommand("rend pill"); break;
+					case 5: Root.ConsoleCommand("rend DUMMYROOT"); break;
+					case 6: Root.ConsoleCommand("rend DUMMYATTACHS"); break;
+					case 7: Root.ConsoleCommand("rend havok"); break;
+					case 8: Root.ConsoleCommand("rend pointspring"); break;
 // ***********************************************************************************************
 // * END UBI MODIF
 // ***********************************************************************************************
@@ -303,28 +303,28 @@ function MenuItemSelected(UWindowBase Sender, UWindowBase Item)
 			case Stats:
 				switch (I.Tag)
 				{
-					case 1 : Root.ConsoleCommand("stat All");break;
-					case 2 : Root.ConsoleCommand("stat NONE");break;
-					case 4 : Root.ConsoleCommand("stat RENDER");break;
-					case 5 : Root.ConsoleCommand("stat GAME");break;
-					case 6 : Root.ConsoleCommand("stat HARDWARE");break;
-					case 7 : Root.ConsoleCommand("stat NET");break;
-					case 8 : Root.ConsoleCommand("stat ANIM");break;
+					case 1: Root.ConsoleCommand("stat All"); break;
+					case 2: Root.ConsoleCommand("stat NONE"); break;
+					case 4: Root.ConsoleCommand("stat RENDER"); break;
+					case 5: Root.ConsoleCommand("stat GAME"); break;
+					case 6: Root.ConsoleCommand("stat HARDWARE"); break;
+					case 7: Root.ConsoleCommand("stat NET"); break;
+					case 8: Root.ConsoleCommand("stat ANIM"); break;
 // ***********************************************************************************************
 // * BEGIN UBI MODIF dchabot (25 janv. 2002)
 // ***********************************************************************************************
-					case 9 : Root.ConsoleCommand("stat fps");break;
+					case 9: Root.ConsoleCommand("stat fps"); break;
 // ***********************************************************************************************
 // * END UBI MODIF
 // ***********************************************************************************************
 					// ***********************************************************************************************
 					// * BEGIN UBI MODIF adesjardins (9 octobre 2003)
 					// ***********************************************************************************************
-					case 10 : Root.ConsoleCommand("stat AI");break;
+					case 10: Root.ConsoleCommand("stat AI"); break;
 					// ***********************************************************************************************
 					// * END UBI MODIF
 					// ***********************************************************************************************
-					case 11 : Root.ConsoleCommand("stat Misc");break;
+					case 11: Root.ConsoleCommand("stat Misc"); break;
 
 				}
 				break;
@@ -332,33 +332,33 @@ function MenuItemSelected(UWindowBase Sender, UWindowBase Item)
 			case Show:
 				switch (I.Tag)
 				{
-					case 1 : Root.ConsoleCommand("show Actors"); break;
-					case 2 : Root.ConsoleCommand("show StaticMeshes"); break;
-					case 3 : Root.ConsoleCommand("show Terrain"); break;
-					case 4 : Root.ConsoleCommand("show Fog"); break;
-					case 5 : Root.ConsoleCommand("show Sky"); break;
-					case 6 : Root.ConsoleCommand("show Particles"); break;
-					case 7 : Root.ConsoleCommand("show Radii"); break;
-					case 8 : Root.ConsoleCommand("show Gameplay"); break;
-					case 9 : Root.ConsoleCommand("show GEO"); break;
-					case 10 : Root.ConsoleCommand("show Volume"); break;
-					case 11 : Root.ConsoleCommand("show linecheck"); break;
-					case 12 : Root.ConsoleCommand("show fastlinecheck"); break;
-					case 13 : Root.ConsoleCommand("rend bound"); break;
+					case 1: Root.ConsoleCommand("show Actors"); break;
+					case 2: Root.ConsoleCommand("show StaticMeshes"); break;
+					case 3: Root.ConsoleCommand("show Terrain"); break;
+					case 4: Root.ConsoleCommand("show Fog"); break;
+					case 5: Root.ConsoleCommand("show Sky"); break;
+					case 6: Root.ConsoleCommand("show Particles"); break;
+					case 7: Root.ConsoleCommand("show Radii"); break;
+					case 8: Root.ConsoleCommand("show Gameplay"); break;
+					case 9: Root.ConsoleCommand("show GEO"); break;
+					case 10: Root.ConsoleCommand("show Volume"); break;
+					case 11: Root.ConsoleCommand("show linecheck"); break;
+					case 12: Root.ConsoleCommand("show fastlinecheck"); break;
+					case 13: Root.ConsoleCommand("rend bound"); break;
 				}
 				break;
 
 			case Options:
 				switch (I.tag)
 				{
-					case 1 : // Video Menu
+					case 1: // Video Menu
 
 						Root.ShowModal(Root.CreateWindow(class'UDebugVideoWindow', Options.WinLeft, 20, 220, 100, self));
 						return;
 						break;
 
-					case 2 : break; // Audio Menu
-					case 3 : break; // Input Menu
+					case 2: break; // Audio Menu
+					case 3: break; // Input Menu
 				}
 				break;
 		}

@@ -29,7 +29,7 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "SpyMeetingObjReminder =" @ SpyMeetingObjReminder $ "LINE_BREAK" ;
+    strOutput = strOutput @ "SpyMeetingObjReminder =" @ SpyMeetingObjReminder $ "LINE_BREAK";
 
     return strOutput;
 }

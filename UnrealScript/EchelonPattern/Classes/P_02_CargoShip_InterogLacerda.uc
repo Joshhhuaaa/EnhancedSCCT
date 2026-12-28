@@ -34,12 +34,12 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "FirstInterogateDone =" @ FirstInterogateDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "InterogationFinished =" @ InterogationFinished $ "LINE_BREAK" ;
-    strOutput = strOutput @ "UndetectFinalPartDone =" @ UndetectFinalPartDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "UndetectFirstPartDone =" @ UndetectFirstPartDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "UndetectSecondPartDone =" @ UndetectSecondPartDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "UndetectThirdPartDone =" @ UndetectThirdPartDone $ "LINE_BREAK" ;
+    strOutput = strOutput @ "FirstInterogateDone =" @ FirstInterogateDone $ "LINE_BREAK";
+    strOutput = strOutput @ "InterogationFinished =" @ InterogationFinished $ "LINE_BREAK";
+    strOutput = strOutput @ "UndetectFinalPartDone =" @ UndetectFinalPartDone $ "LINE_BREAK";
+    strOutput = strOutput @ "UndetectFirstPartDone =" @ UndetectFirstPartDone $ "LINE_BREAK";
+    strOutput = strOutput @ "UndetectSecondPartDone =" @ UndetectSecondPartDone $ "LINE_BREAK";
+    strOutput = strOutput @ "UndetectThirdPartDone =" @ UndetectThirdPartDone $ "LINE_BREAK";
 
     return strOutput;
 }

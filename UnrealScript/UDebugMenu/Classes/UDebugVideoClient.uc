@@ -88,7 +88,7 @@ function LoadAvailableSettings()
 	while (P != -1)
 	{
 		ResolutionCombo.AddItem(Left(ParseString, P));
-		ParseString = Mid(ParseString, P+1);
+		ParseString = Mid(ParseString, P + 1);
 		P = InStr(ParseString, " ");
 	}
 	ResolutionCombo.AddItem(ParseString);

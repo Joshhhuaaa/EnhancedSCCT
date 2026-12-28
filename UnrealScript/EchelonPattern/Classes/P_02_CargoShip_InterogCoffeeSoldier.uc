@@ -32,10 +32,10 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "FirstPartLacerdaFoundDone =" @ FirstPartLacerdaFoundDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "FirstPartLacerdaNotFoundDone =" @ FirstPartLacerdaNotFoundDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SecondPartLacerdaFoundDone =" @ SecondPartLacerdaFoundDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SecondPartLacerdaNotFoundDone =" @ SecondPartLacerdaNotFoundDone $ "LINE_BREAK" ;
+    strOutput = strOutput @ "FirstPartLacerdaFoundDone =" @ FirstPartLacerdaFoundDone $ "LINE_BREAK";
+    strOutput = strOutput @ "FirstPartLacerdaNotFoundDone =" @ FirstPartLacerdaNotFoundDone $ "LINE_BREAK";
+    strOutput = strOutput @ "SecondPartLacerdaFoundDone =" @ SecondPartLacerdaFoundDone $ "LINE_BREAK";
+    strOutput = strOutput @ "SecondPartLacerdaNotFoundDone =" @ SecondPartLacerdaNotFoundDone $ "LINE_BREAK";
 
     return strOutput;
 }

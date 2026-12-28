@@ -48,14 +48,14 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "designation_spot_played =" @ designation_spot_played $ "LINE_BREAK" ;
-    strOutput = strOutput @ "propo_start =" @ propo_start $ "LINE_BREAK" ;
-    strOutput = strOutput @ "sam_advance_played =" @ sam_advance_played $ "LINE_BREAK" ;
-    strOutput = strOutput @ "set_enemy =" @ set_enemy $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SK_Killed =" @ SK_Killed $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SK_KilledTwo =" @ SK_KilledTwo $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SKAlleySent =" @ SKAlleySent $ "LINE_BREAK" ;
-    strOutput = strOutput @ "sound_fight_start =" @ sound_fight_start $ "LINE_BREAK" ;
+    strOutput = strOutput @ "designation_spot_played =" @ designation_spot_played $ "LINE_BREAK";
+    strOutput = strOutput @ "propo_start =" @ propo_start $ "LINE_BREAK";
+    strOutput = strOutput @ "sam_advance_played =" @ sam_advance_played $ "LINE_BREAK";
+    strOutput = strOutput @ "set_enemy =" @ set_enemy $ "LINE_BREAK";
+    strOutput = strOutput @ "SK_Killed =" @ SK_Killed $ "LINE_BREAK";
+    strOutput = strOutput @ "SK_KilledTwo =" @ SK_KilledTwo $ "LINE_BREAK";
+    strOutput = strOutput @ "SKAlleySent =" @ SKAlleySent $ "LINE_BREAK";
+    strOutput = strOutput @ "sound_fight_start =" @ sound_fight_start $ "LINE_BREAK";
 
     return strOutput;
 }

@@ -42,7 +42,7 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "sniper =" @ sniper $ "LINE_BREAK" ;
+    strOutput = strOutput @ "sniper =" @ sniper $ "LINE_BREAK";
 
     return strOutput;
 }

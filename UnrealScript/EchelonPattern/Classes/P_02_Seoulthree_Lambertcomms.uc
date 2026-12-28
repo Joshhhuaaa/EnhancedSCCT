@@ -30,7 +30,7 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "tank =" @ tank $ "LINE_BREAK" ;
+    strOutput = strOutput @ "tank =" @ tank $ "LINE_BREAK";
 
     return strOutput;
 }

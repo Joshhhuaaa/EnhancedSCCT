@@ -4,7 +4,7 @@ var() name animname;
 
 auto state() s_Opened
 {
-	function Trigger(Actor Other, Pawn EventInstigator , optional Name EventID)
+	function Trigger(Actor Other, Pawn EventInstigator, optional Name EventID)
 	{
 		Super.Trigger(Other, EventInstigator, EventID);
 		if (EventID == 'Toggle' || EventID == 'Deactivate')
@@ -16,7 +16,7 @@ begin:
 
 state() s_Closed
 {
-	function Trigger(Actor Other, Pawn EventInstigator , optional Name EventID)
+	function Trigger(Actor Other, Pawn EventInstigator, optional Name EventID)
 	{
 		Super.Trigger(Other, EventInstigator, EventID);
 		if (EventID == 'Toggle' || EventID == 'Activate')

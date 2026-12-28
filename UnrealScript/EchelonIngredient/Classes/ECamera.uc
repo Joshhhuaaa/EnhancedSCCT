@@ -15,9 +15,9 @@ event SetDefaults()
 	Super.SetDefaults();
 	if (Mesh == None)
 		SetMesh(SkeletalMesh(DynamicLoadObject("Ingredients_Skel.SCX_WallCamera", class'SkeletalMesh')));
-	//if(SensorHeadMesh == None)
+	//if (SensorHeadMesh == None)
 	SensorHeadMesh = StaticMesh(DynamicLoadObject("Ingredients_obj.Wall_Camera.SCX_WallCamera_CAM", class'StaticMesh'));
-//if(SensorBaseMesh == None)
+//if (SensorBaseMesh == None)
 	SensorBaseMesh = StaticMesh(DynamicLoadObject("Ingredients_obj.Wall_Camera.SCX_WallCamera_Dock", class'StaticMesh'));
 }
 

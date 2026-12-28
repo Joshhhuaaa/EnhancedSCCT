@@ -34,10 +34,10 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "ConversationTriggered =" @ ConversationTriggered $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Singer =" @ Singer $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Talker =" @ Talker $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Whistler =" @ Whistler $ "LINE_BREAK" ;
+    strOutput = strOutput @ "ConversationTriggered =" @ ConversationTriggered $ "LINE_BREAK";
+    strOutput = strOutput @ "Singer =" @ Singer $ "LINE_BREAK";
+    strOutput = strOutput @ "Talker =" @ Talker $ "LINE_BREAK";
+    strOutput = strOutput @ "Whistler =" @ Whistler $ "LINE_BREAK";
 
     return strOutput;
 }

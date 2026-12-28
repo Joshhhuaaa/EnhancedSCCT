@@ -27,7 +27,7 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "SwitchComputer =" @ SwitchComputer $ "LINE_BREAK" ;
+    strOutput = strOutput @ "SwitchComputer =" @ SwitchComputer $ "LINE_BREAK";
 
     return strOutput;
 }

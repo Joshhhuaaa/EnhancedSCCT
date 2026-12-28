@@ -1095,7 +1095,7 @@ native(1540) final function bool IsSequenceInCurrentAnim(name AnimSequence);
 
 // Animation notifications.
 event AnimEnd(int Channel);
-native final function EnableChannelNotify (int Channel, int Switch);
+native final function EnableChannelNotify(int Channel, int Switch);
 native final function int GetNotifyChannel();
 native(2514) final function int BitOp(int inflag, int inwidth, int inop);
 
@@ -1110,7 +1110,7 @@ native final function		  SetIKFade(float FadeIn, float FadeOut);
 native final function rotator GetBoneRotation(name BoneName, optional int Space);
 
 native(3972) final function ClearDummyAttach(actor Attachment);
-native final function bool  AttachToBone(actor Attachment, name BoneName, optional int in_dummyattachindex, optional int in_channel, optional name in_DASource /*source of dummy attach, if any*/, optional name in_DATarget /*target of dummy attach, if any*/, optional name in_DATransition /*target of dummy attach, if any*/, optional Vector in_DATransitionRelPos , optional Rotator in_DATransitionRelRot);
+native final function bool  AttachToBone(actor Attachment, name BoneName, optional int in_dummyattachindex, optional int in_channel, optional name in_DASource /*source of dummy attach, if any*/, optional name in_DATarget /*target of dummy attach, if any*/, optional name in_DATransition /*target of dummy attach, if any*/, optional Vector in_DATransitionRelPos, optional Rotator in_DATransitionRelRot);
 native(1199) final function bool BackupAttachBone();
 native final function bool  DetachFromBone(actor Attachment);
 
@@ -1176,7 +1176,7 @@ event Tick(float DeltaTime);
 // ***********************************************************************************************
 // * BEGIN UBI MODIF
 // ***********************************************************************************************
-event Trigger(Actor Other, Pawn EventInstigator , optional Name EventID);
+event Trigger(Actor Other, Pawn EventInstigator, optional Name EventID);
 event UnTrigger(Actor Other, Pawn EventInstigator);
 event HitFakeBackDrop();
 // ***********************************************************************************************
@@ -1360,21 +1360,21 @@ event BeginPlay();
 
 /* AllActors() - avoid using AllActors() too often as it iterates through the whole actor list and is therefore slow
 */
-native(304) final iterator function AllActors     (class<actor> BaseClass, out actor Actor, optional name MatchTag);
+native(304) final iterator function AllActors(class<actor> BaseClass, out actor Actor, optional name MatchTag);
 
 /* DynamicActors() only iterates through the non-static actors on the list (still relatively slow, bu
  much better than AllActors).  This should be used in most cases and replaces AllActors in most of
  Epic's game code.
 */
-native(313) final iterator function DynamicActors     (class<actor> BaseClass, out actor Actor, optional name MatchTag);
+native(313) final iterator function DynamicActors(class<actor> BaseClass, out actor Actor, optional name MatchTag);
 
 /* ChildActors() returns all actors owned by this actor.  Slow like AllActors()
 */
-native(305) final iterator function ChildActors   (class<actor> BaseClass, out actor Actor);
+native(305) final iterator function ChildActors(class<actor> BaseClass, out actor Actor);
 
 /* BasedActors() returns all actors based on the current actor (slow, like AllActors)
 */
-native(306) final iterator function BasedActors   (class<actor> BaseClass, out actor Actor);
+native(306) final iterator function BasedActors(class<actor> BaseClass, out actor Actor);
 
 /* TouchingActors() returns all actors touching the current actor (fast)
 */
@@ -1383,22 +1383,22 @@ native(307) final iterator function TouchingActors(class<actor> BaseClass, out a
 /* RadiusActors() returns all actors within a give radius.  Slow like AllActors().  Use CollidingActors() or VisibleCollidingActors() instead if desired actor types are visible
 (not bHidden) and in the collision hash (bUseCollision is true)
 */
-native(310) final iterator function RadiusActors  (class<actor> BaseClass, out actor Actor, float Radius, optional vector Loc);
+native(310) final iterator function RadiusActors(class<actor> BaseClass, out actor Actor, float Radius, optional vector Loc);
 
 /* VisibleActors() returns all visible actors within a radius.  Slow like AllActors().  Use VisibleCollidingActors() instead if desired actor types are
 in the collision hash (bUseCollision is true)
 */
-native(311) final iterator function VisibleActors (class<actor> BaseClass, out actor Actor, optional float Radius, optional vector Loc);
+native(311) final iterator function VisibleActors(class<actor> BaseClass, out actor Actor, optional float Radius, optional vector Loc);
 
 /* VisibleCollidingActors() returns visible (not bHidden) colliding (bUseCollision==true) actors within a certain radius.
 Much faster than AllActors() since it uses the collision hash
 */
-native(312) final iterator function VisibleCollidingActors (class<actor> BaseClass, out actor Actor, float Radius, optional vector Loc, optional bool bIgnoreHidden, optional bool bUseProjTrace);
+native(312) final iterator function VisibleCollidingActors(class<actor> BaseClass, out actor Actor, float Radius, optional vector Loc, optional bool bIgnoreHidden, optional bool bUseProjTrace);
 
 /* CollidingActors() returns colliding (bUseCollision==true) actors within a certain radius.
 Much faster than AllActors() for reasonably small radii since it uses the collision hash
 */
-native(321) final iterator function CollidingActors (class<actor> BaseClass, out actor Actor, float Radius, optional vector Loc);
+native(321) final iterator function CollidingActors(class<actor> BaseClass, out actor Actor, float Radius, optional vector Loc);
 
 //=============================================================================
 // Color functions
@@ -1877,7 +1877,7 @@ function Actor GetMatchingActor(Name matchTag)
 }
 
 // Get any actor BB
-native(1405) final function int GetBoundingBox(out vector Min , out vector Max, optional bool bGetCollPrim);
+native(1405) final function int GetBoundingBox(out vector Min, out vector Max, optional bool bGetCollPrim);
 
 // Force end to sleep
 native(1406) final function StopSleep();

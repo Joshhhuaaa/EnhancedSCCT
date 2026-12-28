@@ -36,7 +36,7 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "Gnome_complains =" @ Gnome_complains $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Gnome_complains =" @ Gnome_complains $ "LINE_BREAK";
 
     return strOutput;
 }

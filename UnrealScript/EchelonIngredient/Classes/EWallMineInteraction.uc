@@ -37,7 +37,7 @@ function InitInteract(Controller Instigator)
 	if (Instigator.bIsPlayer)
 	{
 		EPC = EPlayerController(Instigator);
-//		Log("defuse height"@DefuseHeight);
+//		Log("defuse height" @ DefuseHeight);
 
 		if (DefuseHeight > 60)
 		{
@@ -82,9 +82,9 @@ function Defuse(Controller Instigator)
 	// check for defuse success from
 	AI = EAIController(Instigator);
 
-	/*if ( AI != none && AI.EPawn != none )
+	/*if (AI != none && AI.EPawn != none)
 	{
-		if ( FRand() < AI.EPawn.DefuseMinePercentage )
+		if (FRand() < AI.EPawn.DefuseMinePercentage)
 			DefuseSuccessful = true;
 	}*/
 }

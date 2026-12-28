@@ -30,7 +30,7 @@ function MakeGroupReturn(Actor Other)
 {
 	Super.MakeGroupReturn(Other);
 
-	//Log(name$" MakeGroupReturn"@bSlave@LinkedDoor@LinkedDoor.bSlave);
+	//Log(name $ " MakeGroupReturn" @ bSlave @ LinkedDoor @ LinkedDoor.bSlave);
 
 	if (LinkedDoor != None && Other != LinkedDoor && !LinkedDoor.bSlave)
 	{

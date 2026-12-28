@@ -29,7 +29,7 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "FreezerOpen =" @ FreezerOpen $ "LINE_BREAK" ;
+    strOutput = strOutput @ "FreezerOpen =" @ FreezerOpen $ "LINE_BREAK";
 
     return strOutput;
 }

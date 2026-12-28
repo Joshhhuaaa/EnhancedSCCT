@@ -27,7 +27,7 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "AlreadySetOff =" @ AlreadySetOff $ "LINE_BREAK" ;
+    strOutput = strOutput @ "AlreadySetOff =" @ AlreadySetOff $ "LINE_BREAK";
 
     return strOutput;
 }

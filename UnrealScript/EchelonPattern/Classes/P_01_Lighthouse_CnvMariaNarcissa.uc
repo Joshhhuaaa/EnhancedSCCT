@@ -32,10 +32,10 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "PopupPoppedup =" @ PopupPoppedup $ "LINE_BREAK" ;
-    strOutput = strOutput @ "RadioConversationComplete =" @ RadioConversationComplete $ "LINE_BREAK" ;
-    strOutput = strOutput @ "RadioGuyCombat =" @ RadioGuyCombat $ "LINE_BREAK" ;
-    strOutput = strOutput @ "RadioGuySearched =" @ RadioGuySearched $ "LINE_BREAK" ;
+    strOutput = strOutput @ "PopupPoppedup =" @ PopupPoppedup $ "LINE_BREAK";
+    strOutput = strOutput @ "RadioConversationComplete =" @ RadioConversationComplete $ "LINE_BREAK";
+    strOutput = strOutput @ "RadioGuyCombat =" @ RadioGuyCombat $ "LINE_BREAK";
+    strOutput = strOutput @ "RadioGuySearched =" @ RadioGuySearched $ "LINE_BREAK";
 
     return strOutput;
 }

@@ -27,23 +27,23 @@ function String GetLevelVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "AlarmBaseAlertLevel =" @ AlarmBaseAlertLevel $ "LINE_BREAK" ;
-    strOutput = strOutput @ "AlarmLevel1 =" @ AlarmLevel1 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "AlarmLevel2 =" @ AlarmLevel2 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "AlarmLevel3 =" @ AlarmLevel3 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "BillObjDone =" @ BillObjDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "BodyGuardDead =" @ BodyGuardDead $ "LINE_BREAK" ;
-    strOutput = strOutput @ "CaptainIsDead =" @ CaptainIsDead $ "LINE_BREAK" ;
-    strOutput = strOutput @ "CaptainPosition =" @ CaptainPosition $ "LINE_BREAK" ;
-    strOutput = strOutput @ "FindLacerdaObjDone =" @ FindLacerdaObjDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "FisherPosition =" @ FisherPosition $ "LINE_BREAK" ;
-    strOutput = strOutput @ "HoldDownDead =" @ HoldDownDead $ "LINE_BREAK" ;
-    strOutput = strOutput @ "HoldUpDead =" @ HoldUpDead $ "LINE_BREAK" ;
-    strOutput = strOutput @ "KillLacerdaObjDone =" @ KillLacerdaObjDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "LacerdaIsInOrOut =" @ LacerdaIsInOrOut $ "LINE_BREAK" ;
-    strOutput = strOutput @ "LedgerObjDone =" @ LedgerObjDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "MessHallSpeechDone =" @ MessHallSpeechDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "TeleportSoldiersEnterPumpRoom =" @ TeleportSoldiersEnterPumpRoom $ "LINE_BREAK" ;
+    strOutput = strOutput @ "AlarmBaseAlertLevel =" @ AlarmBaseAlertLevel $ "LINE_BREAK";
+    strOutput = strOutput @ "AlarmLevel1 =" @ AlarmLevel1 $ "LINE_BREAK";
+    strOutput = strOutput @ "AlarmLevel2 =" @ AlarmLevel2 $ "LINE_BREAK";
+    strOutput = strOutput @ "AlarmLevel3 =" @ AlarmLevel3 $ "LINE_BREAK";
+    strOutput = strOutput @ "BillObjDone =" @ BillObjDone $ "LINE_BREAK";
+    strOutput = strOutput @ "BodyGuardDead =" @ BodyGuardDead $ "LINE_BREAK";
+    strOutput = strOutput @ "CaptainIsDead =" @ CaptainIsDead $ "LINE_BREAK";
+    strOutput = strOutput @ "CaptainPosition =" @ CaptainPosition $ "LINE_BREAK";
+    strOutput = strOutput @ "FindLacerdaObjDone =" @ FindLacerdaObjDone $ "LINE_BREAK";
+    strOutput = strOutput @ "FisherPosition =" @ FisherPosition $ "LINE_BREAK";
+    strOutput = strOutput @ "HoldDownDead =" @ HoldDownDead $ "LINE_BREAK";
+    strOutput = strOutput @ "HoldUpDead =" @ HoldUpDead $ "LINE_BREAK";
+    strOutput = strOutput @ "KillLacerdaObjDone =" @ KillLacerdaObjDone $ "LINE_BREAK";
+    strOutput = strOutput @ "LacerdaIsInOrOut =" @ LacerdaIsInOrOut $ "LINE_BREAK";
+    strOutput = strOutput @ "LedgerObjDone =" @ LedgerObjDone $ "LINE_BREAK";
+    strOutput = strOutput @ "MessHallSpeechDone =" @ MessHallSpeechDone $ "LINE_BREAK";
+    strOutput = strOutput @ "TeleportSoldiersEnterPumpRoom =" @ TeleportSoldiersEnterPumpRoom $ "LINE_BREAK";
 
     return strOutput;
 }

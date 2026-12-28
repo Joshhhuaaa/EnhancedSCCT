@@ -27,7 +27,7 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "MissileRoomConversationAborted =" @ MissileRoomConversationAborted $ "LINE_BREAK" ;
+    strOutput = strOutput @ "MissileRoomConversationAborted =" @ MissileRoomConversationAborted $ "LINE_BREAK";
 
     return strOutput;
 }

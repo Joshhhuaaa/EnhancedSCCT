@@ -32,7 +32,7 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "KOCommHeard =" @ KOCommHeard $ "LINE_BREAK" ;
+    strOutput = strOutput @ "KOCommHeard =" @ KOCommHeard $ "LINE_BREAK";
 
     return strOutput;
 }

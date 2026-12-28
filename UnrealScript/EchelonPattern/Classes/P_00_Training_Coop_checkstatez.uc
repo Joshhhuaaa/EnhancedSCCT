@@ -27,7 +27,7 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "lightoff =" @ lightoff $ "LINE_BREAK" ;
+    strOutput = strOutput @ "lightoff =" @ lightoff $ "LINE_BREAK";
 
     return strOutput;
 }

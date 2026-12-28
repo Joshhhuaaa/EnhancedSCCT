@@ -15,11 +15,11 @@ function String GetLevelVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "detectlaser =" @ detectlaser $ "LINE_BREAK" ;
-    strOutput = strOutput @ "doublechecklaser =" @ doublechecklaser $ "LINE_BREAK" ;
-    strOutput = strOutput @ "HangOver_Failed =" @ HangOver_Failed $ "LINE_BREAK" ;
-    strOutput = strOutput @ "standon =" @ standon $ "LINE_BREAK" ;
-    strOutput = strOutput @ "TomoeNageLasers_Failed =" @ TomoeNageLasers_Failed $ "LINE_BREAK" ;
+    strOutput = strOutput @ "detectlaser =" @ detectlaser $ "LINE_BREAK";
+    strOutput = strOutput @ "doublechecklaser =" @ doublechecklaser $ "LINE_BREAK";
+    strOutput = strOutput @ "HangOver_Failed =" @ HangOver_Failed $ "LINE_BREAK";
+    strOutput = strOutput @ "standon =" @ standon $ "LINE_BREAK";
+    strOutput = strOutput @ "TomoeNageLasers_Failed =" @ TomoeNageLasers_Failed $ "LINE_BREAK";
 
     return strOutput;
 }

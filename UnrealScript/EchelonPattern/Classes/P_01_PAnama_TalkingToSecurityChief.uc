@@ -30,8 +30,8 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "ChefOutVolum =" @ ChefOutVolum $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SpeechAlreadyDone =" @ SpeechAlreadyDone $ "LINE_BREAK" ;
+    strOutput = strOutput @ "ChefOutVolum =" @ ChefOutVolum $ "LINE_BREAK";
+    strOutput = strOutput @ "SpeechAlreadyDone =" @ SpeechAlreadyDone $ "LINE_BREAK";
 
     return strOutput;
 }

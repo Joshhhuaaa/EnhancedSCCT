@@ -142,7 +142,7 @@ state() s_SCXMode
 
 	function StartNextAnimation()
 	{
-		//log("StartNextAnimation"@CurrentAnimIndex@bLoopAnims);
+		//log("StartNextAnimation" @ CurrentAnimIndex @ bLoopAnims);
 		// Check if we're past last animation
 		if (CurrentAnimIndex >= TriggeredAnimations.Length)
 		{
@@ -157,7 +157,7 @@ state() s_SCXMode
 		}
 
 		// Play next anim
-		//Log("PlayAnim"@TriggeredAnimations[CurrentAnimIndex]);
+		//Log("PlayAnim" @ TriggeredAnimations[CurrentAnimIndex]);
 		PlayAnim(TriggeredAnimations[CurrentAnimIndex]);
 	}
 

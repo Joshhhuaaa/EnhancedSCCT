@@ -28,8 +28,8 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "IsBedroomStressed =" @ IsBedroomStressed $ "LINE_BREAK" ;
-    strOutput = strOutput @ "IsOfficeStressed =" @ IsOfficeStressed $ "LINE_BREAK" ;
+    strOutput = strOutput @ "IsBedroomStressed =" @ IsBedroomStressed $ "LINE_BREAK";
+    strOutput = strOutput @ "IsOfficeStressed =" @ IsOfficeStressed $ "LINE_BREAK";
 
     return strOutput;
 }

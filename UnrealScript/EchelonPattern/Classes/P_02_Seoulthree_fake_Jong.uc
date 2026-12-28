@@ -34,7 +34,7 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "alreadychecked =" @ alreadychecked $ "LINE_BREAK" ;
+    strOutput = strOutput @ "alreadychecked =" @ alreadychecked $ "LINE_BREAK";
 
     return strOutput;
 }

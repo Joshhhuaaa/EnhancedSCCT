@@ -30,8 +30,8 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "First_Street_played =" @ First_Street_played $ "LINE_BREAK" ;
-    strOutput = strOutput @ "In_server_room_played =" @ In_server_room_played $ "LINE_BREAK" ;
+    strOutput = strOutput @ "First_Street_played =" @ First_Street_played $ "LINE_BREAK";
+    strOutput = strOutput @ "In_server_room_played =" @ In_server_room_played $ "LINE_BREAK";
 
     return strOutput;
 }

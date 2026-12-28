@@ -30,7 +30,7 @@ event ClearLocation()
 
 		for (i = 0; i < Level.NavObstacles.Length; i++)
 		{
-			if (Level.NavObstacles[ i ] == self)
+			if (Level.NavObstacles[i] == self)
 			{
 				Level.NavObstacles.Remove(i, 1);
 				return;
@@ -61,7 +61,7 @@ event ReserveLocation(vector vPos, optional bool bDontBlockPlayer)
 		SetCollisionSize(Owner.CollisionRadius, Owner.CollisionHeight);
 		bCollides = true;
 		SetCollision(true);
-		Level.NavObstacles[ Level.NavObstacles.Length ] = self;
+		Level.NavObstacles[Level.NavObstacles.Length] = self;
 
 		m_bActive = true;
 	}

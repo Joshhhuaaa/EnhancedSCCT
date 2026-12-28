@@ -27,7 +27,7 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "NDTDrives_done =" @ NDTDrives_done $ "LINE_BREAK" ;
+    strOutput = strOutput @ "NDTDrives_done =" @ NDTDrives_done $ "LINE_BREAK";
 
     return strOutput;
 }

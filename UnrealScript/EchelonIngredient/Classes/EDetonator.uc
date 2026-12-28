@@ -149,7 +149,7 @@ event SetDefaults()
 
 		redLaserMaterial = Material(DynamicLoadObject("Ingredients_tex.LaserSensor.LaserBeam_red", class'Material'));
 	}
-	//if( selMaterial == None )
+	//if (selMaterial == None)
 	selMaterial = Material(DynamicLoadObject("IngredientsCoop_Tex.GCS_Detonator.detnr_Selected_GL_NYC", class'Material'));
 }
 

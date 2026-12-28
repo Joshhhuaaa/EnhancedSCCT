@@ -16,7 +16,7 @@ function bool IsAvailable()
 	currentNPC = None;
 	if ((VSize(Location - InteractionPlayerController.Pawn.Location) < 20.0))
 	{
-		foreach CollidingActors (class'EAIPawn', target, 300.0)
+		foreach CollidingActors(class'EAIPawn', target, 300.0)
 		{
 			flatoffset = target.Location - InteractionPlayerController.Pawn.Location;
 			flatoffset.Z = 0;

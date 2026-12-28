@@ -122,7 +122,7 @@ function LMouseDown(float X, float Y)
 	{
 		if (X >= I.ItemLeft && X <= I.ItemLeft + I.ItemWidth)
 		{
-			//Log("Click "$I.Caption);
+			//Log("Click " $ I.Caption);
 
 			if (Selected != None)
 			{

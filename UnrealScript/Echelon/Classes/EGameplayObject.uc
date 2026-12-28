@@ -303,7 +303,7 @@ event Throw(Controller Thrower, vector ThrowVelocity)
 //------------------------------------------------------------------------
 event StoppedMoving()
 {
-	//Log(self@"StoppedMoving");
+	//Log(self @ "StoppedMoving");
 
 	if (ChangeListWhenThrown && ChangeType == AI_CHANGED_FLYING_OBJECT)
 	{
@@ -314,7 +314,7 @@ event StoppedMoving()
 	// Give default interaction back to object
 	if (bPickable && Interaction == None)
 	{
-		//Log(self$" thrown, giving pickup interaction");
+		//Log(self $ " thrown, giving pickup interaction");
 		InteractionClass = class'EPickupInteraction';
 		Interaction		 = Spawn(InteractionClass, self);
 	}
@@ -386,7 +386,7 @@ event Destructed()
 	// Make all attached object lose their base(this)
 	for (i = 0; i < Attached.Length; i = i)
 	{
-		//Log(self$" destructed loses attach"@Attached[i]@Attached[i].AttachmentBone);
+		//Log(self $ " destructed loses attach" @ Attached[i] @ Attached[i].AttachmentBone);
 		if (Attached[i].bIsGameplayObject && !Attached[i].bAttachViaSkel && Attached[i].bMoveAsProj)
 			EGameplayObject(Attached[i]).TakeHit();
 		else
@@ -525,7 +525,7 @@ function TakeDamage(int Damage, Pawn EventInstigator, vector HitLocation, vector
 	if (bDontBlockGrabInteract && DamageType != DM_Crush)
 		return; // bDontBlockGrabInteract objects cannot be damage by anything else than explosion or sripted takedamage
 
-	//Log(self$" EGO takes damage["$damage$"] & momentum["$Momentum$"] at HitPoints["$HitPoints$"] from "$EventInstigator@GetStateName());
+	//Log(self $ " EGO takes damage[" $ damage $ "] & momentum[" $ Momentum $ "] at HitPoints[" $ HitPoints $ "] from " $ EventInstigator @ GetStateName());
 	Instigator = EventInstigator;
 
 	// Send takedamage msg
@@ -563,7 +563,7 @@ function TakeDamage(int Damage, Pawn EventInstigator, vector HitLocation, vector
 		HitPoints - Damage <= 0 &&
 		(DamageType != DM_Crush && DamageType != DM_Fire))
 	{
-		//Log(self$"bDestroyOnlyByExplosion true ignoring destructor damage");
+		//Log(self $ "bDestroyOnlyByExplosion true ignoring destructor damage");
 		Damage = 0;
 	}
 
@@ -667,7 +667,7 @@ function Trigger(actor Other, pawn EventInstigator, optional  Name EventID)
 	// Send Trigger msg
 	SendMessage(GOEV_Trigger);
 
-	//if( Other != None && Other.IsA('EInteractObject') )
+	//if (Other != None && Other.IsA('EInteractObject'))
 	SendPattern(GOEV_Trigger, EventInstigator);
 
 	//If we have a Dynamic Event to Trigger, do it!
@@ -721,7 +721,7 @@ function Bump(actor Other, optional int Pill);
 
 event ReceiveMessage(EGameplayObject Sender, EGOMsgEvent Event)
 {
-	//Log(self$" MSG RECEIVES == GOEvent["$Event$"] from["$Sender$"]");
+	//Log(self $ " MSG RECEIVES == GOEvent[" $ Event $ "] from[" $ Sender $ "]");
 
 	// Try to pass msg to owner
 	SendMessage(Event, Sender);
@@ -798,7 +798,7 @@ state s_Flying
 
 		// NOT USED UNTIL WE FIGURE A SOLUTION
 		//bUsePhysic = true;
-		//log(self@bUsePhysic@bIsProjectile);
+		//log(self @ bUsePhysic @ bIsProjectile);
 		if (bUsePhysic && !bIsProjectile)
 		{
 			SetPhysics(PHYS_Havok);
@@ -922,7 +922,7 @@ state s_Malfunctioning
 				{
 					bFound = false;
 
-					for (i = 0; i < m_ListOfZoneInfo.Length ; i++)
+					for (i = 0; i < m_ListOfZoneInfo.Length; i++)
 					{
 						if (ZoneA == m_ListOfZoneInfo[i] || ZoneB == m_ListOfZoneInfo[i])
 						{

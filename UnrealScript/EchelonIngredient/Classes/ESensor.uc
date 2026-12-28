@@ -121,7 +121,7 @@ state() s_Idle
 	function BeginState()
 	{
 		EnteredState(STATE_Idle);
-		//Log("ESensor is s_Idle:"@self.name);
+		//Log("ESensor is s_Idle:" @ self.name);
 	}
 }
 
@@ -132,7 +132,7 @@ auto state() s_Patrol
 {
 	function BeginState()
 	{
-		//Log(self@"************************************ BEGIN s_patrol");
+		//Log(self @ "************************************ BEGIN s_patrol");
 		EnteredState(STATE_Patrol);
 	}
 }
@@ -145,7 +145,7 @@ state s_Alert
 {
 	function BeginState()
 	{
-		//Log(self@"************************************ BEGIN s_Alert by"@Target);
+		//Log(self @ "************************************ BEGIN s_Alert by" @ Target);
 		EnteredState(STATE_Alert);
 		fDetectionElapsedTime = 0.0f;
 
@@ -218,7 +218,7 @@ state() s_Deactivated
 
 		// Should always be deactivated from Player for this AddChange to be valid
 		// Will be false from EBaseCam Trigger from Pattern
-		//if( ChangeListWhenDamaged )
+		//if (ChangeListWhenDamaged)
 			//Level.AddChange(self, CHANGE_DisabledTurret);
 		ChangeListWhenDamaged = true;
 	}

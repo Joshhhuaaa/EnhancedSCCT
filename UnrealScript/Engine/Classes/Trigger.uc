@@ -142,7 +142,7 @@ state() NormalTrigger
 // Other trigger toggles this trigger's activity.
 state() OtherTriggerToggles
 {
-	function Trigger(actor Other, pawn EventInstigator , optional Name EventID)
+	function Trigger(actor Other, pawn EventInstigator, optional Name EventID)
 	{
 		bInitiallyActive = !bInitiallyActive;
 		if (bInitiallyActive)
@@ -213,10 +213,10 @@ function Touch(actor Other)
 		// Broadcast the Trigger message to all matching actors.
 		TriggerEvent(Event, Other, Other.Instigator);
 
-		/*if ( (Pawn(Other) != None) && (Pawn(Other).Controller != None) )
+		/*if ((Pawn(Other) != None) && (Pawn(Other).Controller != None))
 		{
-			for ( i=0;i<4;i++ )
-				if ( Pawn(Other).Controller.GoalList[i] == self )
+			for (i = 0; i < 4; i++)
+				if (Pawn(Other).Controller.GoalList[i] == self)
 				{
 					Pawn(Other).Controller.GoalList[i] = None;
 					break;

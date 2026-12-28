@@ -32,12 +32,12 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "Server1_glowing =" @ Server1_glowing $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Server2_glowing =" @ Server2_glowing $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Server3_glowing =" @ Server3_glowing $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Server4_glowing =" @ Server4_glowing $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Server5_glowing =" @ Server5_glowing $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Server6_glowing =" @ Server6_glowing $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Server1_glowing =" @ Server1_glowing $ "LINE_BREAK";
+    strOutput = strOutput @ "Server2_glowing =" @ Server2_glowing $ "LINE_BREAK";
+    strOutput = strOutput @ "Server3_glowing =" @ Server3_glowing $ "LINE_BREAK";
+    strOutput = strOutput @ "Server4_glowing =" @ Server4_glowing $ "LINE_BREAK";
+    strOutput = strOutput @ "Server5_glowing =" @ Server5_glowing $ "LINE_BREAK";
+    strOutput = strOutput @ "Server6_glowing =" @ Server6_glowing $ "LINE_BREAK";
 
     return strOutput;
 }

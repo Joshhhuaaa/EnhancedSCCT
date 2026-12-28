@@ -58,7 +58,7 @@ auto state s_initial
 
 function SendInitialPattern()
 {
-	EchelonLevelInfo(Level).SendPatternEvent(PatternID , JumpLabel);
+	EchelonLevelInfo(Level).SendPatternEvent(PatternID, JumpLabel);
 }
 
 defaultproperties

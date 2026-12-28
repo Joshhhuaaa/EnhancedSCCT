@@ -62,8 +62,8 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "Teahouse_Dial_Done =" @ Teahouse_Dial_Done $ "LINE_BREAK" ;
-    strOutput = strOutput @ "TriggeredInterupt =" @ TriggeredInterupt $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Teahouse_Dial_Done =" @ Teahouse_Dial_Done $ "LINE_BREAK";
+    strOutput = strOutput @ "TriggeredInterupt =" @ TriggeredInterupt $ "LINE_BREAK";
 
     return strOutput;
 }

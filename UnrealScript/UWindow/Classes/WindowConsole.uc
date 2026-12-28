@@ -89,7 +89,7 @@ function bool KeyEvent(EInputKey Key, EInputAction Action, FLOAT Delta)
 
 	return false;
 	//!! because of ConsoleKey
-	//!! return Super.KeyEvent(Key, Action, Delta);
+	//!!return Super.KeyEvent(Key, Action, Delta);
 }
 
 function ShowConsole()

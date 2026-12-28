@@ -11,7 +11,7 @@ function PostBeginPlay()
 
 	rangePerTimer = abs(Emitters[0].StartVelocityRange.Y.Min * 2);
 	rangePerTimer /= OpenTime;
-	//log("rangePerTimer="$rangePerTimer);
+	//log("rangePerTimer=" $ rangePerTimer);
 }
 
 function Trigger(Actor Other, Pawn EventInstigator, optional Name EventID)
@@ -24,7 +24,7 @@ function Trigger(Actor Other, Pawn EventInstigator, optional Name EventID)
 function Timer()
 {
 	Emitters[0].StartVelocityRange.Y.Max += rangePerTimer;
-	//Log("Timer: vel now @"@Emitters[0].StartVelocityRange.Y.Max);
+	//Log("Timer: vel now @" @ Emitters[0].StartVelocityRange.Y.Max);
 
 	nbTimer++;
 	if (nbTimer > OpenTime)

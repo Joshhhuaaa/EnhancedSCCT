@@ -272,7 +272,7 @@ native(2378) final function bool EnemyFaceBackNPC();
 native(1574) final function bool IsPointBetweenNPCAndEnemy(vector Point);
 native(1576) final function float GetEnemyAccuracy();
 native(1581) final function bool CheckForStayDive(out vector DiveLoc);
-native(2230) final function bool CheckForSpecialSearch(out vector InSearchLocationOutFocus , out vector MoveToLocation , out name PlayAnimation);//adesjardins 17 octobre 2003
+native(2230) final function bool CheckForSpecialSearch(out vector InSearchLocationOutFocus, out vector MoveToLocation, out name PlayAnimation);//adesjardins 17 octobre 2003
 native(2231) final function UpdateSearchPoints(vector CurrentPosition);
 native(1679) final function bool NPCIsCrouched();
 native(1683) final function Help(actor NPC);
@@ -471,7 +471,7 @@ function TickFlashlight(float DeltaTime, optional bool bAttackUse, optional bool
 			(GetStateName() == Revive && CurrentStep == 3))
 			bTriggerObject = true;
 
-		//log("## AI.bFlashlight"@AI.bFlashlight@fLastTurnOnFlashlightTime@Level.TimeSeconds);
+		//log("## AI.bFlashlight" @ AI.bFlashlight @ fLastTurnOnFlashlightTime @ Level.TimeSeconds);
 		bCloseFlashlight = false;
 
 		if ((GetStateName() == PeekFire && (CurrentStep == 0 || CurrentStep == 2)) ||
@@ -551,7 +551,7 @@ function TickFlashlight(float DeltaTime, optional bool bAttackUse, optional bool
 		else if (bCloseFlashlight || bTriggerObject || bNearGoToFurniture || fLastTurnOnFlashlightTime + 3.0f < Level.TimeSeconds && Leader == None) //if it's a follower, it's handle in state follower
 		{
 
-			//log("######### bCurrentGoalFromScriptedPattern"@bCurrentGoalFromScriptedPattern@"bNearGoToFurniture"@bNearGoToFurniture);
+			//log("######### bCurrentGoalFromScriptedPattern" @ bCurrentGoalFromScriptedPattern @ "bNearGoToFurniture" @ bNearGoToFurniture);
 			if (bCloseFlashlight || bTriggerObject || bCurrentGoalFromScriptedPattern || bNearGoToFurniture || ShouldUseFlashlight(bAttackUse && !bMoving) == 0)
 			{
 				AI.bFlashlight = false;
@@ -666,9 +666,9 @@ function PostBeginPlay()
 {
 	Super.PostBeginPlay();
 	CoverIdx = -1;
-	//NewEvent    = Spawn( class'EAIEvent' , Level );
-	//StateEvent  = Spawn( class'EAIEvent' , Level );
-	//SaveEvent	= Spawn( class'EAIEvent' , Level );
+	//NewEvent    = Spawn(class'EAIEvent', Level);
+	//StateEvent  = Spawn(class'EAIEvent', Level);
+	//SaveEvent	= Spawn(class'EAIEvent', Level);
 }
 
 function DoorOpenTypeIs(eOpenDoorType openType, actor door, vector vDoorMiddle)
@@ -746,9 +746,9 @@ function bool CheckForNPCTalking()
 
 function bool IsEnemyInMyFaceWhileThinking()
 {
-//	if( !bIsCivilian && AI.GetNPCCurrentGoalID() == 'IDWaitForStrategy' )
+//	if (!bIsCivilian && AI.GetNPCCurrentGoalID() == 'IDWaitForStrategy')
 //	{
-//		if( AI.EnemyInfo[AI.iEnemy].bLineTrace &&
+//		if (AI.EnemyInfo[AI.iEnemy].bLineTrace &&
 //			VSize(AI.EnemyInfo[AI.iEnemy].EPawn.Location-AI.EPawn.Location) < 300.0f)
 //			return true;
 //	}
@@ -1082,7 +1082,7 @@ TEST_SEARCH_POINT:
 
 CHANGED_MALFUNCTIONING:
 HEAR_DISFUNCTION:
-	//plog("Stress_ReactionStep="@Stress_ReactionStep);
+	//plog("Stress_ReactionStep=" @ Stress_ReactionStep);
 	if (Stress_ReactionStep >= S_NormalA)
 	{
 		Jump('ChangedSearchRequest');
@@ -1106,7 +1106,7 @@ SearchRequest:
 	AddAndGoToNextBehavior(Search, 'Begin', NewEvent);
 
 SeeAlert:
-	//StateEvent=NewEvent;
+	//StateEvent = NewEvent;
 	if (TooMuchDamaged())
 		Jump('TooMuchDamaged');
 	else
@@ -1555,7 +1555,7 @@ DoorEnd:
 
 Begin:
 	plog("----------------------------s_Door Begin----------------------------");
-	//Goal_Wait('WaitDoor',21);
+	//Goal_Wait('WaitDoor', 21);
 	CurrentStep = 0;
 	StateEvent.bFinished = true;
 	if (AI.OpenDoorType == ODT_Kick)
@@ -1748,7 +1748,7 @@ state s_Revive extends s_Default
 
 		//CurrentChangedActor = StateEvent.EventTarget;
 		//CurrentEventType = StateEvent.EventType;
-		//plog("s_Revive BEGINSTATE CurrentChangedActor "$CurrentChangedActor$" CurrentEventType "$CurrentEventType);
+		//plog("s_Revive BEGINSTATE CurrentChangedActor " $ CurrentChangedActor $ " CurrentEventType " $ CurrentEventType);
 	}
 
 	function EndState()
@@ -1832,13 +1832,13 @@ NoSwitchBehavior:
 	else
 	{
 		//Temporarely commented
-		/*if(WaitModeBeginTime <= 0)
+		/*if (WaitModeBeginTime <= 0)
 		{
 		Reaction(NewEvent);
-		WaitModeBeginTime=5.0f;
+		WaitModeBeginTime = 5.0f;
 
 		//stop and look in direction of the event for few seconds
-		Goal_Wait('IDStopAndLook',15,,NewEvent.EventLocation,1.0f + 2.0f*FRand());
+		Goal_Wait('IDStopAndLook', 15, , NewEvent.EventLocation, 1.0f + 2.0f * FRand());
 		}*/
 		if (CurrentStep != 3)
 			Goal_Wait('IDStopAndLook', 15, , NewEvent.EventLocation, 1.0f + 1.0f * FRand());
@@ -1871,7 +1871,7 @@ SwitchWait:
 		case 3:	Jump('WaitRevive');	break;
 		case 5:	Jump('PostBegin');	break;
 		case STEP_WaitFollowerMsg: Jump('WaitForFollowerReadyMsg'); break;
-		case STEP_WaitPause: Jump('WaitForPause');break;
+		case STEP_WaitPause: Jump('WaitForPause'); break;
 		default:
 			plog("No corresponding case to CurrentStep : " $ CurrentStep);
 			break;
@@ -2086,7 +2086,7 @@ PostBegin:
 			NewEvent = StateEvent;
 			NewEvent.bChangedActor = false;
 			StateEvent.bFinished = true;
-			//AddAndGoToNextBehavior(Search,'Begin',NewEvent);
+			//AddAndGoToNextBehavior(Search, 'Begin', NewEvent);
 			Jump('NeedHelp');
 		}
 	}
@@ -2359,7 +2359,7 @@ state s_Follower extends s_Default
 	function bool DoIContinueToWaitForLeader()
 	{
 		local float fDist;
-		//plog( "DoIContinueToWaitForLeader" );
+		//plog("DoIContinueToWaitForLeader");
 		// Dont start to move until the leader is fSearchTeam_TooCloseDist + 10% away to avoid noise on the movement.
 		fDist = VSize(Leader.Location - AI.EPawn.Location);
 		if ((fDist < (fSearchTeam_TooCloseDist * 1.1f)) || IsActorGoingInMyDirection(Leader))
@@ -2487,7 +2487,7 @@ state s_Follower extends s_Default
 		{
 			if (!bWaitFocus)
 			{
-				UpdateGoal('WaitTooClose', , , Leader.Location + vect (0.0f, 0.0f, 87.5f));
+				UpdateGoal('WaitTooClose', , , Leader.Location + vect(0.0f, 0.0f, 87.5f));
 			}
 
 			if (IsLeaderMoving())
@@ -2651,7 +2651,7 @@ CHANGED_LIGHT_SWITCHED:
 SearchRequest:
 	NewEvent.Follower = AI.EPawn;
 	SendAIMessage(Leader, NewEvent);
-	//ResetGoals(1,,false);
+	//ResetGoals(1, , false);
 	//Jump('Follow');
 	Jump('SwitchWait');
 
@@ -2728,12 +2728,12 @@ DoWaitTooClose:
 		if (!IsLeaderMoving())
 		{
 			AI.bFocusWithGun = false;
-			Goal_Wait('WaitTooClose', 15, , Leader.Location + vect (0.0f, 0.0f, 87.5f) , 1.0f + 1.0f * FRand());
+			Goal_Wait('WaitTooClose', 15, , Leader.Location + vect(0.0f, 0.0f, 87.5f), 1.0f + 1.0f * FRand());
 			bWaitFocus = false;
 		}
 		else
 		{
-			Goal_Wait('WaitTooClose', 15, , FrontVectorFromOrientation(AI.EPawn.Rotation) + vect (0.0f, 0.0f, 87.5f) , 0.5f);
+			Goal_Wait('WaitTooClose', 15, , FrontVectorFromOrientation(AI.EPawn.Rotation) + vect(0.0f, 0.0f, 87.5f), 0.5f);
 			bWaitFocus = true;
 		}
 		Jump('WaitTooClose');
@@ -2983,14 +2983,14 @@ StartLeading:
 	bIsLeader = true;
 	ResetGoals(1);
 	GoToNextBehavior();
-	/*if(StateEvent.EventTypeB==AI_FOUND_DEAD_BODY)
+	/*if (StateEvent.EventTypeB == AI_FOUND_DEAD_BODY)
 	{
-		StateEvent.EventType=AI_FOUND_DEAD_BODY;
+		StateEvent.EventType = AI_FOUND_DEAD_BODY;
 		AddAndGoToNextBehavior('s_DeadBodyHelper', 'Begin', StateEvent);
 	}
 	else
 	{
-		plog("StateEvent.EventTypeB : "$StateEvent.EventTypeB);
+		plog("StateEvent.EventTypeB : " $ StateEvent.EventTypeB);
 		Stop;
 	}*/
 
@@ -3216,9 +3216,9 @@ state s_TriggerObject extends s_Default
 	{
 		if (AI.GetNPCCurrentGoalID() == 'AnimTO')
 		{
-			//plog("s_TriggerObject NotifyAction function TriggerObject="@TriggerObject);
+			//plog("s_TriggerObject NotifyAction function TriggerObject=" @ TriggerObject);
 			TriggerObject.Trigger(None, AI.EPawn, 'TriggedByAI');
-			//if(TriggerObject.IsInState('s_Opaque'))
+			//if (TriggerObject.IsInState('s_Opaque'))
 			//    TriggerObject.Trigger(None, AI.EPawn, 'Activate');
 			//else
 			//    TriggerObject.Trigger(None, AI.EPawn);
@@ -3279,7 +3279,7 @@ IncomingEvent:
 
 	/*
 	//TODO : Make better reaction depending on interruption type/location
-	if(IsInPawnZone(NewEvent.EventLocation))
+	if (IsInPawnZone(NewEvent.EventLocation))
 	{
 		//GoFaster
 		//Check if BothPointInFront ?
@@ -3386,7 +3386,7 @@ state s_Light extends s_Default
 
 		//if the state as terminated normally, remove the changed actor from all NPCs AcknowledgeList.
 		//else readd the changed actor to the ChangedActorsList
-		//plog("s_Light function EndState SaveEvent.bFinished"@SaveEvent.bFinished@"SaveEvent.EventTarget"@SaveEvent.EventTarget);
+		//plog("s_Light function EndState SaveEvent.bFinished" @ SaveEvent.bFinished @ "SaveEvent.EventTarget" @ SaveEvent.EventTarget);
 		if (SaveEvent.bFinished)
 		{
 			AI.AIManager.ChangedActorManager.RemoveFromAllUsersAcknowledgeList(SaveEvent.EventTarget);
@@ -3458,7 +3458,7 @@ WaitForTurnToSwitch:
 	//We have reach the switch remove from changed Actor list
 	//Level.RemoveChange(StateEvent.EventTarget);
 	//We remove the Changed Actor to our acknowledge list
-	//AI.AIManager.ChangedActorManager.RemoveFromAcknowledgeList(AI.EPawn,StateEvent.EventTarget);
+	//AI.AIManager.ChangedActorManager.RemoveFromAcknowledgeList(AI.EPawn, StateEvent.EventTarget);
 
 	bAllowNotifyAction = true;
 	//If it's a generator kick it!!
@@ -3531,17 +3531,17 @@ state s_LightSwitched extends s_Light
 		CheckFollowerStatus();
 
 		//Maybe we should check if we see the light
-		//if(StateEvent.EventTarget.Owner.GetStateName()=='s_On' && CurrentStep<=1)
+		//if (StateEvent.EventTarget.Owner.GetStateName() == 's_On' && CurrentStep <= 1)
 		//{
 		//	//Light is back on
 		//	plog("The light we were investigating is back ON!!!");
 		//	SendBarkRequest(AI_BARK_LIGHT_SWITCHED_ON);
 		//	StateEvent.bFinished = true;
 		//	NewEvent = ResettedEvent;
-		//	NewEvent.EventType		=AI_HEAR_OBJECT;
-		//	NewEvent.EventLocationB	=LightSwitchLocation;
+		//	NewEvent.EventType		= AI_HEAR_OBJECT;
+		//	NewEvent.EventLocationB	= LightSwitchLocation;
 		//	NewEvent.bLocationFound = true;
-		//	AddAndGoToNextBehavior(Search, 'ContinueBehavior',NewEvent);
+		//	AddAndGoToNextBehavior(Search, 'ContinueBehavior', NewEvent);
 		//}
 	}
 
@@ -3575,7 +3575,7 @@ CHANGED_UNCONSCIOUS:
 	AddAndGoToNextBehavior(Revive, 'Begin', NewEvent);
 
 SearchRequest:
-	//AI.bPatternControlSpeed=true;
+	//AI.bPatternControlSpeed = true;
 	if (PointInLightSwitchVolume(NewEvent.EventLocation, LightSwitch))
 	{
 		UpdateBehavior(CurrentOwnerID, NewEvent);
@@ -3631,7 +3631,7 @@ WaitForAnimLitUp:
 	GOAL_Anim('IDLookA', , 13, AI.EPawn.ALookBackwards, MOVE_StandWalk, , StateEvent.EventLocation);
 	GOAL_Anim('IDLookB', , 12, AI.EPawn.ALookLeft, MOVE_StandWalk, , StateEvent.EventLocation);
 	Jump('WaitLookAround');
-	//GOAL_Anim('IDLookC',11,AI.EPawn.ALookRight,MOVE_StandWalk,,StateEvent.EventLocation);
+	//GOAL_Anim('IDLookC', 11, AI.EPawn.ALookRight, MOVE_StandWalk, , StateEvent.EventLocation);
 
 WaitLookAround:
 	CurrentStep = 7;
@@ -3655,7 +3655,7 @@ Begin:
 	//call pre search triggers
 	SendPreSearchPatternEvent();
 
-	//plog("StateEvent.EventTarget.Owner"@StateEvent.EventTarget.Owner@StateEvent.EventTarget.Owner.GetStateName());
+	//plog("StateEvent.EventTarget.Owner" @ StateEvent.EventTarget.Owner @ StateEvent.EventTarget.Owner.GetStateName());
 	if (StateEvent.EventTarget.Owner.GetStateName() == 's_Off' || StateEvent.EventTarget.Owner.GetStateName() == 's_Malfunctioning' || StateEvent.EventTarget.GetStateName() != 's_On')
 	{
 		if (bShouldMakeReaction && !StateEvent.bShouldNotMakeReaction)
@@ -3849,7 +3849,7 @@ NoSwitchBehavior:
 		NewEvent.EventTypeB = NewEvent.EventType;
 		NewEvent.EventType = AI_FOLLOWER_REACT;
 		SendAIMessage(NewEvent.Follower, NewEvent);
-		CheckFollower(CurrentStep , 'SwitchWait', StateEvent, true);
+		CheckFollower(CurrentStep, 'SwitchWait', StateEvent, true);
 	}
 	Jump('SwitchWait');
 
@@ -3914,7 +3914,7 @@ state s_Search extends s_Default
 
 	/*function MoveFlags GetWalkFlag()
 	{
-		if(bStressed)
+		if (bStressed)
 			return
 		else
 			return
@@ -3960,13 +3960,13 @@ state s_Search extends s_Default
 
 		//if the state as terminated normally, remove the changed actor from all NPCs AcknowledgeList.
 		//else readd the changed actor to the ChangedActorsList
-		//if(SaveEvent.bFinished)
+		//if (SaveEvent.bFinished)
 		//{
 		//	AI.AIManager.ChangedActorManager.RemoveFromAllUsersAcknowledgeList(SaveEvent.EventTarget);
 		//}
 		//else
 		//{
-		//	AddToChangedActors(SaveEvent.EventTarget,SaveEvent.EventType);
+		//	AddToChangedActors(SaveEvent.EventTarget, SaveEvent.EventType);
 		//}
 	}
 
@@ -4195,7 +4195,7 @@ state s_Search extends s_Default
 					//be sure to keep our current behavior on the stack (specially if we are in a second branch search)
 					StateEvent.bFinished = false;
 
-					//AddAndGoToNextBehavior(LightSearch,'Begin',NewEvent,CurrentBehaviorID);
+					//AddAndGoToNextBehavior(LightSearch, 'Begin', NewEvent, CurrentBehaviorID);
 					AddAndGoToNextBehavior(LightSwitched, 'Begin', NewEvent, CurrentBehaviorID);
 				}
 			}
@@ -4473,14 +4473,14 @@ state s_Search extends s_Default
 		}
 		else
 		{
-			//plog("### IsHandlingEvent ### returns false : Current "@StateEvent.EventType@" "@StateEvent.EventTarget@" New"@aiEvent.EventType@" "@aiEvent.EventTarget);
+			//plog("### IsHandlingEvent ### returns false : Current " @ StateEvent.EventType @ " " @ StateEvent.EventTarget @ " New" @ aiEvent.EventType @ " " @ aiEvent.EventTarget);
 			return false;
 		}
 	}
 
 	function processMultiplayer()
 	{
-		//plog("EventTarget : "$NewEvent.EventTarget$" CurrentEnemy : "$CurrentEnemy);
+		//plog("EventTarget : " $ NewEvent.EventTarget $ " CurrentEnemy : " $ CurrentEnemy);
 
 		//Code for multiplayer
 		//Behavior when hearing and seeing low visual events from different enemies.
@@ -4643,7 +4643,7 @@ ThrowFlare:
 	BackupStep = CurrentStep;
 	plog("CurrentStep " $ CurrentStep);
 	CurrentStep = -3;
-//	bThrowFailed=false;
+//	bThrowFailed = false;
 
 	plog("FlareLocation " $ FlareLocation);
 
@@ -4653,8 +4653,8 @@ ThrowFlare:
 
 	plog("Distance to Target : " $ VSize(AI.EPawn.Location - FlareLocation) $ " Flying Time : " $ FlareFlyingTime);
 
-	//if(!bHasFlareInHand)
-	//	GOAL_Throw('ThrowFlare',20,"EchelonIngredient.EFlare", AI.EPawn.AFlareThrow, FlareLocation,  6.5f/12.0f, FlareFlyingTime, false, false);
+	//if (!bHasFlareInHand)
+	//	GOAL_Throw('ThrowFlare', 20, "EchelonIngredient.EFlare", AI.EPawn.AFlareThrow, FlareLocation,  6.5f / 12.0f, FlareFlyingTime, false, false);
 	//else
 
 	GOAL_Throw('ThrowFlare', 20, "EchelonIngredient.EFlare", AI.EPawn.AFlareThrow, FlareLocation,  /*13.0f/23.00f*/6.5f / 12.0f, FlareFlyingTime, false, false, true, Flare);
@@ -4667,7 +4667,7 @@ ThrowFlare:
 		BackupStep = CurrentStep;
 
 	//If we play the anim, this code must be executed, that's why we set bPolling=true;
-	//AI.EPawn.HandItem.bHidden=false;
+	//AI.EPawn.HandItem.bHidden = false;
 
 	CurrentStep = BackupStep;
 	BackupStep = -1;
@@ -4697,17 +4697,17 @@ SwitchWait:
 		case 0: Jump('WaitSearch');		break;
 		case 4: Jump('UpdateSearch');	break;
 		case 7: Jump('PostBegin');		break;
-		case 8: Jump('WaitOutOfNavMesh');break;
+		case 8: Jump('WaitOutOfNavMesh'); break;
 		case 10: Jump('ONMWaitMove');	break;
 		case 11: Jump('AfterThrowFlare'); break;
 		case 12: Jump('WaitAfterThrowFlare'); break;
 		case 13: Jump('WaitSecondBranchFocus'); break;
 		case 14: Jump('WaitHandSignal'); break;
 		case 15: Jump('WaitSearchAnim'); break;
-		case 16: Jump('WaitSpecialSearchAnim');break;
+		case 16: Jump('WaitSpecialSearchAnim'); break;
 		case STEP_WaitFollowerMsg: Jump('WaitForFollowerReadyMsg');	break;
 		case STEP_WaitPause: Jump('WaitForPause');	break;
-		default: plog("No corresponding case to CurrentStep : " $ CurrentStep);break;
+		default: plog("No corresponding case to CurrentStep : " $ CurrentStep); break;
 	}
 
 SearchRequest:
@@ -4734,7 +4734,7 @@ SearchRequest:
 		(StateEvent.EventType == AI_HEAR_WHISTLE  || NewEvent.EventType == AI_CHANGED_STICKY_CAMERA) &&
 		NewEvent.EventTarget == StateEvent.EventTarget && !StateEvent.EventTarget.bIsPlayerPawn)
 	{
-		//log("################################ whistle target"@NewEvent.EventTarget);
+		//log("################################ whistle target" @ NewEvent.EventTarget);
 		Jump('Switchwait');
 	}
 
@@ -4754,7 +4754,7 @@ SearchRequest:
 	if (NewEvent.EventType == AI_HEAR_GAZ && StateEvent.EventType == AI_HEAR_WHISTLE &&
 		NewEvent.EventTarget == StateEvent.EventTarget && !StateEvent.EventTarget.bIsPlayerPawn)
 	{
-		//log("#########################HearGaz target "@NewEvent.EventTarget);
+		//log("#########################HearGaz target " @ NewEvent.EventTarget);
 		Jump('Switchwait');
 	}
 
@@ -4807,15 +4807,15 @@ NoSwitchBehavior:
 		Jump('SwitchWait');
 	}
 
-	//log(AI.ePawn@"### "@NewEvent.EventType@StateEvent.EventType@NewEvent.bFollowSearch);
+	//log(AI.ePawn @ "### " @ NewEvent.EventType @ StateEvent.EventType @ NewEvent.bFollowSearch);
 	if (NewEvent.EventType >= StateEvent.EventType || NewEvent.bFollowSearch)
 	{
-		//log(AI.ePawn@"### NewEvent.bNotifyStepChanged"@NewEvent.bNotifyStepChanged@"Follower"@NewEvent.Follower);
+		//log(AI.ePawn @ "### NewEvent.bNotifyStepChanged" @ NewEvent.bNotifyStepChanged @ "Follower" @ NewEvent.Follower);
 		if (NewEvent.bNotifyStepChanged)
 		{
 			if (NewEvent.Follower == None)
 			{
-				//log(AI.ePawn@"### NewEvent.TimeSinceLastOrganicEvent"@NewEvent.TimeSinceLastOrganicEvent@"NewEvent.bOrganic"@NewEvent.bOrganic);
+				//log(AI.ePawn @ "### NewEvent.TimeSinceLastOrganicEvent" @ NewEvent.TimeSinceLastOrganicEvent @ "NewEvent.bOrganic" @ NewEvent.bOrganic);
 				if (!NewEvent.bOrganic || NewEvent.TimeSinceLastOrganicEvent > 3.0f)
 				{
 					SendBarkRequest(NewEvent.EventType, , , NewEvent.StressStep);
@@ -4829,15 +4829,15 @@ NoSwitchBehavior:
 				NewEvent.EventType = AI_FOLLOWER_REACT;
 				SendAIMessage(NewEvent.Follower, NewEvent);
 				if (StateEvent.bLocationFound)
-					CheckFollower(4 , 'UpdateSearch', StateEvent, true);
+					CheckFollower(4, 'UpdateSearch', StateEvent, true);
 				else
-					CheckFollower(7 , 'PostBegin', StateEvent, true);
+					CheckFollower(7, 'PostBegin', StateEvent, true);
 			}
 		}
 
 		if (StateEvent.bLocationFound)
 		{
-			//log(AI.ePawn@"### iNbConsecutiveOrganicEvent"@iNbConsecutiveOrganicEvent@"Velocity"@VSize(NewEvent.EventTarget.Velocity));
+			//log(AI.ePawn @ "### iNbConsecutiveOrganicEvent" @ iNbConsecutiveOrganicEvent @ "Velocity" @ VSize(NewEvent.EventTarget.Velocity));
 			if (iNbConsecutiveOrganicEvent > 3 && !AreOrganicEventsNear() &&
 				(VSize(NewEvent.EventTarget.Velocity) > 200.0f || NewEvent.EventType == AI_HEAR_OBJECT))
 			{
@@ -4897,9 +4897,9 @@ WaitSearch:
 ReachedSearch:
 	//TODO: Look in all intelligent directions (left,right,behind,up,down)
 
-	//if(StateEvent.bChangedActor)
+	//if (StateEvent.bChangedActor)
 	//{
-	//	StateEvent.bChangedActor=false;
+	//	StateEvent.bChangedActor = false;
 	//	//StateEvent.EventTarget=None;
 	//	AI.AIManager.ChangedActorManager.RemoveFromAllUsersAcknowledgeList(StateEvent.EventTarget);
 	//}
@@ -4924,7 +4924,7 @@ ReachedSearch:
 		CurrentStep = -1;
 		StateEvent.bFinished = true;
 
-		//if(SecondBranchSearchPoint!=None) OLD
+		//if (SecondBranchSearchPoint != None) OLD
 
 		//Second branch?
 		if (StateEvent.EventType == AI_NONE)
@@ -4983,7 +4983,7 @@ ONMWaitReached:
 
 ReachedSearchAnim:
 
-	//plog("EventTarget="@StateEvent.EventTarget@"bValueB="@StateEvent.bValueB@"IsStressed()="@IsStressed());
+	//plog("EventTarget=" @ StateEvent.EventTarget @ "bValueB=" @ StateEvent.bValueB @ "IsStressed()=" @ IsStressed());
 	if (bHasFlareInHand)
 	{
 		if (!PlayForwardFlareAnim())
@@ -5003,15 +5003,15 @@ ReachedSearchAnim:
 	else
 	{
 		StateEvent.EventLocation = FrontVectorFromOrientation(AI.EPawn.Rotation);
-		//GOAL_Anim('IDLookA',14,AI.EPawn.ALookStGDFa,MOVE_StandWalk,,StateEvent.EventLocation);
-		//GOAL_Anim('IDLookB',13,AI.EPawn.ALookLeft,MOVE_StandWalk,,StateEvent.EventLocation);
-		//GOAL_Anim('ReachSearchAnim',12,AI.EPawn.ALookBackwards,MOVE_StandWalk,,StateEvent.EventLocation);
+		//GOAL_Anim('IDLookA', 14, AI.EPawn.ALookStGDFa, MOVE_StandWalk, , StateEvent.EventLocation);
+		//GOAL_Anim('IDLookB', 13, AI.EPawn.ALookLeft, MOVE_StandWalk, , StateEvent.EventLocation);
+		//GOAL_Anim('ReachSearchAnim', 12, AI.EPawn.ALookBackwards, MOVE_StandWalk, , StateEvent.EventLocation);
 		if (IsStressed())
 			ReachedSearchSpotStressed();
 		else
 			ReachedSearchLook();
 	}
-	//GOAL_Anim('IDLookC',11,AI.EPawn.ALookRight,MOVE_StandWalk,,StateEvent.EventLocation);
+	//GOAL_Anim('IDLookC', 11, AI.EPawn.ALookRight, MOVE_StandWalk, , StateEvent.EventLocation);
 
 WaitSearchAnim:
 	CurrentStep = 15;
@@ -5558,7 +5558,7 @@ Begin:
 		NewEvent.EventTypeB = NewEvent.EventType;
 		NewEvent.EventType = AI_FOLLOWER_REACT;
 		SendAIMessage(NewEvent.Follower, NewEvent);
-		CheckFollower(7 , 'PostBegin', StateEvent, true);
+		CheckFollower(7, 'PostBegin', StateEvent, true);
 	}
 
 	//Call post search of the other member with the same group id that are in default state.
@@ -5576,7 +5576,7 @@ PostBegin:
 	{
 		CurrentEnemy = StateEvent.EventTarget;
 	}
-	//plog("EventTarget : "$StateEvent.EventTarget$" Enemy : "$AI.Enemy);
+	//plog("EventTarget : " $ StateEvent.EventTarget $ " Enemy : " $ AI.Enemy);
 	// ***********************************************************************************************
 	// * BEGIN UBI MODIF adesjardins (17 octobre 2003)
 	// ***********************************************************************************************
@@ -5619,13 +5619,13 @@ PostBegin:
 
 		}
 	}
-	//plog("Search loc request: "$StateEvent.EventLocation$" Result: "$StateEvent.EventLocationB$" Epawn: "$AI.EPawn.Location );
+	//plog("Search loc request: " $ StateEvent.EventLocation $ " Result: " $ StateEvent.EventLocationB $ " Epawn: " $ AI.EPawn.Location);
 
 	if (bShouldMakeReaction && !StateEvent.bShouldNotMakeReaction)
 	{
 		if (Follower != None && bShouldHandSignal)
 		{
-			//if(true)//if(VSize(AI.EPawn.Location-Follower.Location) > 800.0f )
+			//if (true)//if(VSize(AI.EPawn.Location-Follower.Location) > 800.0f )
 			if (VSize(AI.EPawn.Location - Follower.Location) > 800.0f && !IsStressed() && !AI.bChairMode && !AI.bBedMode)
 			{
 				bShouldHandSignal = false;
@@ -5665,9 +5665,9 @@ PostBeginPart2:
 	}
 
 	//We decide not to wait for the bark to end, may cause problem in coop. And also, the bark associated with AI_INTERRUPTED_CONV are short.
-	//if(StateEvent.EventType == AI_INTERRUPTED_CONV)
+	//if (StateEvent.EventType == AI_INTERRUPTED_CONV)
 	//{
-	//	Goal_Wait('WaitForInterruptedConv',10);
+	//	Goal_Wait('WaitForInterruptedConv', 10);
 
 	//	//wait for BARK to finish before moving
 	//	WaitForBark(AI_INTERRUPTED_CONV);
@@ -5678,7 +5678,7 @@ PostBeginPart2:
 	//Find real focus
 	ComputeSearchFocus(StateEvent.EventLocationB, StateEvent.EventLocation, StateEvent.EventNormal);
 
-	//bShouldMakeReaction=true;
+	//bShouldMakeReaction = true;
 	StateEvent.bLocationFound = true;
 	Goal_MoveTo('IDSearch', 10, StateEvent.EventLocationB, MOVE_StandWalkSearch);
 	if (bShouldHandSignal)
@@ -5730,7 +5730,7 @@ ContinueBehavior:
 	}
 	else
 	{
-		//bBarkOver=true;//since there's no SendBarkRequet in PostBegin, we don't want to stall in WaitForBark
+		//bBarkOver = true;//since there's no SendBarkRequet in PostBegin, we don't want to stall in WaitForBark
 		Jump('PostBegin');
 	}
 
@@ -5777,37 +5777,37 @@ state s_TakeCover extends s_Default
 		//- if we are not follow path (try to take cover from grenade)
 		//	- Try to dodge roll when close enough from location AND Space available
 
-		/*if(bFastCover && CurrentStep!=1)
+		/*if (bFastCover && CurrentStep != 1)
 		{
-			if(CheckForDive(StateEvent.EventLocation,Dist))
+			if (CheckForDive(StateEvent.EventLocation, Dist))
 			{
 				ResetGoals(1);
-				CurrentStep=1;
-				GOAL_Anim('IDDive',30,AI.EPawn.ADiveStGDBF,MOVE_StandJog,,,,Dist);
+				CurrentStep = 1;
+				GOAL_Anim('IDDive', 30, AI.EPawn.ADiveStGDBF, MOVE_StandJog, , , , Dist);
 				Jump('WaitDive');
 			}
 		}
 		else
 		{
 			//check if the NPC should crouch during his run
-			if(bLookAtEnemy)
+			if (bLookAtEnemy)
 			{
-				SetTimedFocus(AI.Enemy.Location,5.0f);
+				SetTimedFocus(AI.Enemy.Location, 5.0f);
 
-				if(CheckEnemySeeMe())
+				if (CheckEnemySeeMe())
 				{
-					UpdateGoal('IDCover',MOVE_StandJog);
-					bLookAtEnemy=false;
+					UpdateGoal('IDCover', MOVE_StandJog);
+					bLookAtEnemy = false;
 				}
 				else
-					UpdateGoal('IDCover',MOVE_CrouchWalk);
+					UpdateGoal('IDCover', MOVE_CrouchWalk);
 			}
 			else
 			{
-				if(!AI.EnemyInfo[AI.iEnemy].bEnemySeen && CheckCoverInfos())
-					UpdateGoal('IDCover',MOVE_CrouchJog);
+				if (!AI.EnemyInfo[AI.iEnemy].bEnemySeen && CheckCoverInfos())
+					UpdateGoal('IDCover', MOVE_CrouchJog);
 				else
-					UpdateGoal('IDCover',MOVE_StandJog);
+					UpdateGoal('IDCover', MOVE_StandJog);
 			}
 		}*/
 	}
@@ -6114,7 +6114,7 @@ SwitchWait:
 	{
 		case 1: Jump('WaitStay');		break;
 		case 2: Jump('WaitBegForLife');		break;
-		default: plog(GetStateName() @ "No corresponding case to CurrentStep : " $ CurrentStep);break;
+		default: plog(GetStateName() @ "No corresponding case to CurrentStep : " $ CurrentStep); break;
 	}
 	Stop;
 
@@ -6310,7 +6310,7 @@ SwitchWait:
 	{
 		case 1: Jump('WaitGoToHelper');		break;
 		case 2: Jump('WaitHelper');		break;
-		default: plog("No corresponding case to CurrentStep : " $ CurrentStep);break;
+		default: plog("No corresponding case to CurrentStep : " $ CurrentStep); break;
 	}
 
 FOLLOWER_REACT:
@@ -6387,7 +6387,7 @@ SwitchWait:
 	switch (CurrentStep)
 	{
 		case 1: Jump('WaitGoToHelp');		break;
-		default: plog("No corresponding case to CurrentStep : " $ CurrentStep);break;
+		default: plog("No corresponding case to CurrentStep : " $ CurrentStep); break;
 	}
 
 NoSwitchBehavior:

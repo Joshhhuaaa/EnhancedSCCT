@@ -32,7 +32,7 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "drop_played =" @ drop_played $ "LINE_BREAK" ;
+    strOutput = strOutput @ "drop_played =" @ drop_played $ "LINE_BREAK";
 
     return strOutput;
 }

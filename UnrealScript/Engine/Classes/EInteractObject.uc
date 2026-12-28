@@ -104,7 +104,7 @@ function Touch(actor Other)
 	InteractionPlayerController = PlayerController(P.Controller);
 	EnteringInteraction();
 
-	//log(self$" Touch--AddToManager."@InteractionPlayerController.CanAddInteract(self)@IsAvailable());
+	//log(self $ " Touch--AddToManager." @ InteractionPlayerController.CanAddInteract(self) @ IsAvailable());
 
 	if (InteractionPlayerController.CanAddInteract(self) && IsAvailable())
 		InteractionPlayerController.IManager.AddInteractionObj(Self);

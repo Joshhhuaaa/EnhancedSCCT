@@ -32,10 +32,10 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "BGuardMainframe =" @ BGuardMainframe $ "LINE_BREAK" ;
-    strOutput = strOutput @ "OpsMainframe =" @ OpsMainframe $ "LINE_BREAK" ;
-    strOutput = strOutput @ "RDMainframe =" @ RDMainframe $ "LINE_BREAK" ;
-    strOutput = strOutput @ "TracerProgress =" @ TracerProgress $ "LINE_BREAK" ;
+    strOutput = strOutput @ "BGuardMainframe =" @ BGuardMainframe $ "LINE_BREAK";
+    strOutput = strOutput @ "OpsMainframe =" @ OpsMainframe $ "LINE_BREAK";
+    strOutput = strOutput @ "RDMainframe =" @ RDMainframe $ "LINE_BREAK";
+    strOutput = strOutput @ "TracerProgress =" @ TracerProgress $ "LINE_BREAK";
 
     return strOutput;
 }

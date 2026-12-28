@@ -34,12 +34,12 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "airstrike1 =" @ airstrike1 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "firstpilot_com_played =" @ firstpilot_com_played $ "LINE_BREAK" ;
-    strOutput = strOutput @ "plane_return_played =" @ plane_return_played $ "LINE_BREAK" ;
-    strOutput = strOutput @ "premature_played =" @ premature_played $ "LINE_BREAK" ;
-    strOutput = strOutput @ "secondpilot_com_played =" @ secondpilot_com_played $ "LINE_BREAK" ;
-    strOutput = strOutput @ "UAV_played =" @ UAV_played $ "LINE_BREAK" ;
+    strOutput = strOutput @ "airstrike1 =" @ airstrike1 $ "LINE_BREAK";
+    strOutput = strOutput @ "firstpilot_com_played =" @ firstpilot_com_played $ "LINE_BREAK";
+    strOutput = strOutput @ "plane_return_played =" @ plane_return_played $ "LINE_BREAK";
+    strOutput = strOutput @ "premature_played =" @ premature_played $ "LINE_BREAK";
+    strOutput = strOutput @ "secondpilot_com_played =" @ secondpilot_com_played $ "LINE_BREAK";
+    strOutput = strOutput @ "UAV_played =" @ UAV_played $ "LINE_BREAK";
 
     return strOutput;
 }

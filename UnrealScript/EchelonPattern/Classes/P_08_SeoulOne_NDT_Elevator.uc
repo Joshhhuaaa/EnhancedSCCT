@@ -35,13 +35,13 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "Doors_closed =" @ Doors_closed $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Elevator_debug =" @ Elevator_debug $ "LINE_BREAK" ;
-    strOutput = strOutput @ "NDT_Elev_Already_in_patrol =" @ NDT_Elev_Already_in_patrol $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Not_safe =" @ Not_safe $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Sam_in_corridor =" @ Sam_in_corridor $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Still_Blocked =" @ Still_Blocked $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Teleport_done =" @ Teleport_done $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Doors_closed =" @ Doors_closed $ "LINE_BREAK";
+    strOutput = strOutput @ "Elevator_debug =" @ Elevator_debug $ "LINE_BREAK";
+    strOutput = strOutput @ "NDT_Elev_Already_in_patrol =" @ NDT_Elev_Already_in_patrol $ "LINE_BREAK";
+    strOutput = strOutput @ "Not_safe =" @ Not_safe $ "LINE_BREAK";
+    strOutput = strOutput @ "Sam_in_corridor =" @ Sam_in_corridor $ "LINE_BREAK";
+    strOutput = strOutput @ "Still_Blocked =" @ Still_Blocked $ "LINE_BREAK";
+    strOutput = strOutput @ "Teleport_done =" @ Teleport_done $ "LINE_BREAK";
 
     return strOutput;
 }

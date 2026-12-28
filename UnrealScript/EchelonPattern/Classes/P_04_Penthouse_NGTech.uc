@@ -29,7 +29,7 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "Label_alreadyCalled =" @ Label_alreadyCalled $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Label_alreadyCalled =" @ Label_alreadyCalled $ "LINE_BREAK";
 
     return strOutput;
 }

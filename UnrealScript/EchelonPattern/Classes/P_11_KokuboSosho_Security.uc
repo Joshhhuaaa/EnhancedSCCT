@@ -35,11 +35,11 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "LightPatternOn =" @ LightPatternOn $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Sank =" @ Sank $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SinkersHacked =" @ SinkersHacked $ "LINE_BREAK" ;
-    strOutput = strOutput @ "TurretCameOut =" @ TurretCameOut $ "LINE_BREAK" ;
-    strOutput = strOutput @ "WaterFallIsRunning =" @ WaterFallIsRunning $ "LINE_BREAK" ;
+    strOutput = strOutput @ "LightPatternOn =" @ LightPatternOn $ "LINE_BREAK";
+    strOutput = strOutput @ "Sank =" @ Sank $ "LINE_BREAK";
+    strOutput = strOutput @ "SinkersHacked =" @ SinkersHacked $ "LINE_BREAK";
+    strOutput = strOutput @ "TurretCameOut =" @ TurretCameOut $ "LINE_BREAK";
+    strOutput = strOutput @ "WaterFallIsRunning =" @ WaterFallIsRunning $ "LINE_BREAK";
 
     return strOutput;
 }

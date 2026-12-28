@@ -133,7 +133,7 @@ state() ToggleDesired
 			hkUseDesiredAngleB = false;
 		else
 			hkUseDesiredAngleB = true;
-		//Log("UseAlt"$hkUseDesiredAngleB);
+		//Log("UseAlt" $ hkUseDesiredAngleB);
 		UpdateConstraintDetails();
 		Super.Trigger(Other, EventInstigator, EventID);
 	}
@@ -146,7 +146,7 @@ state() ControlDesired
 	{
 		//Log("ControlDesired - Trigger");
 		hkUseDesiredAngleB = true;
-		//Log("UseAlt"$hkUseDesiredAngleB);
+		//Log("UseAlt" $ hkUseDesiredAngleB);
 		UpdateConstraintDetails();
 		Super.Trigger(Other, EventInstigator, EventID);
 	}
@@ -155,7 +155,7 @@ state() ControlDesired
 	{
 		//Log("ControlDesired - Untrigger");
 		hkUseDesiredAngleB = false;
-		//Log("UseAlt"$hkUseDesiredAngleB);
+		//Log("UseAlt" $ hkUseDesiredAngleB);
 		UpdateConstraintDetails();
 	}
 }

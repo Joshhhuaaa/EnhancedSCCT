@@ -4,7 +4,7 @@ class EEmitterPattern extends Emitter
 var() PhysicsVolume	LinkedVolume;
 var() float			TurnedOffTime;
 
-function Trigger(Actor Other, Pawn EventInstigator , optional Name EventID)
+function Trigger(Actor Other, Pawn EventInstigator, optional Name EventID)
 {
 	Log("EEmitterPattern Triggered" @ Other);
 	//Super.Trigger(Other, EventInstigator, EventID);

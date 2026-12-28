@@ -18,14 +18,14 @@ function String GetLevelVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "AccessArchivesDone =" @ AccessArchivesDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "AlarmBaseAlert =" @ AlarmBaseAlert $ "LINE_BREAK" ;
-    strOutput = strOutput @ "AlarmLevel1 =" @ AlarmLevel1 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "AlarmLevel2 =" @ AlarmLevel2 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "AlarmLevel3 =" @ AlarmLevel3 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "EnteredArchiveRoom =" @ EnteredArchiveRoom $ "LINE_BREAK" ;
-    strOutput = strOutput @ "VpsRadioStat =" @ VpsRadioStat $ "LINE_BREAK" ;
-    strOutput = strOutput @ "VPUsedForeRetinalScan =" @ VPUsedForeRetinalScan $ "LINE_BREAK" ;
+    strOutput = strOutput @ "AccessArchivesDone =" @ AccessArchivesDone $ "LINE_BREAK";
+    strOutput = strOutput @ "AlarmBaseAlert =" @ AlarmBaseAlert $ "LINE_BREAK";
+    strOutput = strOutput @ "AlarmLevel1 =" @ AlarmLevel1 $ "LINE_BREAK";
+    strOutput = strOutput @ "AlarmLevel2 =" @ AlarmLevel2 $ "LINE_BREAK";
+    strOutput = strOutput @ "AlarmLevel3 =" @ AlarmLevel3 $ "LINE_BREAK";
+    strOutput = strOutput @ "EnteredArchiveRoom =" @ EnteredArchiveRoom $ "LINE_BREAK";
+    strOutput = strOutput @ "VpsRadioStat =" @ VpsRadioStat $ "LINE_BREAK";
+    strOutput = strOutput @ "VPUsedForeRetinalScan =" @ VPUsedForeRetinalScan $ "LINE_BREAK";
 
     return strOutput;
 }

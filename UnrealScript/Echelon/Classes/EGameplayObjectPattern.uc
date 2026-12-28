@@ -2,7 +2,7 @@ class EGameplayObjectPattern extends EGameplayObject;
 
 var() bool	bCanTakeDamage;
 
-function Trigger(actor Other, pawn EventInstigator , optional Name EventID)
+function Trigger(actor Other, pawn EventInstigator, optional Name EventID)
 {
 	// call normal Trigger
 	Super.Trigger(Other, EventInstigator, EventID);

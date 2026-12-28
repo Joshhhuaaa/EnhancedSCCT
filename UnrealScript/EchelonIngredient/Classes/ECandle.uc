@@ -11,7 +11,7 @@ var EDynamicLight	zippoLight;
 
 function SwitchFlame(bool bLit)
 {
-	//log("SwitchFlame"@bLit@mEventInstigator);
+	//log("SwitchFlame" @ bLit @ mEventInstigator);
 	if (bLit)
 	{
 		if (flame == None)
@@ -99,7 +99,7 @@ function AiLitHisZippo(Pawn p)
 // Coming Candle when lit or AI when aborted
 function EndEvent()
 {
-	//log("Candle endEvent"@zippoFlame@zippoLight);
+	//log("Candle endEvent" @ zippoFlame @ zippoLight);
 	if (zippoFlame != None)
 	{
 		zippoFlame.Trigger(None, None);

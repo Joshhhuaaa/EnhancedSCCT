@@ -14,7 +14,7 @@ state s_RayTracing
 		{
 			PawnDir = Normal(P.Location - Location);
 			DotP = EmittingDir Dot PawnDir;
-			//log(P@DotP);
+			//log(P @ DotP);
 			if (DotP > 0.5)
 			{
 				P.TakeDamage(SprayDamage, InstigatorPawn, P.Location, Vect(0, 0, 0), Vect(0, 0, 0), DamageType);

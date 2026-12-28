@@ -31,9 +31,9 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "FirstPartDone =" @ FirstPartDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "IfAllKnowFirstPartDone =" @ IfAllKnowFirstPartDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "PlayerAlreadyKnowAllInfo =" @ PlayerAlreadyKnowAllInfo $ "LINE_BREAK" ;
+    strOutput = strOutput @ "FirstPartDone =" @ FirstPartDone $ "LINE_BREAK";
+    strOutput = strOutput @ "IfAllKnowFirstPartDone =" @ IfAllKnowFirstPartDone $ "LINE_BREAK";
+    strOutput = strOutput @ "PlayerAlreadyKnowAllInfo =" @ PlayerAlreadyKnowAllInfo $ "LINE_BREAK";
 
     return strOutput;
 }

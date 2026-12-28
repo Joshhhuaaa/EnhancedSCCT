@@ -68,7 +68,7 @@ function bool EncroachingOn(actor Other)
 	// Check for kick door opening
 	bIgnoreOther = CheckEncroachedObject(Other);
 
-	//log("Other: "$Other$" bIgnoreOther: "$bIgnoreOther$" eStatus: "$eStatus$" Physics: "$Physics$" bInterpolating: "$bInterpolating );
+	//log("Other: " $ Other $ " bIgnoreOther: " $ bIgnoreOther $ " eStatus: " $ eStatus $ " Physics: " $ Physics $ " bInterpolating: " $ bInterpolating);
 
 	if (bIgnoreOther)
 		return false;

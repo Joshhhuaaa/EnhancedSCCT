@@ -353,7 +353,7 @@ native(2115) final latent function GetChokeAttackPoint();
 
 function PostBeginPlay()
 {
-	//TmpEvent   = Spawn( class'EAIEvent' , Level );
+	//TmpEvent   = Spawn(class'EAIEvent', Level);
 	PeekCorner.IdxA = -1;
 	Super.PostBeginPlay();
 
@@ -773,7 +773,7 @@ hear_whisper_def:
 
 		AI.UpdateEnemyLocation(EPawn(NewEvent.EventTarget).KillerActor, false, true);
 
-		NewEvent.EventTarget = EPawn(NewEvent.EventTarget).KillerActor ;
+		NewEvent.EventTarget = EPawn(NewEvent.EventTarget).KillerActor;
 		Jump('SeeAlert');
 	}
 
@@ -1335,7 +1335,7 @@ FOLLOWER_READY:
 
 StartLeading:
 	CurrentStep = BackupStep;
-	//plog("CurrentStep "$CurrentStep);
+	//plog("CurrentStep " $ CurrentStep);
 
 	if (bRetrieveStateEvent)
 		StateEvent = SaveEvent;
@@ -1730,7 +1730,7 @@ SetEnemy:
 	AI.SetEnemy(StateEvent.EventTarget);
 
 	//force update location
-	//AI.UpdateEnemyLocation(StateEvent.EventTarget,false,true);
+	//AI.UpdateEnemyLocation(StateEvent.EventTarget, false, true);
 
 	CleanUpAndGoToNextBehavior(Fire, 'FaceToFace', StateEvent);
 
@@ -1834,7 +1834,7 @@ begin:
 	LastTimeCoverFound = 0.0f;
 	NextTimeA = -1.0f;
 
-	if (! (AI.bBedMode || AI.bChairMode))
+	if (!(AI.bBedMode || AI.bChairMode))
 	{
 		Goal_Anim('ReactToGrenade', , 11, AI.EPawn.AReactGrenade);
 		LookUpTime = 1.0f / AI.AIManager.NPCReactingToGrenade;
@@ -2329,26 +2329,26 @@ state s_SearchB extends s_Search
 		}
 
 		//Check if Jogging to search location
-		/*if(bFastApproach)
+		/*if (bFastApproach)
 		{
-			DetectCorners(StateEvent.EventLocationB,StateEvent.EventLocation,NearestCornerLoc,Dir,LookDir,ReachDist);
+			DetectCorners(StateEvent.EventLocationB, StateEvent.EventLocation, NearestCornerLoc, Dir, LookDir, ReachDist);
 
 			//slow down when approaching
-		    if( NearestCornerLoc != vect(0,0,0) &&	ReachDist < 120.0f)
-				UpdateGoal('IDSearch',MOVE_CrouchWalk);
-			else if( NearestCornerLoc != vect(0,0,0) &&	ReachDist < 200.0f)
-				UpdateGoal('IDSearch',MOVE_CrouchJog);
+		    if (NearestCornerLoc != vect(0, 0, 0) &&	ReachDist < 120.0f)
+				UpdateGoal('IDSearch', MOVE_CrouchWalk);
+			else if (NearestCornerLoc != vect(0, 0, 0) &&	ReachDist < 200.0f)
+				UpdateGoal('IDSearch', MOVE_CrouchJog);
 
-			if(LookDir != vect(0,0,0))
+			if (LookDir != vect(0, 0, 0))
 			{
-				SetTimedFocus(LookDir,0.8f);
-				LastTimedFocus=1.0f;
+				SetTimedFocus(LookDir, 0.8f);
+				LastTimedFocus = 1.0f;
 			}
 			else
 			{
 				//slow down when near location
-				if(VSize(StateEvent.EventLocationB - AI.EPawn.Location) < 300.0f)
-					UpdateGoal('IDSearch',MOVE_StandWalk);
+				if (VSize(StateEvent.EventLocationB - AI.EPawn.Location) < 300.0f)
+					UpdateGoal('IDSearch', MOVE_StandWalk);
 				else
 					SetRandomTimedFocus(DeltaTime);
 			}
@@ -2360,41 +2360,41 @@ state s_SearchB extends s_Search
 		//Detect corners in Nav Mesh geometry
 		else if (!bHasFlareInHand && !StateEvent.bFollowSearch && (Level.TimeSeconds - LastSearchWait) > 8.0f)
 		{
-			/*DetectCorners(StateEvent.EventLocationB,StateEvent.EventLocation,NearestCornerLoc,Dir,LookDir,ReachDist);
+			/*DetectCorners(StateEvent.EventLocationB, StateEvent.EventLocation, NearestCornerLoc, Dir, LookDir, ReachDist);
 
 			//stop when at the corner
-			if(LookDir != vect(0,0,0))
+			if (LookDir != vect(0, 0, 0))
 			{
-				Goal_Wait('IDWaitCornerBegin',18,MOVE_CrouchWalk,LookDir,1.5f,'WalkStGUFd2');
-				switch(Dir)
+				Goal_Wait('IDWaitCornerBegin', 18, MOVE_CrouchWalk, LookDir, 1.5f, 'WalkStGUFd2');
+				switch (Dir)
 				{
 				//left
 				case 0:
-					Goal_Anim('LookTrIn',17,'PeekCrTrLt2',MOVE_CrouchWalk);
-					Goal_Wait('IDWaitCornerL',16,MOVE_CrouchWalk,,1.5f,'WaitCrAlLt2',,2);
-					Goal_Anim('LookTrOut',15,'PeekCrTrLt2',MOVE_CrouchWalk,,,true);
+					Goal_Anim('LookTrIn', 17, 'PeekCrTrLt2', MOVE_CrouchWalk);
+					Goal_Wait('IDWaitCornerL', 16, MOVE_CrouchWalk, , 1.5f, 'WaitCrAlLt2', , 2);
+					Goal_Anim('LookTrOut', 15, 'PeekCrTrLt2', MOVE_CrouchWalk, , , true);
 					break;
 				//Right
 				case 1:
-					Goal_Anim('LookTrIn',17,'PeekCrTrRt2',MOVE_CrouchWalk,);
-					Goal_Wait('IDWaitCornerR',16,MOVE_CrouchWalk,,1.5f,'WaitCrAlRt2',,2);
-					Goal_Anim('LookTrOut',15,'PeekCrTrRt2',MOVE_CrouchWalk,,,true);
+					Goal_Anim('LookTrIn', 17, 'PeekCrTrRt2', MOVE_CrouchWalk,);
+					Goal_Wait('IDWaitCornerR', 16, MOVE_CrouchWalk, , 1.5f, 'WaitCrAlRt2', , 2);
+					Goal_Anim('LookTrOut', 15, 'PeekCrTrRt2', MOVE_CrouchWalk, , , true);
 					break;
 				}
-				Goal_Wait('IDWaitCornerEnd',14,MOVE_CrouchWalk,LookDir,2.0f,'WalkStGUFd2');
-				LastSearchWait=Level.TimeSeconds;
+				Goal_Wait('IDWaitCornerEnd', 14, MOVE_CrouchWalk, LookDir, 2.0f, 'WalkStGUFd2');
+				LastSearchWait = Level.TimeSeconds;
 			}
 
 
 			//slow down when approaching
-			else if( NearestCornerLoc != vect(0,0,0) &&	ReachDist < 180.0f)
+			else if (NearestCornerLoc != vect(0, 0, 0) &&	ReachDist < 180.0f)
 			{
-				//plog("Approaching a corner - So I go CrouchWalk - Loc:"$NearestCornerLoc$" Dist:"$ReachDist);
-				UpdateGoal('IDSearch',MOVE_CrouchWalk);
+				//plog("Approaching a corner - So I go CrouchWalk - Loc:" $ NearestCornerLoc $ " Dist:" $ ReachDist);
+				UpdateGoal('IDSearch', MOVE_CrouchWalk);
 			}
 			else
 			{
-				UpdateGoal('IDSearch',MOVE_StandWalk);
+				UpdateGoal('IDSearch', MOVE_StandWalk);
 				Super.Tick(DeltaTime);
 			}*/
 			if (CurrentStep == 0 || CurrentStep == 16)
@@ -2455,9 +2455,9 @@ HEAR_HEAVY_FOOTSTEP:
 	SetOrganicFollow(NewEvent.EventTarget);
 	Jump('SearchRequest');
 
-	//if(bFastApproach)
+	//if (bFastApproach)
 	//{
-	//	UpdateGoal('IDSearch',,AI.Enemy.Location);
+	//	UpdateGoal('IDSearch', , AI.Enemy.Location);
 	//}
 	//else
 	//{
@@ -2543,7 +2543,7 @@ state s_TakeCoverB extends s_TakeCover
 		bCheckingCover = false;
 		bMoveAndShoot = false;
 		bFaceBack = false;
-		//bProne=false;
+		//bProne = false;
 		bTookDamage = false;
 		bShotMissed = false;
 		bFinalApproach = false;
@@ -2831,10 +2831,10 @@ state s_TakeCoverB extends s_TakeCover
 
 
 			//check if final approach destination changed too much
-			/*if( VSize(StateEvent.EventLocation-AI.EnemyInfo[AI.iEnemy].LastKnownEnemyLocation) > 500.0f )
+			/*if (VSize(StateEvent.EventLocation - AI.EnemyInfo[AI.iEnemy].LastKnownEnemyLocation) > 500.0f)
 			{
 				plog("Final approach destination changed too much!");
-				CleanUpAndGoToNextBehavior(Fire,'begin',StateEvent);
+				CleanUpAndGoToNextBehavior(Fire, 'begin', StateEvent);
 				return;
 			}*/
 
@@ -3008,15 +3008,15 @@ state s_TakeCoverB extends s_TakeCover
 				IsActorGoingInMyDirection(AI.Enemy) && (Level.TimeSeconds - LastStepBack) > 2.5f)
 			{
 
-				/*if( !NPCIsCrouched() && Dist < 150.0f )
+				/*if (!NPCIsCrouched() && Dist < 150.0f)
 				{
 					//step back
-					if( FindBackDest(Dir, true) )
+					if (FindBackDest(Dir, true))
 					{
 						plog("Step back");
-						LastStepBack=Level.TimeSeconds;
-						GOAL_Anim('IDTransition',90,'WalkStGUBk2',MOVE_StandJog,,AI.EnemyInfo[AI.iEnemy].LastKnownEnemyLocation,,70.0f,,Dir,false);
-						CleanUpAndGoToNextBehavior(Fire,'FaceToFace',StateEvent);
+						LastStepBack = Level.TimeSeconds;
+						GOAL_Anim('IDTransition', 90, 'WalkStGUBk2', MOVE_StandJog, , AI.EnemyInfo[AI.iEnemy].LastKnownEnemyLocation, , 70.0f, , Dir, false);
+						CleanUpAndGoToNextBehavior(Fire, 'FaceToFace', StateEvent);
 						return;
 					}
 				}
@@ -3662,7 +3662,7 @@ TAKE_DAMAGE:
 				if ((Level.TimeSeconds - AI.EnemyInfo[AI.iEnemy].LastDamageTime[1]) > 1.5f  && VSize(AI.EPawn.Location - StateEvent.EventLocation) > 200.0f)
 				{
 					plog("I'm shot... so I shoot back");
-					//SendBarkRequest(AI_BARK_ATT_SOLO_HIT,,BaC_SINGLE_BARK);  // MClarke: Check bark match.
+					//SendBarkRequest(AI_BARK_ATT_SOLO_HIT, , BaC_SINGLE_BARK);  // MClarke: Check bark match.
 					GOAL_Shoot('IDTimedShoot', 20, AI.Enemy, MOVE_StandJog, true, AI.EPawn.AWaitGU, 1.5f);
 					TimedShoot = 8.0f;
 				}
@@ -3708,10 +3708,10 @@ LOST_ENEMY:
 
 
 //GET_DOWN:
-//	if(CurrentStep!=1)
+//	if (CurrentStep != 1)
 //	{
 //		plog("Crouching while moving...");
-//		UpdateGoal('IDCover',MOVE_CrouchJog);
+//		UpdateGoal('IDCover', MOVE_CrouchJog);
 //	}
 //	Jump('SwitchWait');
 
@@ -4138,7 +4138,7 @@ FinalApproach:
 		SetFinalApproachPath(true); //leader call
 	}
 
-	//StateEvent.EventLocation=AI.EnemyInfo[AI.iEnemy].LastKnownEnemyLocation;
+	//StateEvent.EventLocation = AI.EnemyInfo[AI.iEnemy].LastKnownEnemyLocation;
 	StateEvent.EventLocation = GetRelocatePos(AI.EnemyInfo[AI.iEnemy].LastKnownEnemyLocation);
 	Goal_MoveTo('IDCover', 10, StateEvent.EventLocation, MOVE_CombatFinalApproach, AI.EnemyInfo[AI.iEnemy].LastKnownEnemyLocation, true);
 	Jump('WaitMove');
@@ -4193,8 +4193,8 @@ state s_Fire extends s_Default
 {
 	function BeginState()
 	{
-		//if(bInAttack || bInSearch)
-		//	ResetGoals(1,,false);
+		//if (bInAttack || bInSearch)
+		//	ResetGoals(1, , false);
 
 		AI.bFocusWithGun = true;
 		AI.AIManager.UnSubscribeToChangedActorManager(AI.EPawn);
@@ -4469,8 +4469,8 @@ state s_Fire extends s_Default
 
 			}
 
-			//if(!bForceFire && !bTooCloseTooAim && CanNPCShoot())
-			//	bForceFire=true;
+			//if (!bForceFire && !bTooCloseTooAim && CanNPCShoot())
+			//	bForceFire = true;
 
 			UpdateIDShoot(PortalFocus, bForceFire, bTooCloseTooAim);
 
@@ -4526,7 +4526,7 @@ state s_Fire extends s_Default
 					//the other enemy is aiming us
 					if (CheckNPCIsInLineOfFire(false, AI.EnemyInfo[AI.iOtherEnemy].EPawn))
 					{
-						//StateEvent.EventLocation=AI.EnemyInfo[AI.iOtherEnemy].LastKnownEnemyLocation;
+						//StateEvent.EventLocation = AI.EnemyInfo[AI.iOtherEnemy].LastKnownEnemyLocation;
 						if (FindCloseMove(AI.iOtherEnemy, StateEvent.EventLocation, StateEvent.iValue, true))
 							bMoveAndShoot = true;
 					}
@@ -4535,7 +4535,7 @@ state s_Fire extends s_Default
 				//the other enemy is aiming us
 				if (!bMoveAndShoot && CheckNPCIsInLineOfFire(false, AI.EnemyInfo[AI.iEnemy].EPawn))
 				{
-					//StateEvent.EventLocation=AI.EnemyInfo[AI.iEnemy].LastKnownEnemyLocation;
+					//StateEvent.EventLocation = AI.EnemyInfo[AI.iEnemy].LastKnownEnemyLocation;
 					if (FindCloseMove(AI.iEnemy, StateEvent.EventLocation, StateEvent.iValue, true))
 						bMoveAndShoot = true;
 				}
@@ -4786,7 +4786,7 @@ state s_Fire extends s_Default
 				AI.bFocusWithGun = false;
 				MoveF = MOVE_StandJog;
 
-				//if(AI.EnemyInfo[AI.iEnemy].LastEnemyVisualEvent > AI_SEE_ENEMY_INVISIBLE)
+				//if (AI.EnemyInfo[AI.iEnemy].LastEnemyVisualEvent > AI_SEE_ENEMY_INVISIBLE)
 				//{
 				if (GoBack == 1 /*|| !IsPointBetweenNPCAndEnemy(StateEvent.EventLocation)*/)
 				{
@@ -5024,7 +5024,7 @@ state s_Fire extends s_Default
 		{
 			Dist = VSize(AI.EnemyInfo[AI.iEnemy].LastKnownEnemyLocation - AI.EPawn.Location);
 
-			//plog("LastKnown:"$AI.EnemyInfo[AI.iEnemy].LastKnownEnemyLocation$" NPC:"$AI.EPawn.Location$" Dist for FindBackDest: "$Dist);
+			//plog("LastKnown:" $ AI.EnemyInfo[AI.iEnemy].LastKnownEnemyLocation $ " NPC:" $ AI.EPawn.Location $ " Dist for FindBackDest: " $ Dist);
 
 			if ((Level.TimeSeconds - AI.EnemyInfo[AI.iEnemy].LastKnownEnemyTime) < 1.0f)
 			{
@@ -5067,12 +5067,12 @@ state s_Fire extends s_Default
 					plog("Not able to shoot enemy ... gun in geometry. (Enemy is seen)");
 					UpdateGoal('IDShoot', , , , , , , , , , , , true); //No Shoot
 
-					/*if(AI.EnemyInfo[AI.iEnemy].LastEnemyVisualEvent == AI_SEE_ENEMY_SURPRISED)
+					/*if (AI.EnemyInfo[AI.iEnemy].LastEnemyVisualEvent == AI_SEE_ENEMY_SURPRISED)
 					{
-						if( FindBackDest(StateEvent.EventLocation) )
+						if (FindBackDest(StateEvent.EventLocation))
 						{
 							plog("Go backshoot...");
-							CleanUpAndGoToNextBehavior(TakeCover,'BackShoot',StateEvent);
+							CleanUpAndGoToNextBehavior(TakeCover, 'BackShoot', StateEvent);
 							return;
 						}
 					}*/
@@ -5149,7 +5149,7 @@ state s_Fire extends s_Default
 			//check for Face-To-Face fire
 			if (FaceToFaceTimer <= 0.0f)
 			{
-				//plog("FaceToFaceTimer: "$FaceToFaceTimer);
+				//plog("FaceToFaceTimer: " $ FaceToFaceTimer);
 
 				if (!bCheckingCover && AI.EnemyInfo[AI.iEnemy].LastEnemyVisualEvent == AI_SEE_ENEMY_INVISIBLE &&
 					!AI.EnemyInfo[AI.iEnemy].bEnemyBonesSeen && CheckNPCIsInLineOfFire(false))
@@ -5234,8 +5234,8 @@ state s_Fire extends s_Default
 					}
 				}
 
-				//if(!bForceFire && !bTooCloseTooAim && CanNPCShoot())
-				//	bForceFire=true;
+				//if (!bForceFire && !bTooCloseTooAim && CanNPCShoot())
+				//	bForceFire = true;
 
 				UpdateIDShoot(PortalFocus, bForceFire, bTooCloseTooAim);
 
@@ -5322,8 +5322,8 @@ state s_Fire extends s_Default
 				}
 
 
-				//if(!bForceFire && !bTooCloseTooAim && CanNPCShoot())
-				//	bForceFire=true;
+				//if (!bForceFire && !bTooCloseTooAim && CanNPCShoot())
+				//	bForceFire = true;
 
 				UpdateIDShoot(PortalFocus, bForceFire, bTooCloseTooAim);
 			}
@@ -5825,7 +5825,7 @@ MoveAndShoot:
 		{
 			if (FindCloseMove(AI.iEnemy, StateEvent.EventLocation, StateEvent.iValue))
 			{
-				//StateEvent.EventLocation=AI.EnemyInfo[AI.iEnemy].LastKnownEnemyLocation;
+				//StateEvent.EventLocation = AI.EnemyInfo[AI.iEnemy].LastKnownEnemyLocation;
 				CleanUpAndGoToNextBehavior(TakeCover, 'MoveAndShoot', StateEvent);
 			}
 
@@ -6097,23 +6097,23 @@ LostSeeEnemyBones:
 	Jump('SwitchWait');
 
 //SHOT_BLOCKED:
-//	if(!bProne && CurrentStep == 0)
+//	if (!bProne && CurrentStep == 0)
 //	{
-//		if(NewEvent.EventTarget.bIsNPCPawn && !EPawn(NewEvent.EventTarget).bIsCrouched)
+//		if (NewEvent.EventTarget.bIsNPCPawn && !EPawn(NewEvent.EventTarget).bIsCrouched)
 //		{
 //			Jump('AskToGoDown');
 //		}
 //
 //		//are we crouched?
-//		else if(NPCIsCrouched())
+//		else if (NPCIsCrouched())
 //		{
 //			//stand up
-//			if(AI.GetNPCCurrentMoveFlag()!= MOVE_StandJog)
+//			if (AI.GetNPCCurrentMoveFlag() != MOVE_StandJog)
 //			{
 //				plog("I'm Shot blocked and I'm crouched ... So I stand up");
-//				LastTimeBlocked=Level.TimeSeconds;
-//				AI.EPawn.bWantsToCrouch=false;
-//				UpdateGoal('IDShoot',MOVE_StandJog,,,,,,AI.EPawn.AWaitGU,);
+//				LastTimeBlocked = Level.TimeSeconds;
+//				AI.EPawn.bWantsToCrouch = false;
+//				UpdateGoal('IDShoot', MOVE_StandJog, , , , , , AI.EPawn.AWaitGU,);
 //
 //			}
 //		}
@@ -6133,7 +6133,7 @@ AskToGoDown:
 			//the blocking NPC is crouhed?
 			if (!(EPawn(NewEvent.EventTarget).bIsCrouched /*|| EPawn(NewEvent.EventTarget).bWantsToCrouch*/))
 			{
-				//Goal_Anim('IdSign',15,'SignStAlDn0');
+				//Goal_Anim('IdSign', 15, 'SignStAlDn0');
 
 				//tell the NPC to get down
 				AI.AIEvent.EventType	= AI_GET_DOWN;
@@ -6420,7 +6420,7 @@ SprayFire:
 	}
 	else
 	{
-		//if(LocationIsOkForProne(AI.EnemyInfo[AI.iEnemy].LastKnownEnemyLocation))
+		//if (LocationIsOkForProne(AI.EnemyInfo[AI.iEnemy].LastKnownEnemyLocation))
 		//	Jump('BeforeProne');
 
 		Jump('FaceToFace');
@@ -6817,12 +6817,12 @@ state s_PeekFire extends s_Default
 		else
 			TimeInTargetView = 0.0f;
 
-		/*if(PeekCorner.bBTW)
+		/*if (PeekCorner.bBTW)
 		{
-			if( CurrentStep== 1 )
-				AI.AimOriginalDir= -Vector(AI.EPawn.Rotation);
+			if (CurrentStep == 1)
+				AI.AimOriginalDir = -Vector(AI.EPawn.Rotation);
 			else
-				AI.AimOriginalDir= Vect(0,0,0);
+				AI.AimOriginalDir = Vect(0, 0, 0);
 
 		}*/
 
@@ -6937,7 +6937,7 @@ state s_PeekFire extends s_Default
 		if (CurrentStep == 1)
 		{
 			//update focus
-			//UpdateGoal('IDShoot',,,AI.EnemyInfo[AI.iEnemy].LastKnownEnemyLocation);
+			//UpdateGoal('IDShoot', , , AI.EnemyInfo[AI.iEnemy].LastKnownEnemyLocation);
 
 			if (AI.bFiring && AI.EPawn.APeekShoot != '')
 				UpdateGoal('IDShoot', PeekMoveFlag, , , , , , AI.EPawn.APeekShoot, , , , , , 0);//Put back tweening
@@ -7119,21 +7119,21 @@ state s_PeekFire extends s_Default
 						plog("* Peek LookAt Animation *");
 
 						//Isleft?
-						/*if(StateEvent.iValueB == 0)
+						/*if (StateEvent.iValueB == 0)
 						{
-							GOAL_Anim('LookAt',30,'PeekStLtLbL',MOVE_StandWalk,,,,,);
-							GOAL_Anim('LookAt',29,'PeekStLtLbL',MOVE_StandWalk,,,true,,);
-							GOAL_Anim('LookAt',28,'PeekStLtLbR',MOVE_StandWalk,,,,,);
-							GOAL_Anim('LookAt',27,'PeekStLtLbR',MOVE_StandWalk,,,true,,);
+							GOAL_Anim('LookAt', 30, 'PeekStLtLbL', MOVE_StandWalk, , , , ,);
+							GOAL_Anim('LookAt', 29, 'PeekStLtLbL', MOVE_StandWalk, , , true, ,);
+							GOAL_Anim('LookAt', 28, 'PeekStLtLbR', MOVE_StandWalk, , , , ,);
+							GOAL_Anim('LookAt', 27, 'PeekStLtLbR', MOVE_StandWalk, , , true, ,);
 						}
 
 						//IsRight?
-						else if(StateEvent.iValueB == 1)
+						else if (StateEvent.iValueB == 1)
 						{
-							GOAL_Anim('LookAt',30,'PeekStRtLbL',MOVE_StandWalk,,,,,);
-							GOAL_Anim('LookAt',29,'PeekStRtLbL',MOVE_StandWalk,,,true,,);
-							GOAL_Anim('LookAt',28,'PeekStRtLbR',MOVE_StandWalk,,,,,);
-							GOAL_Anim('LookAt',27,'PeekStRtLbR',MOVE_StandWalk,,,true,,);
+							GOAL_Anim('LookAt', 30, 'PeekStRtLbL', MOVE_StandWalk, , , , ,);
+							GOAL_Anim('LookAt', 29, 'PeekStRtLbL', MOVE_StandWalk, , , true, ,);
+							GOAL_Anim('LookAt', 28, 'PeekStRtLbR', MOVE_StandWalk, , , , ,);
+							GOAL_Anim('LookAt', 27, 'PeekStRtLbR', MOVE_StandWalk, , , true, ,);
 						}*/
 					}
 				}
@@ -7192,7 +7192,7 @@ state s_PeekFire extends s_Default
 
 			if (bInTarget && GetEnemyAccuracy() < 0.25f && CheckNPCIsInLineOfFire(false))
 			{
-				//SendBarkRequest(AI_BARK_DEFEND,,BaC_SINGLE_BARK);
+				//SendBarkRequest(AI_BARK_DEFEND, , BaC_SINGLE_BARK);
 				bPeekInFast = true;
 				EventJump('PeekIn');
 				return;
@@ -7381,7 +7381,7 @@ state s_PeekFire extends s_Default
 			bGunInGeometry = false;
 			bShotWasBlocked = false;
 
-			//AI.EPawn.UpdatePeekingAnimationSet(StateEvent.iValueB,NPCIsCrouched(),false);
+			//AI.EPawn.UpdatePeekingAnimationSet(StateEvent.iValueB, NPCIsCrouched(), false);
 
 			if (NPCIsCrouched())
 			{
@@ -7429,7 +7429,7 @@ state s_PeekFire extends s_Default
 			else
 			{
 				//check if direct line between NPC and Enemy LastKnownLocation
-				//if( LineBetween(Point,kk) )
+				//if (LineBetween(Point, kk))
 				//	EventJump('GoFire');
 				//else
 				if (!bCheckingCover && (Level.TimeSeconds - fTimeBeginState) > 1.0f)
@@ -7503,7 +7503,7 @@ NAVMESH_CHANGED:
 SEE_OTHER_ENEMY:
 TAKE_DAMAGE_OTHER_ENEMY:
 	//see the other enemy while peeking
-	/*if(CurrentStep == 1 || CurrentStep == 4)
+	/*if (CurrentStep == 1 || CurrentStep == 4)
 	{
 		Jump('PeekIn');
 	}*/
@@ -7649,7 +7649,7 @@ ChokeCover:
 			//Request final approach
 			plog("Request Final Approach...");
 			RequestFinalApproach();
-			//CleanUpAndGoToNextBehavior(Fire,'FaceToFace',StateEvent);
+			//CleanUpAndGoToNextBehavior(Fire, 'FaceToFace', StateEvent);
 		}
 	}
 	Jump('SwitchWait');
@@ -7793,7 +7793,7 @@ SHOT_BLOCKED:
 	Jump('SwitchWait');
 
 SHOT_JUST_MISSED:
-	//SendBarkRequest(AI_BARK_ATT_UNDERFIRE,,BaC_SINGLE_BARK);
+	//SendBarkRequest(AI_BARK_ATT_UNDERFIRE, , BaC_SINGLE_BARK);
 	LastShotMissed = Level.TimeSeconds;
 	if (CurrentStep == 1)
 	{
@@ -7991,8 +7991,8 @@ WaitReload:
 	bNeedReload = false;
 	CurrentStep = 0;
 
-	//if(bNeedPeekCover)
-	//	GotoPatternState(TakeCover,'PeekCover');
+	//if (bNeedPeekCover)
+	//	GotoPatternState(TakeCover, 'PeekCover');
 
 	if (bFinalApproach)
 		Jump('Advance');
@@ -8021,7 +8021,7 @@ PeekIn:
 	else
 		Goal_Anim('IdPeekIn', , 20, AI.EPawn.APeekTran, , , , true, , , , , , , , , , , , , 1.00f + (FRand() / 2.5f));
 
-	//Goal_Anim('IdPeekIn',20,AI.EPawn.APeekTran,,,,true);
+	//Goal_Anim('IdPeekIn', 20, AI.EPawn.APeekTran, , , , true);
 	Jump('WaitPeekIn');
 
 WaitPeekIn:
@@ -8738,9 +8738,9 @@ PrepareToPeek:
 
 		/*else
 		{
-			if(PeekCorner.Door.DoorType == DTY_Sliding)
+			if (PeekCorner.Door.DoorType == DTY_Sliding)
 			{
-				Goal_Wait('IDWaitSlideOpen',46,PeekMoveFlag,StateEvent.EventNormal,1.0f,AI.EPawn.APeekIn,,2);
+				Goal_Wait('IDWaitSlideOpen', 46, PeekMoveFlag, StateEvent.EventNormal, 1.0f, AI.EPawn.APeekIn, , 2);
 			}
 		}*/
 
@@ -8807,7 +8807,7 @@ PeekOut:
 
 				}
 
-				//Goal_Anim('IDPeekOut',20,AI.EPawn.APeekTran,PeekMoveFlag,StateEvent.EventTarget,StateEvent.EventNormal);
+				//Goal_Anim('IDPeekOut', 20, AI.EPawn.APeekTran, PeekMoveFlag, StateEvent.EventTarget, StateEvent.EventNormal);
 
 				if (IsTeamInDanger())
 					Goal_Anim('IDPeekOut', , 20, AI.EPawn.APeekTran, PeekMoveFlag, StateEvent.EventTarget, StateEvent.EventNormal, , , , , , , , , , , , , , 2.00f);
@@ -8981,7 +8981,7 @@ HEAR_OTHER_ENEMY:
 	Jump('WaitExplosion');
 
 WaitExplosion:
-	//WaitForGoal(GOAL_ThrowGrenade,,'GoBackToWork','ThrowBaby');
+	//WaitForGoal(GOAL_ThrowGrenade, , 'GoBackToWork', 'ThrowBaby');
 	WaitForGoal(GOAL_Wait, , , 'IDWaitNPCGrenade');
 
 GoBackToWork:
@@ -9080,8 +9080,8 @@ state s_UsingMachinery extends s_Default
 
 	function Tick(float DeltaTime)
 	{
-		//if(!TargetInMachineFOV())
-		//GotoPatternState(NextStateName,NextJumpLabel);
+		//if (!TargetInMachineFOV())
+		//GotoPatternState(NextStateName, NextJumpLabel);
 	}
 
 CHANGED_DEAD:
@@ -9246,8 +9246,8 @@ HEAR_OBJECT:
 SwitchWait:
 	Switch (CurrentStep)
 	{
-		case 1:Jump('WaitForWait');break;
-		case 2:Jump('WaitMoveCloser');break;
+		case 1:Jump('WaitForWait'); break;
+		case 2:Jump('WaitMoveCloser'); break;
 		default:
 			plog("CurrentStep invalid" $ CurrentStep $ "in state" $ GetStateName());
 			Stop;
@@ -9272,7 +9272,7 @@ WaitForWait:
 	CurrentStep = 1;
 	WaitForGoal(GOAL_Wait, , , 'NPCGrabbed');
 	Jump('MoveCloser');
-	//CleanUpAndGoToNextBehavior(Fire,'Begin',StateEvent);
+	//CleanUpAndGoToNextBehavior(Fire, 'Begin', StateEvent);
 
 Begin:
 	CurrentStep = 1;

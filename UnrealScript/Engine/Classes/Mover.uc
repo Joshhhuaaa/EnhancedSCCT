@@ -606,7 +606,7 @@ Open:
 
 	AddSoundRequest(OpeningSound, SLOT_SFX, 0.2f);
 	//if (!bQuietMover)
-	//	MakeNoise(DoorNoiseRadius, AI_HEAR_DOOR,Location,Instigator);
+	//	MakeNoise(DoorNoiseRadius, AI_HEAR_DOOR, Location, Instigator);
 
 	FinishInterpolation();
 	FinishedOpening();
@@ -657,7 +657,7 @@ Open:
 
 	AddSoundRequest(OpeningSound, SLOT_SFX, 0.2f);
 	//if (!bQuietMover)
-	//	MakeNoise(DoorNoiseRadius, AI_HEAR_DOOR,Location,Instigator);
+	//	MakeNoise(DoorNoiseRadius, AI_HEAR_DOOR, Location, Instigator);
 
 	FinishInterpolation();
 	Sleep(OtherTime);
@@ -714,7 +714,7 @@ Open:
 
 	AddSoundRequest(OpeningSound, SLOT_SFX, 0.2f);
 	//if (!bQuietMover)
-	//	MakeNoise(DoorNoiseRadius, AI_HEAR_DOOR,Location,Instigator);
+	//	MakeNoise(DoorNoiseRadius, AI_HEAR_DOOR, Location, Instigator);
 
 	FinishInterpolation();
 	FinishedOpening();

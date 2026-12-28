@@ -282,14 +282,14 @@ function KeyDown(int Key, float X, float Y)
 function bool HotKeyDown(int Key, float X, float Y)
 {
 	// Implemented in child class
-	//Log("UWindowWindow: Checking HotKeyDown for "$Self);
+	//Log("UWindowWindow: Checking HotKeyDown for " $ Self);
 	return false;
 }
 
 function bool HotKeyUp(int Key, float X, float Y)
 {
 	// Implemented in child class
-	//Log("UWindowWindow: Checking HotKeyUp for "$Self);
+	//Log("UWindowWindow: Checking HotKeyUp for " $ Self);
 	return false;
 }
 
@@ -603,13 +603,13 @@ final function bool PropagateKey(WinMessage Msg, Canvas C, float X, float Y, int
 
 		if ((bUWindowActive || Child.bLeaveOnscreen) && Child.bAcceptsFocus)
 		{
-//			Log("Sending keystrokes from: "$self$" to:  "$Child$" in state "$Child.GetStateName()$" from state "$GetStateName());
+//			Log("Sending keystrokes from: " $ self $ " to:  " $ Child $ " in state " $ Child.GetStateName() $ " from state " $ GetStateName());
 			Child.WindowEvent(Msg, C, X - Child.WinLeft, Y - Child.WinTop, Key);
-//			log("Returned from "$Child);
+//			log("Returned from " $ Child);
 			return true;
 		}
 		//else
-			//Log("Ignoring child:  "$Child);
+			//Log("Ignoring child:  " $ Child);
 		Child = Child.PrevSiblingWindow;
 	}
 	return false;
@@ -722,7 +722,7 @@ final function ActivateWindow(int Depth, bool bTransientNoDeactivate)
 		ParentWindow.ShowChildWindow(Self);
 	}
 
-	//Log("Activating Window "$Self);
+	//Log("Activating Window " $ Self);
 
 	if (!(bTransient || bTransientNoDeactivate))
 	{
@@ -1277,7 +1277,7 @@ final function DrawClippedActor(Canvas C, float X, float Y, Actor A, bool WireFr
 	A.SetRotation(RotOffset);
 	A.SetLocation(MeshLoc + LocOffset);
 
-	// C.DrawClippedActor(A, WireFrame, ClippingRegion.W * Root.GUIScale, ClippingRegion.H * Root.GUIScale, C.OrgX + ClippingRegion.X * Root.GUIScale, C.OrgY + ClippingRegion.Y * Root.GUIScale, True);
+	// C.DrawClippedActor(A, WireFrame, ClippingRegion.W * Root.GUIScale, ClippingRegion.H * Root.GUIScale, C.OrgX + ClippingRegion.X * Root.GUIScale, C.OrgY + ClippingRegion.Y * Root.GUIScale, true);
 }
 
 final function DrawUpBevel(Canvas C, float X, float Y, float W, float H, Texture T)
@@ -1545,7 +1545,7 @@ function GetDesiredDimensions(out float W, out float H)
 	for (Child = LastChildWindow; Child != None; Child = Child.PrevSiblingWindow)
 	{
 		Child.GetDesiredDimensions(TW, TH);
-		//Log("Calling: "$GetPlayerOwner().GetItemName(string(Child)));
+		//Log("Calling: " $ GetPlayerOwner().GetItemName(string(Child)));
 
 
 		if (TW > MaxW) MaxW = TW;
@@ -1553,7 +1553,7 @@ function GetDesiredDimensions(out float W, out float H)
 	}
 	W = MaxW;
 	H = MaxH;
-	//Log(GetPlayerOwner().GetItemName(string(Self))$": DesiredHeight: "$H);
+	//Log(GetPlayerOwner().GetItemName(string(Self)) $ ": DesiredHeight: " $ H);
 }
 
 final function TextSize(Canvas C, string Text, out float W, out float H)

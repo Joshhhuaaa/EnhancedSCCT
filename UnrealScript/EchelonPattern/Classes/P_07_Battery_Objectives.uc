@@ -41,19 +41,19 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "AbortCodesDownloaded =" @ AbortCodesDownloaded $ "LINE_BREAK" ;
-    strOutput = strOutput @ "BiosObjComplete =" @ BiosObjComplete $ "LINE_BREAK" ;
-    strOutput = strOutput @ "BlastDoorsOpened =" @ BlastDoorsOpened $ "LINE_BREAK" ;
-    strOutput = strOutput @ "CodesObtained =" @ CodesObtained $ "LINE_BREAK" ;
-    strOutput = strOutput @ "FirstMissileSpeechRelayed =" @ FirstMissileSpeechRelayed $ "LINE_BREAK" ;
-    strOutput = strOutput @ "MissileObjComplete =" @ MissileObjComplete $ "LINE_BREAK" ;
-    strOutput = strOutput @ "MissilePrimedA =" @ MissilePrimedA $ "LINE_BREAK" ;
-    strOutput = strOutput @ "MissilePrimedB =" @ MissilePrimedB $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SamHeardSpeech =" @ SamHeardSpeech $ "LINE_BREAK" ;
-    strOutput = strOutput @ "ShippingLogsA =" @ ShippingLogsA $ "LINE_BREAK" ;
-    strOutput = strOutput @ "ShippingLogsB =" @ ShippingLogsB $ "LINE_BREAK" ;
-    strOutput = strOutput @ "ShippingLogsC =" @ ShippingLogsC $ "LINE_BREAK" ;
-    strOutput = strOutput @ "ShippingLogsD =" @ ShippingLogsD $ "LINE_BREAK" ;
+    strOutput = strOutput @ "AbortCodesDownloaded =" @ AbortCodesDownloaded $ "LINE_BREAK";
+    strOutput = strOutput @ "BiosObjComplete =" @ BiosObjComplete $ "LINE_BREAK";
+    strOutput = strOutput @ "BlastDoorsOpened =" @ BlastDoorsOpened $ "LINE_BREAK";
+    strOutput = strOutput @ "CodesObtained =" @ CodesObtained $ "LINE_BREAK";
+    strOutput = strOutput @ "FirstMissileSpeechRelayed =" @ FirstMissileSpeechRelayed $ "LINE_BREAK";
+    strOutput = strOutput @ "MissileObjComplete =" @ MissileObjComplete $ "LINE_BREAK";
+    strOutput = strOutput @ "MissilePrimedA =" @ MissilePrimedA $ "LINE_BREAK";
+    strOutput = strOutput @ "MissilePrimedB =" @ MissilePrimedB $ "LINE_BREAK";
+    strOutput = strOutput @ "SamHeardSpeech =" @ SamHeardSpeech $ "LINE_BREAK";
+    strOutput = strOutput @ "ShippingLogsA =" @ ShippingLogsA $ "LINE_BREAK";
+    strOutput = strOutput @ "ShippingLogsB =" @ ShippingLogsB $ "LINE_BREAK";
+    strOutput = strOutput @ "ShippingLogsC =" @ ShippingLogsC $ "LINE_BREAK";
+    strOutput = strOutput @ "ShippingLogsD =" @ ShippingLogsD $ "LINE_BREAK";
 
     return strOutput;
 }

@@ -63,7 +63,7 @@ function bool Zoom(bool bReset, optional float delta)
 	{
 		FOVs[0] = GetZoom() - zSpeed * delta;
 		FOVs[0] = FClamp(FOVs[0], default.FOVs[FOVs.Length - 1], default.FOVs[0]);
-		//log("Progressive zoom"@FOVs[0]);
+		//log("Progressive zoom" @ FOVs[0]);
 	}
 	// Step zoom
 	else

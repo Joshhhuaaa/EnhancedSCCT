@@ -34,7 +34,7 @@ function Select(EInventory Inv)
 
 function GiveView(bool bFromPlayer)
 {
-	//Log(self@"GiveView");
+	//Log(self @ "GiveView");
 	EPC.RemoveViewSharingInteraction();
 	GotoState('');
 
@@ -64,7 +64,7 @@ function GiveView(bool bFromPlayer)
 // False: Called from goggles when switching to another
 function HudView(bool bIn)
 {
-	//log("HudView"@bIn);
+	//log("HudView" @ bIn);
 	GiveView(false);
 }
 
@@ -96,7 +96,7 @@ function AmmoContact(vector HitDirection, vector HitNormal, actor Hit)
 // Gets in camera mode (from goggles)
 function BeginEvent()
 {
-	//log(self@"BeginEvent()");
+	//log(self @ "BeginEvent()");
 	// Block the PlayerController. Ends in s_camera EndState
 	bExitCamera = false;
 	EPC.backupRotation = EPC.Rotation;
@@ -116,7 +116,7 @@ function BeginEvent()
 // Gets voluntary out of camera mode (from goggles)
 function EndEvent()
 {
-	//log(self@"EndEvent");
+	//log(self @ "EndEvent");
 	GiveView(true);
 }
 
@@ -478,7 +478,7 @@ state s_Camera
 			peerEPC = ECoopPlayerController(EPC.GetPeerEPC());
 			if (peerEPC.GetStateName() == 's_coopViewSharing' && peerEPC.ViewSharingCam == self)
 			{
-				//log("[StickyCame::Tick] Updating player cam for "$peerEPC.Name);
+				//log("[StickyCame::Tick] Updating player cam for " $ peerEPC.Name);
 				peerEPC.SetCameraFOV(self, current_fov);
 				peerEPC.m_camera.UpdateView(camera_rotation, true);
 				peerEPC.SetCameraMode(self, RenderingMode);

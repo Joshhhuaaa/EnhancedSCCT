@@ -160,7 +160,7 @@ static function Object BuildObjectWithProperties(string Text)
 		Text = Mid(Text, i + 1);
 	}
 
-	//Log("Class: "$ObjectClass);
+	//Log("Class: " $ ObjectClass);
 
 	C = class<Object>(DynamicLoadObject(ObjectClass, class'Class'));
 	O = new C;
@@ -210,7 +210,7 @@ static function Object BuildObjectWithProperties(string Text)
 			}
 		}
 
-		//Log("Property: "$PropertyName$" => "$PropertyValue);
+		//Log("Property: " $ PropertyName $ " => " $ PropertyValue);
 		O.SetPropertyText(PropertyName, PropertyValue);
 	}
 

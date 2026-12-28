@@ -37,15 +37,15 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "FirstMic =" @ FirstMic $ "LINE_BREAK" ;
-    strOutput = strOutput @ "MicADone =" @ MicADone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "MicBDone =" @ MicBDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "MicCDone =" @ MicCDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "MicDDone =" @ MicDDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "MicEDone =" @ MicEDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "MicFDone =" @ MicFDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SecondMic =" @ SecondMic $ "LINE_BREAK" ;
-    strOutput = strOutput @ "ThirdMic =" @ ThirdMic $ "LINE_BREAK" ;
+    strOutput = strOutput @ "FirstMic =" @ FirstMic $ "LINE_BREAK";
+    strOutput = strOutput @ "MicADone =" @ MicADone $ "LINE_BREAK";
+    strOutput = strOutput @ "MicBDone =" @ MicBDone $ "LINE_BREAK";
+    strOutput = strOutput @ "MicCDone =" @ MicCDone $ "LINE_BREAK";
+    strOutput = strOutput @ "MicDDone =" @ MicDDone $ "LINE_BREAK";
+    strOutput = strOutput @ "MicEDone =" @ MicEDone $ "LINE_BREAK";
+    strOutput = strOutput @ "MicFDone =" @ MicFDone $ "LINE_BREAK";
+    strOutput = strOutput @ "SecondMic =" @ SecondMic $ "LINE_BREAK";
+    strOutput = strOutput @ "ThirdMic =" @ ThirdMic $ "LINE_BREAK";
 
     return strOutput;
 }

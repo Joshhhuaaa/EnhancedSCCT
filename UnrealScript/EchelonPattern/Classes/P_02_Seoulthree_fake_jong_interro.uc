@@ -29,7 +29,7 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "inter =" @ inter $ "LINE_BREAK" ;
+    strOutput = strOutput @ "inter =" @ inter $ "LINE_BREAK";
 
     return strOutput;
 }

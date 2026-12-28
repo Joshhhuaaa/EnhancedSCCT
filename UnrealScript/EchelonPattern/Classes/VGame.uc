@@ -32,28 +32,28 @@ function String GetGameVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "BankSecondaryObjDone =" @ BankSecondaryObjDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "BathhouseSecondaryObjDone =" @ BathhouseSecondaryObjDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "CargoShipSecondaryObjDone =" @ CargoShipSecondaryObjDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "g00VisitA =" @ g00VisitA $ "LINE_BREAK" ;
-    strOutput = strOutput @ "g00VisitB =" @ g00VisitB $ "LINE_BREAK" ;
-    strOutput = strOutput @ "g00VisitC =" @ g00VisitC $ "LINE_BREAK" ;
-    strOutput = strOutput @ "g01SndObjDone =" @ g01SndObjDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "g02SndObjDone =" @ g02SndObjDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "g03SndObjDone =" @ g03SndObjDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "g04SndObjDone =" @ g04SndObjDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "g05SndObjDone =" @ g05SndObjDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "g06SndObjDone =" @ g06SndObjDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "g07SndObjDone =" @ g07SndObjDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "g08OppObjDone =" @ g08OppObjDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "g08SndObjDone =" @ g08SndObjDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "g09SndObjDone =" @ g09SndObjDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "g10SndObjDone =" @ g10SndObjDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "GameVar1 =" @ GameVar1 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "GameVar2 =" @ GameVar2 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "GameVar3 =" @ GameVar3 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "GameVar4 =" @ GameVar4 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SecondaryObjBumped =" @ SecondaryObjBumped $ "LINE_BREAK" ;
+    strOutput = strOutput @ "BankSecondaryObjDone =" @ BankSecondaryObjDone $ "LINE_BREAK";
+    strOutput = strOutput @ "BathhouseSecondaryObjDone =" @ BathhouseSecondaryObjDone $ "LINE_BREAK";
+    strOutput = strOutput @ "CargoShipSecondaryObjDone =" @ CargoShipSecondaryObjDone $ "LINE_BREAK";
+    strOutput = strOutput @ "g00VisitA =" @ g00VisitA $ "LINE_BREAK";
+    strOutput = strOutput @ "g00VisitB =" @ g00VisitB $ "LINE_BREAK";
+    strOutput = strOutput @ "g00VisitC =" @ g00VisitC $ "LINE_BREAK";
+    strOutput = strOutput @ "g01SndObjDone =" @ g01SndObjDone $ "LINE_BREAK";
+    strOutput = strOutput @ "g02SndObjDone =" @ g02SndObjDone $ "LINE_BREAK";
+    strOutput = strOutput @ "g03SndObjDone =" @ g03SndObjDone $ "LINE_BREAK";
+    strOutput = strOutput @ "g04SndObjDone =" @ g04SndObjDone $ "LINE_BREAK";
+    strOutput = strOutput @ "g05SndObjDone =" @ g05SndObjDone $ "LINE_BREAK";
+    strOutput = strOutput @ "g06SndObjDone =" @ g06SndObjDone $ "LINE_BREAK";
+    strOutput = strOutput @ "g07SndObjDone =" @ g07SndObjDone $ "LINE_BREAK";
+    strOutput = strOutput @ "g08OppObjDone =" @ g08OppObjDone $ "LINE_BREAK";
+    strOutput = strOutput @ "g08SndObjDone =" @ g08SndObjDone $ "LINE_BREAK";
+    strOutput = strOutput @ "g09SndObjDone =" @ g09SndObjDone $ "LINE_BREAK";
+    strOutput = strOutput @ "g10SndObjDone =" @ g10SndObjDone $ "LINE_BREAK";
+    strOutput = strOutput @ "GameVar1 =" @ GameVar1 $ "LINE_BREAK";
+    strOutput = strOutput @ "GameVar2 =" @ GameVar2 $ "LINE_BREAK";
+    strOutput = strOutput @ "GameVar3 =" @ GameVar3 $ "LINE_BREAK";
+    strOutput = strOutput @ "GameVar4 =" @ GameVar4 $ "LINE_BREAK";
+    strOutput = strOutput @ "SecondaryObjBumped =" @ SecondaryObjBumped $ "LINE_BREAK";
 
     return strOutput;
 }

@@ -63,7 +63,7 @@ auto state() s_Idle
 {
 	function BeginState()
 	{
-		//log(self@"s_Idle"@Interaction);
+		//log(self @ "s_Idle" @ Interaction);
 		// No special display if not player
 		if (Interaction != None)
 		{
@@ -85,7 +85,7 @@ state s_Use
 {
 	function BeginState()
 	{
-		//log(self@"s_Use"@Interaction);
+		//log(self @ "s_Use" @ Interaction);
 		// No special display if not player
 		if (EPopObjectInteraction(Interaction).InteractionController.bIsPlayer)
 		{

@@ -16,7 +16,7 @@ var PlayerController ownerCtrl;
 
 function Shake(float duration, float Strenth, optional float Buildup)
 {
-//	log("Shake "$duration$" str="$Strenth$" build="$Buildup$" owner="$ownerCtrl$" pawn="$ownerCtrl.Pawn$" heal="$ownerCtrl.Pawn.Health);
+//	log("Shake " $ duration $ " str=" $ Strenth $ " build=" $ Buildup $ " owner=" $ ownerCtrl $ " pawn=" $ ownerCtrl.Pawn $ " heal=" $ ownerCtrl.Pawn.Health);
 	if (ownerCtrl != None && ownerCtrl.Pawn != None && ownerCtrl.Pawn.Health <= 0)
 		return;
 
@@ -39,7 +39,7 @@ function Shake(float duration, float Strenth, optional float Buildup)
 
 function Vibrate(float duration, float Strenth, optional float Buildup)
 {
-//	log("Vibrate "$duration$" str="$Strenth$" build="$Buildup$" owner="$ownerCtrl$" pawn="$ownerCtrl.Pawn$" heal="$ownerCtrl.Pawn.Health);
+//	log("Vibrate " $ duration $ " str=" $ Strenth $ " build=" $ Buildup $ " owner=" $ ownerCtrl $ " pawn=" $ ownerCtrl.Pawn $ " heal=" $ ownerCtrl.Pawn.Health);
 	if (ownerCtrl != None && ownerCtrl.Pawn != None && ownerCtrl.Pawn.Health <= 0)
 		return;
 

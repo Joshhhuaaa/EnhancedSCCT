@@ -37,8 +37,8 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "BreakBowSoldierSubNavChanged =" @ BreakBowSoldierSubNavChanged $ "LINE_BREAK" ;
-    strOutput = strOutput @ "ManOnChairSubNavChanged =" @ ManOnChairSubNavChanged $ "LINE_BREAK" ;
+    strOutput = strOutput @ "BreakBowSoldierSubNavChanged =" @ BreakBowSoldierSubNavChanged $ "LINE_BREAK";
+    strOutput = strOutput @ "ManOnChairSubNavChanged =" @ ManOnChairSubNavChanged $ "LINE_BREAK";
 
     return strOutput;
 }

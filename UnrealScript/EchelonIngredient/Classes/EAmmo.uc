@@ -24,11 +24,11 @@ function bool NotifyPickup(Controller Instigator)
 		return false;
 	}
 
-	//Log("Was"@Ammo@GetAmmoWeapon(EPC).Ammo);
+	//Log("Was" @ Ammo @ GetAmmoWeapon(EPC).Ammo);
 	GetAmmoWeapon(EPC).AddAmmo(Type, 0, Ammo);
 	Ammo = 0;
 
-	//Log("Is"@Ammo@GetAmmoWeapon(EPC).Ammo);
+	//Log("Is" @ Ammo @ GetAmmoWeapon(EPC).Ammo);
 	EPC.SendTransmissionMessage(Localize("GameplayObject", string(ObjectName), "Localization\\HUD") $ Localize("Transmission", "PickUp", "Localization\\HUD"), TR_NONE);
 
 	if (Ammo <= 0)

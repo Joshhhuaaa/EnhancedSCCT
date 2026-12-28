@@ -29,7 +29,7 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "KeypadTalkedOnce =" @ KeypadTalkedOnce $ "LINE_BREAK" ;
+    strOutput = strOutput @ "KeypadTalkedOnce =" @ KeypadTalkedOnce $ "LINE_BREAK";
 
     return strOutput;
 }

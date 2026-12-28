@@ -105,22 +105,22 @@ function PlayMusic(MusicElement CurrMusic, bool bFight, bool ToIdle)
 
 	if (CurrMusic.EndOfPart)
 	{
-		//log( "Playing EndOfPart" $CurrMusic.EndOfPartEvent );
+		//log("Playing EndOfPart" $ CurrMusic.EndOfPartEvent);
 		Current.PlaySound(CurrMusic.EndOfPartEvent, SLOT_Music, 0.0, FADE_LINEAR, GetStartPart(bFight), true);
 	}
 	else
 	{
-		//log( "Playing StopNGo" );
-		//log("Stop:" $CurrMusic.StopEvent);
+		//log("Playing StopNGo");
+		//log("Stop:" $ CurrMusic.StopEvent);
 		Current.PlaySound(CurrMusic.StopEvent, SLOT_Music);
 		if (ToIdle)
 		{
-			//log("Go Idle:"$CurrMusic.PlayEvent);
+			//log("Go Idle:" $ CurrMusic.PlayEvent);
 			IdleTransiter.PlaySound(CurrMusic.PlayEvent, SLOT_Music, 0.0, FADE_LINEAR, GetStartPart(bFight), true);
 		}
 		else
 		{
-			//log("Go Normal:"$CurrMusic.PlayEvent);
+			//log("Go Normal:" $ CurrMusic.PlayEvent);
 			Next.StopAllSoundsActor(false);
 			Next.PlaySound(CurrMusic.PlayEvent, SLOT_Music, 0.0, FADE_LINEAR, GetStartPart(bFight), true);
 		}
@@ -320,7 +320,7 @@ auto state Idle
 		else
 		{
 			//Scan NPC list to see if we must change state
-			for (i = 0; i < CurrentNPCs.Length ; i++)
+			for (i = 0; i < CurrentNPCs.Length; i++)
 			{
 				if (CurrentNPCs[i] != None && CurrentNPCs[i].AI != None && CurrentNPCs[i].AI.Pattern != None && CurrentNPCs[i].Health > 0 && CurrentNPCs[i].bIsInert == false)
 				{
@@ -415,7 +415,7 @@ state s_ExploA
 		}
 		else
 		{
-			for (i = 0; i < CurrentNPCs.Length ; i++)
+			for (i = 0; i < CurrentNPCs.Length; i++)
 			{
 				if (CurrentNPCs[i].AI != None && CurrentNPCs[i].AI.Pattern != None && CurrentNPCs[i].Health > 0 && CurrentNPCs[i].bIsInert == false)
 				{
@@ -508,7 +508,7 @@ state s_StressA
 
 		Global.Tick(DeltaTime);
 
-		for (i = 0; i < CurrentNPCs.Length ; i++)
+		for (i = 0; i < CurrentNPCs.Length; i++)
 		{
 			if (CurrentNPCs[i].AI != None && CurrentNPCs[i].AI.Pattern != None && CurrentNPCs[i].Health > 0 && CurrentNPCs[i].bIsInert == false)
 			{
@@ -614,7 +614,7 @@ state s_StressB
 
 		Global.Tick(DeltaTime);
 
-		for (i = 0; i < CurrentNPCs.Length ; i++)
+		for (i = 0; i < CurrentNPCs.Length; i++)
 		{
 			if (CurrentNPCs[i].AI != None && CurrentNPCs[i].AI.Pattern != None && CurrentNPCs[i].Health > 0 && CurrentNPCs[i].bIsInert == false)
 			{
@@ -724,7 +724,7 @@ state s_FightA
 		if (!CanChangeState && FightOn)
 			return;
 
-		for (i = 0; i < CurrentNPCs.Length ; i++)
+		for (i = 0; i < CurrentNPCs.Length; i++)
 		{
 			if (CurrentNPCs[i].AI != None && CurrentNPCs[i].AI.Pattern != None && CurrentNPCs[i].Health > 0 && CurrentNPCs[i].bIsInert == false)
 			{

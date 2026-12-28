@@ -291,7 +291,7 @@ function SwitchAnims()
 	// Nothing in hand
 	if (WeaponStance == 0)
 	{
-/*		if( (EPC != None) && IsHurt() )
+/*		if ((EPC != None) && IsHurt())
 		{
 			// Hurt anims
 			AWait						= 'WaitStHtFd0';
@@ -524,9 +524,9 @@ function TakeDamage(int Damage, Pawn instigatedBy, Vector Hitlocation, vector Hi
 	backUpHealth = Health;
 	bAlreadyDead	= (Health <= 0);
 
-	//log("SAM TAKE DAMAGE ["$name$"]: damage["$damage$"] by["$instigatedBy$"] type["$GetEnum(enum'edamagetype',DamageType)$"] pill["$pilltag$"] health["$health$"] ex["$AmbientDamagePerSeconds$"/"$AmbientDamageFromFire$"] ["$GetStateName()$"]");
+	//log("SAM TAKE DAMAGE [" $ name $ "]: damage[" $ damage $ "] by[" $ instigatedBy $ "] type[" $ GetEnum(enum'edamagetype', DamageType) $ "] pill[" $ pilltag $ "] health[" $ health $ "] ex[" $ AmbientDamagePerSeconds $ "/" $ AmbientDamageFromFire $ "] [" $ GetStateName() $ "]");
 
-	//log("Invincible: "$EPlayerController(Owner).bInvincible$"; Memorably: "$EPlayerController(Owner).bMemorablyInvincible);
+	//log("Invincible: " $ EPlayerController(Owner).bInvincible $ "; Memorably: " $ EPlayerController(Owner).bMemorablyInvincible);
 
 	if (Controller == None ||
 		EPlayerController(Owner).bInvincible ||
@@ -646,7 +646,7 @@ function TakeDamage(int Damage, Pawn instigatedBy, Vector Hitlocation, vector Hi
 		//apply facial depending on source of damage
 		pctloss = Health;
 		pctloss = pctloss / backUpHealth;
-		//log("pctloss"$pctloss$", health"$Health$", backuphealth"$backUpHealth);
+		//log("pctloss" $ pctloss $ ", health" $ Health $ ", backuphealth" $ backUpHealth);
 		ApplyFacialDamageEmotion(pctloss, DamageType);
 	}
 	else if (!bAlreadyDead)
@@ -683,7 +683,7 @@ function TakeDamage(int Damage, Pawn instigatedBy, Vector Hitlocation, vector Hi
 
 		//apply facial depending on source of damage
 		pctloss = Health / backUpHealth;
-		//log("pctloss"$pctloss$", health"$Health$", backuphealth"$backUpHealth);
+		//log("pctloss" $ pctloss $ ", health" $ Health $ ", backuphealth" $ backUpHealth);
 		ApplyFacialDamageEmotion(pctloss, DamageType);
 	}
 }
@@ -737,17 +737,17 @@ event BaseChange()
 		npc.BodyFallType = BF_Speed;
 		npc.TakeDamage(npc.Health / 2, self, npc.Location, vect(0, 0, 1), vect(0, 0, -1), DM_Knock, P_Head);
 	}
-	/*else if( Base != None && Base.bFixedRotationDir && Base.RotationRate != rot(0,0,0))
+	/*else if (Base != None && Base.bFixedRotationDir && Base.RotationRate != rot(0, 0, 0))
 	{
 		// based on automatic rotating object
 		SetPhysics(PHYS_Falling);
-		Move(vect(0,0,-5));
+		Move(vect(0, 0, -5));
 	}*/
 }
 
 function DropAllItems(optional bool bAccessoriesOnly)
 {
-//	log("dropallitem state"$GetStateName());
+//	log("dropallitem state" $ GetStateName());
 	if (GetStateName() != 's_Dying')
 	{
 		if (HandItem != None)
@@ -772,7 +772,7 @@ state s_Unconscious
 			{
 				(eps.UnconsciousEAIZonesToDisable[i]).EnableZone(false, self);
 			}
-			EchelonLevelInfo(Level).SendPatternEvent(eps.UnconsciousPatternID , eps.UnconsciousLabel);
+			EchelonLevelInfo(Level).SendPatternEvent(eps.UnconsciousPatternID, eps.UnconsciousLabel);
 		}
 		SetTimer(eps.UnconsciousTimer, false);
 	}

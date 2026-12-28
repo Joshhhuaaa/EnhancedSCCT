@@ -168,7 +168,7 @@ function TakeDamage(int Damage, Pawn instigatedBy, Vector Hitlocation, vector Hi
 		{
 			// Other.
 			Super.TakeDamage(0, instigatedBy, Hitlocation, HitNormal, momentum, DM_None, 0);
-			//Super.TakeDamage( Damage, instigatedBy, Hitlocation, HitNormal, momentum, DM_None, 0 );
+			//Super.TakeDamage(Damage, instigatedBy, Hitlocation, HitNormal, momentum, DM_None, 0);
 		}
 	}
 }

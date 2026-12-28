@@ -248,13 +248,13 @@ function PostBeginPlay()
 	}
 
 	//For AI scheduler purpose
-	//TempEvent = Spawn( class'EAIEvent' , Level );
+	//TempEvent = Spawn(class'EAIEvent', Level);
 
 	////////////////////////////////////////////////////////
 	//spawn the level pattern
-	//if(PatternClass !=  None)
+	//if (PatternClass !=  None)
 	//{
-		//log("EchelonLevelInfo="$self$" PostBeginPlay : PatternClass="$PatternClass);
+		//log("EchelonLevelInfo=" $ self $ " PostBeginPlay : PatternClass=" $ PatternClass);
 		//Pattern	= Spawn(PatternClass, self);
 	//}
 
@@ -270,10 +270,10 @@ function PostBeginPlay()
 	LevelAIManager = Spawn(class'EAIManager', self);
 
 /*
-	for(i=0; i<SurfaceEffectInfos.length; i++)
+	for (i = 0; i < SurfaceEffectInfos.length; i++)
 	{
-		log("SurfaceEffectInfos["$i$"].surfType="$SurfaceEffectInfos[i].surfType$";");
-		log("SurfaceEffectInfos["$i$"].impactClass=class'"$SurfaceEffectInfos[i].impactClass$"';");
+		log("SurfaceEffectInfos[" $ i $ "].surfType=" $ SurfaceEffectInfos[i].surfType $ ";");
+		log("SurfaceEffectInfos[" $ i $ "].impactClass=class'" $ SurfaceEffectInfos[i].impactClass $ "';");
 	}
 */
 	SurrAmb = spawn(class'ESurroundAmbience', self);

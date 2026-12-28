@@ -500,7 +500,7 @@ var EGameplayObject	OtomoKnife;
 
 native(1290) final function SetCameraFOV(actor Owner, float NewFOV);
 native(1291) final function SetCameraMode(actor Owner, int NewRendMap);
-//native(1292) final function SetCameraView( actor Owner, ePlayerView NewView );
+//native(1292) final function SetCameraView(actor Owner, ePlayerView NewView);
 native(1292) final function PopCamera(actor Owner);
 
 native(1293) final function AddNote(string pack, string sect, string key);
@@ -594,7 +594,7 @@ event bool PerformWalkCoopAction()
 {
 	return false;
 }
-//native(2527) final function string ConvertKeyReferences( string _szActionKey);
+//native(2527) final function string ConvertKeyReferences(string _szActionKey);
 
 event NotifyTouchWall(vector HitNormal, actor Wall);
 event NotifySwitchObject(Actor switchobject);
@@ -643,7 +643,7 @@ function TagAnimHandOverHandFeetUp(bool in_set)
 
 function SetPawnToWaitPose()
 {
-	//log("SetPawnToWaitPose, state "$GetStateName());
+	//log("SetPawnToWaitPose, state " $ GetStateName());
 	// Force to go in wait
 	ePawn.ForceWaitingPose(PHYS_NONE, true, -1, -1, -1);
 }
@@ -724,7 +724,7 @@ function ResetCTE()
 {
 	if (epawn.eCTEMode != ECTEM_Normal)
 	{
-//		Log("ResetCTE = "$epawn.eCTEMode);
+//		Log("ResetCTE = " $ epawn.eCTEMode);
 		epawn.eCTEMode = ECTEM_Normal;
 		epawn.bCTEModeSwitch = true;
 		epawn.AssignAnimStPack(epawn.ABaseStAnim);
@@ -754,12 +754,12 @@ function RumbleRight()
 
 event RumbleShake(float duration, float Strenth, float Buildup)
 {
-//	log("RumbleShake, dur="$duration$" str="$Strenth$" build="$Buildup$" mission="$MISSION$" rumble="$Rumble);
+//	log("RumbleShake, dur=" $ duration $ " str=" $ Strenth $ " build=" $ Buildup $ " mission=" $ MISSION $ " rumble=" $ Rumble);
 	if (MISSION != None)
 	{
 		if (MISSION.m_eMissionStatus != eMissionStatus_none)	//don't shake when mission is failed or succeeded
 		{
-//			log("no rumbleshake, missionstatus = "$MISSION.m_eMissionStatus);
+//			log("no rumbleshake, missionstatus = " $ MISSION.m_eMissionStatus);
 			return;
 		}
 	}
@@ -769,12 +769,12 @@ event RumbleShake(float duration, float Strenth, float Buildup)
 
 event RumbleVibrate(float duration, float Strenth, float Buildup)
 {
-//	log("RumbleVibrate, dur="$duration$" str="$Strenth$" build="$Buildup$" mission="$MISSION$" rumble="$Rumble);
+//	log("RumbleVibrate, dur=" $ duration $ " str=" $ Strenth $ " build=" $ Buildup $ " mission=" $ MISSION $ " rumble=" $ Rumble);
 	if (MISSION != None)
 	{
 		if (MISSION.m_eMissionStatus != eMissionStatus_none)	//don't shake when mission is failed or succeeded
 		{
-//			log("no rumblevibration, missionstatus = "$MISSION.m_eMissionStatus);
+//			log("no rumblevibration, missionstatus = " $ MISSION.m_eMissionStatus);
 			return;
 		}
 	}
@@ -788,7 +788,7 @@ function NotifyObjectIsThrown()
 
 function ForceGunAway(optional bool forceAway)
 {
-//	log("Forcegunaway "$forceAway$" state"$GetStateName());
+//	log("Forcegunaway " $ forceAway $ " state" $ GetStateName());
 	if (bInGunTransition || forceAway)
 	{
 		DoSheath();
@@ -1062,7 +1062,7 @@ function float ArrivalSpeedApprox(float scale)
 //
 event AltComReady(bool bPlaySound)
 {
-	//log(self@"PlayAltComReady ready?"$bAltComReady$" Peer?"$GetPeerEPC()@EPlayerController(GetPeerEPC()).bAltComReady);
+	//log(self @ "PlayAltComReady ready?" $ bAltComReady $ " Peer?" $ GetPeerEPC() @ EPlayerController(GetPeerEPC()).bAltComReady);
 	// Whether that is a question or an answer, set my flag to say Go next time.
 	bAltComReady = true;
 	if (!bPlaySound)
@@ -1303,7 +1303,7 @@ event Possess(Pawn aPawn)
 	ePawn.PlayAnim(ePawn.AWait);
 
 	// Init PlayerInfo Stuff (TEMP for debuging) (Yanick Mimee)
-	/*if ( playerInfo != None)
+	/*if (playerInfo != None)
 	{
 		playerInfo.PlayerName = "ALAKAZOO_Profile";
 		playerInfo.ControllerScheme = 1;
@@ -1311,7 +1311,7 @@ event Possess(Pawn aPawn)
 
 		if (eGame != None)
 		{
-			if ( eGame.bDemoMode )
+			if (eGame.bDemoMode)
 				playerInfo.GameSave[0] = "LAST CHECKPOINT";
 			else
 				playerInfo.GameSave[0] = "";
@@ -1476,17 +1476,17 @@ exec function DumpEchelonControlState()
 //exec function TestLipsync()
 //{
 //	// If cheats are disabled, return
-//	if( bDisableCheat )
+//	if (bDisableCheat)
 //	{
 //		return;
 //	}
-//	EchelonLevelInfo(Level).SendPatternEvent( 'Lipsync', 'PEDBegin');
+//	EchelonLevelInfo(Level).SendPatternEvent('Lipsync', 'PEDBegin');
 //}
 
 //exec function TestFacial()
 //{
 //	// If cheats are disabled, return
-//	if( bDisableCheat )
+//	if (bDisableCheat)
 //	{
 //		return;
 //	}
@@ -1773,12 +1773,12 @@ exec function Health()
 exec function StopTimer()
 {
 	// If cheats are disabled, return
-	if( bDisableCheat )
+	if (bDisableCheat)
 	{
 		return;
 	}
 
-	if( EMainHUD(MyHud).TimerView != None )
+	if (EMainHUD(MyHud).TimerView != None)
 		EMainHUD(MyHud).TimerView.Disable('Tick');
 }
 */
@@ -1891,9 +1891,9 @@ function KillAllPawns(class<Pawn> aClass)
 		if (ClassIsChildOf(P.Class, aClass)
 			&& !P.IsHumanControlled())
 		{
-			//P.TakeDamage(0, None, Vect(0,0,0), Vect(0,0,0), Vect(0,0,0), DM_Fire);
+			//P.TakeDamage(0, None, Vect(0, 0, 0), Vect(0, 0, 0), Vect(0, 0, 0), DM_Fire);
 			P.TakeDamage(P.Health, None, Vect(0, 0, 0), Vect(0, 0, 0), Vect(0, 0, 0), DM_Crush);
-			/*if ( P.Controller != None )
+			/*if (P.Controller != None)
 				P.Controller.Destroy();
 			P.Destroy();*/
 		}
@@ -2253,7 +2253,7 @@ function ProcessReload()
 
 function UsePalm(bool bUse)
 {
-//	Log("Global UsePalm"$bUse$" state"$GetStateName());
+//	Log("Global UsePalm" $ bUse $ " state" $ GetStateName());
 	if (bUse)
 	{
 		bPendingCamera = true;
@@ -2333,7 +2333,7 @@ event NotifySwitchItem(EInventoryItem newItem);
 
 function NotifyGoggleActivated()
 {
-	//log("Global NotifyGoggleActivated"@GetEnum(enum'ePlayerView', m_eActiveView)@Goggle.HasAvailableCam());
+	//log("Global NotifyGoggleActivated" @ GetEnum(enum'ePlayerView', m_eActiveView) @ Goggle.HasAvailableCam());
 	if (Goggle.HasAvailableCam())
 		Goggle.SwitchCam(CAM_InOut);
 	else
@@ -2406,14 +2406,14 @@ function ProcessZoomToggle()
 
 exec function SwitchCam()
 {
-//	log("SwitchCam "$GetStateName());
+//	log("SwitchCam " $ GetStateName());
 	if (Level.Pauser != None || bStopInput)
 		return;
 	ProcessSwitchCam();
 }
 function ProcessSwitchCam()
 {
-//	log("ProcessSwitchCam "$GetStateName());
+//	log("ProcessSwitchCam " $ GetStateName());
 	// In transition or no cams are available
 	if (bInGunTransition || !Goggle.HasAvailableCam() || bStripped)
 		return;
@@ -2431,7 +2431,7 @@ exec function SwitchHeadset(optional float i)
 	if (Level.Pauser != None /*|| bStopInput*/ || IsInMainMenu())
 		return;
 	//LPS: PC version lets user switch visions in the ingame menus.
-	//if( IsPendingOperation() )
+	//if (IsPendingOperation())
 	//	return;
 	ProcessHeadset(i);
 }
@@ -2480,7 +2480,7 @@ function bool ToggleCinematic(EPattern CinematicPattern, bool bStart)
 	if (iGameOverMsg != -1)
 		return false;
 
-	//Log("ToggleCinematic"@bStart@bInCinematic);
+	//Log("ToggleCinematic" @ bStart @ bInCinematic);
 	if (bStart && !bInCinematic)
 	{
 		//EMainHUD(myHUD).SaveState();
@@ -2619,14 +2619,14 @@ event function bool CanAccessQuick();
 function AnimEnd(int Channel)
 {
 	local float blendTime;
-	//Log("AnimEnd"$Channel$" "$ePawn.GetAnimName(EPawn.ACTIONCHANNEL)$" "$Epawn);
+	//Log("AnimEnd" $ Channel $ " " $ ePawn.GetAnimName(EPawn.ACTIONCHANNEL) $ " " $ Epawn);
 
 	// action channel ends
 	if (Channel == EPawn.ACTIONCHANNEL)
 	{
 		if (!ePawn.IsAnimating(EPawn.ACTIONCHANNEL))
 		{
-			//Log("AnimEnd Resetting Channel="$EPawn.ACTIONCHANNEL$" alpha"@bIgnoreSwitchAnims);
+			//Log("AnimEnd Resetting Channel=" $ EPawn.ACTIONCHANNEL $ " alpha" @ bIgnoreSwitchAnims);
 			if (SlowGunBack())
 				blendTime = 0.25;
 			else
@@ -2705,7 +2705,7 @@ event MayFall()
 //-----------------------------------------------------------------------
 function SendTransmissionMessage(string TextData, EchelonEnums.eTransmissionType eType)
 {
-	//EMainHUD(myHUD).CommunicationBox.AddTransmission( self, eType, TextData, None);
+	//EMainHUD(myHUD).CommunicationBox.AddTransmission(self, eType, TextData, None);
 }
 
 //************************************************************************
@@ -2744,14 +2744,14 @@ event GoggleUp() // High
 {
 //   epawn.mIKEnable = epawn.mIKEnable + 1;
 
-//    if( epawn.mIKEnable >= 2 )
+//    if (epawn.mIKEnable >= 2)
 //    {
 //        epawn.mIKEnable = 0;
-//        Log("IK TOGGLE OFF" );
+//        Log("IK TOGGLE OFF");
 //    }
 //    else
 //    {
-//        Log("IK TOGGLE ON" );
+//        Log("IK TOGGLE ON");
 //    }
 
 	Goggle.Up();
@@ -2767,7 +2767,7 @@ function DiscardPickup(optional bool bSheathItem, optional bool bNoVelocity)
 {
 	local vector DropVel;
 
-//	Log("* * DiscardPickup HAND="$ePawn.HandItem$" in state "$GetStateName()$" Gun="$ActiveGun$" SEL="$ePawn.FullInventory.GetSelectedItem()$" Sheath:"$bSheathItem);
+//	Log("* * DiscardPickup HAND=" $ ePawn.HandItem $ " in state " $ GetStateName() $ " Gun=" $ ActiveGun $ " SEL=" $ ePawn.FullInventory.GetSelectedItem() $ " Sheath:" $ bSheathItem);
 	if (ePawn.HandItem == None)
 		return;
 
@@ -2795,7 +2795,7 @@ function DiscardPickup(optional bool bSheathItem, optional bool bNoVelocity)
 //------------------------------------------------------------------------
 event SelectWeapon(optional bool bForceHandGun, optional bool bChangeToNone)
 {
-	//Log("SelectWeapon ActiveGun["$ActiveGun$"] HandItem["$ePawn.HandItem$"]"$"ChangeToNone:"$bChangeToNone$" in state "$GetStateName()$" ");
+	//Log("SelectWeapon ActiveGun[" $ ActiveGun $ "] HandItem[" $ ePawn.HandItem $ "]" $ "ChangeToNone:" $ bChangeToNone $ " in state " $ GetStateName() $ " ");
 
 	// Force HandGun
 	if (bForceHandGun && HandGun != None)
@@ -2820,7 +2820,7 @@ event SelectWeapon(optional bool bForceHandGun, optional bool bChangeToNone)
 //------------------------------------------------------------------------
 event ChangeHandObject(EGameplayObject Obj, optional bool bSheathItem)
 {
-	//Log(" * * * * CHangeHandObject to="$Obj$" HAND="$ePawn.HandItem$" SEL="$ePawn.FullInventory.GetSelectedItem()$" in state "$GetStateName()$" ");
+	//Log(" * * * * CHangeHandObject to=" $ Obj $ " HAND=" $ ePawn.HandItem $ " SEL=" $ ePawn.FullInventory.GetSelectedItem() $ " in state " $ GetStateName() $ " ");
 
 	// Do nothing for maingun and handgun
 	if (Obj != MainGun && Obj != HandGun)
@@ -2870,7 +2870,7 @@ function CheckHandObject()
 	else
 		ePawn.WeaponStance = 0;
 
-	//Log("@ calling switchanims"@ePawn.WeaponStance@epawn.handitem@activegun);
+	//Log("@ calling switchanims" @ ePawn.WeaponStance @ epawn.handitem @ activegun);
 
 	// call to set animations for each different character
 	if (!bIgnoreSwitchAnims)
@@ -2888,7 +2888,7 @@ event AttachObject(EGameplayObject Obj, name AttachTag, optional INT inDummyAtta
 	// Handle physic
 	Obj.SetPhysics(PHYS_None);
 
-//	Log("Attaching "$Obj$" to bone "$AttachTag$" of "$ePawn$" in state "$GetStateName()$" ");
+//	Log("Attaching " $ Obj $ " to bone " $ AttachTag $ " of " $ ePawn $ " in state " $ GetStateName() $ " ");
 	ePawn.AttachToBone(Obj, AttachTag, inDummyAttachIndex, in_Channel, DASource, DATarget, DATransition, DATransitionRelPos, DATransitionRelRot);
 	Obj.SetRelativeLocation(Vect(0, 0, 0));
 	Obj.SetRelativeRotation(Rot(0, 0, 0));
@@ -2922,7 +2922,7 @@ function name GetWeaponAnimation()
 function DrawWeapon(optional Name AnimName, optional bool bFullSkel, optional bool bForceHandGun, optional float tweenTime)
 {
 	local name BoneStart;
-	//Log("* * * DrawWeapon handitem["$ePawn.HandItem$"] activegun["$ActiveGun$"]");
+	//Log("* * * DrawWeapon handitem[" $ ePawn.HandItem $ "] activegun[" $ ActiveGun $ "]");
 
 	// Select a weapon to draw
 	DiscardPickup();
@@ -2951,7 +2951,7 @@ function DrawWeapon(optional Name AnimName, optional bool bFullSkel, optional bo
 //------------------------------------------------------------------------
 function SheathWeapon(optional name AnimName, optional name BoneStart, optional bool bFullSkel, optional bool longblend)
 {
-	//Log("* * * SheathWeapon handitem["$ePawn.HandItem$"] activeGun["$ActiveGun$"] in state["$GetStateName()$"]");
+	//Log("* * * SheathWeapon handitem[" $ ePawn.HandItem $ "] activeGun[" $ ActiveGun $ "] in state[" $ GetStateName() $ "]");
 
 	bDrawWeapon = false;
 
@@ -2999,7 +2999,7 @@ function SheathWeapon(optional name AnimName, optional name BoneStart, optional 
 // called from anim notify
 function NotifyWeapon()
 {
-	//Log("NotifyWeapon ["@bDrawWeapon$"] in state["$GetStateName());
+	//Log("NotifyWeapon [" @ bDrawWeapon $ "] in state[" $ GetStateName());
 	if (bDrawWeapon)
 		DoDrawW();
 	else
@@ -3007,7 +3007,7 @@ function NotifyWeapon()
 }
 function DoDrawW()
 {
-	//Log("DoDrawW ["@ePawn.HandItem@ActiveGun$"] in state["$GetStateName()$"]");
+	//Log("DoDrawW [" @ ePawn.HandItem @ ActiveGun $ "] in state[" $ GetStateName() $ "]");
 	// Grab start will call this .. do nothing if no weapon in hands
 	if (ActiveGun == None)
 		return;
@@ -3036,7 +3036,7 @@ function DoDrawW()
 }
 function DoSheath()
 {
-	//Log("DoSheathW ["@ePawn.HandItem@ActiveGun$"] in state["$GetStateName()$"]");
+	//Log("DoSheathW [" @ ePawn.HandItem @ ActiveGun $ "] in state[" $ GetStateName() $ "]");
 	// Grab release will call this .. do nothing if no weapon in hands
 
 //sheathing a gun can be done by an animation that snaps the gun to a tag afterward (by a notify weapon)
@@ -3065,7 +3065,7 @@ function DoSheath()
 
 function NotifyKnife()
 {
-	//Log("NotifyKnife"@bDrawKnife);
+	//Log("NotifyKnife" @ bDrawKnife);
 
 	//iugnore notify if stripped or level says not to draw it, he doesn't have the knife !
 	if ((bStripped == false) && (Level.LevelSpecs == LSPECS_NORMAL))
@@ -3089,7 +3089,7 @@ function DoDrawK()
 }
 function DoSheathK()
 {
-//	log("DoSheathK''''''''''''''''''''''''''''''''''''''''''''''''''''''in state["$GetStateName()$"]");
+//	log("DoSheathK''''''''''''''''''''''''''''''''''''''''''''''''''''''in state[" $ GetStateName() $ "]");
 	AttachObject(Knife, 'tagKnifeAway', -1, 0);
 }
 
@@ -3129,9 +3129,9 @@ function bool CanPlayBoredSounds()
 }
 
 // Toggle to prevent paying extra anim
-function Trigger(actor Other, pawn EventInstigator , optional Name EventID)
+function Trigger(actor Other, pawn EventInstigator, optional Name EventID)
 {
-	//log("trigger "$Other$" "$EventInstigator$" "$EventID$" "$GetStateName());
+	//log("trigger " $ Other $ " " $ EventInstigator $ " " $ EventID $ " " $ GetStateName());
 	switch (EventID)
 	{
 		case 'SAM_Captured':
@@ -3164,13 +3164,13 @@ event bool ChangeView(ePlayerView eNextPlayerView)
 	if (MISSION.m_eMissionStatus != eMissionStatus_none)
 		return false;
 
-//	log("ChangeView::m_eActiveView"@GetEnum(enum'ePlayerView', m_eActiveView));
-//	log("ChangeView::MISSION.m_eMissionStatus"@GetEnum(enum'EMissionStatus', MISSION.m_eMissionStatus));
+//	log("ChangeView::m_eActiveView" @ GetEnum(enum'ePlayerView', m_eActiveView));
+//	log("ChangeView::MISSION.m_eMissionStatus" @ GetEnum(enum'EMissionStatus', MISSION.m_eMissionStatus));
 
 	m_eActiveView = eNextPlayerView;
 
 	NotifyMenu(eMenuEvent_ViewChanged, m_eActiveView, 1);
-	//log("ChangeView::m_eActiveView"@GetEnum(enum'ePlayerView', m_eActiveView));
+	//log("ChangeView::m_eActiveView" @ GetEnum(enum'ePlayerView', m_eActiveView));
 	return true;
 }
 
@@ -3188,7 +3188,7 @@ event bool RestoreView(ePlayerView eFROMPlayerView)
 
 	if (eFROMPlayerView != ePlayerView_TomoeNage)
 		NotifyMenu(eMenuEvent_ViewChanged, eFROMPlayerView, 0);
-	//log("RestoreView::m_eActiveView %i"@GetEnum(enum'ePlayerView', m_eActiveView));
+	//log("RestoreView::m_eActiveView %i" @ GetEnum(enum'ePlayerView', m_eActiveView));
 	return true;
 }
 
@@ -3280,7 +3280,7 @@ state s_Grab
 		//set a satisfied mood on Sam's face
 
 		/////////E3 Lipsynch test
-//		m_AttackTarget.BlendAnimOverCurrent('talk_prince',1,m_AttackTarget.HeadBoneName,1.0f,0.0,m_AttackTarget.LIPSYNCHCHANNEL,false,0,true);
+//		m_AttackTarget.BlendAnimOverCurrent('talk_prince', 1, m_AttackTarget.HeadBoneName, 1.0f, 0.0, m_AttackTarget.LIPSYNCHCHANNEL, false, 0, true);
 		/////////E3 Lipsynch test end
 		ePawn.bEyeAnimation = false;
 		JumpLabelPrivate = '';
@@ -3476,7 +3476,7 @@ state s_Grab
 		local vector X, Y, Z, NewAccel, targetDir, localSpeed, extent;
 		local float dist, totRadius;
 
-//		log("Grab "$m_AttackTarget$" "$m_AttackTarget.GetStateName()$" "$m_SMInTrans$" "$bInTransition$" "$bNoLedgePush$" "$m_GECanGoForward$" "$bInGrabPut$" "$bInProMove$" "$ePawn.Physics);
+//		log("Grab " $ m_AttackTarget $ " " $ m_AttackTarget.GetStateName() $ " " $ m_SMInTrans $ " " $ bInTransition $ " " $ bNoLedgePush $ " " $ m_GECanGoForward $ " " $ bInGrabPut $ " " $ bInProMove $ " " $ ePawn.Physics);
 		if (m_AttackTarget == None)
 		{
 			GoToState('s_PlayerWalking');
@@ -3549,7 +3549,7 @@ state s_Grab
 		}
 
 		if (bInTransition || bInProMove || ePawn.Physics == PHYS_Falling)
-			return ;
+			return;
 
 		ForceGrabTargPos();
 
@@ -3691,7 +3691,7 @@ Falling:
 		m_AttackTarget.TakeDamage(2000, ePawn, m_AttackTarget.Location, ePawn.Velocity, Vector(ePawn.Rotation) * 2000.0, DM_Crush);
 	else
 		m_AttackTarget.TakeDamage(m_AttackTarget.health / 2.0, ePawn, m_AttackTarget.Location, ePawn.Velocity, Vector(ePawn.Rotation) * 2000.0, DM_Knock, EPawn.P_Head);
-//	m_AttackTarget.Controller.GoTostate(,'Fall');
+//	m_AttackTarget.Controller.GoTostate(, 'Fall');
 	GoTostate('s_PlayerJumping');
 
 Begin:
@@ -3936,7 +3936,7 @@ RetinalScan:
 	ePawn.SetPhysics(PHYS_Walking);
 
 	ePawn.PlayAnimOnly(ePawn.AGrabRetinalStart, , 0.1);
-//	log("RetinalScan "$m_AttackTarget);
+//	log("RetinalScan " $ m_AttackTarget);
 	m_AttackTarget.PlayAnimOnly(m_AttackTarget.AGrabRetinalStart, , 0.1);
 	FinishAnim();
 
@@ -4123,7 +4123,7 @@ state s_GrabTargeting
 		}
 
 		if (ePawn.Physics == PHYS_Falling)
-			return ;
+			return;
 
 		if (bInGunTransition && ((ePawn.Rotation.yaw & 65535) != (Rotation.yaw & 65535)))
 			return;
@@ -4355,7 +4355,7 @@ state s_Carry
 		local float tweenTime;
 		local bool wasCrouch;
 
-//		log("grab:"$bInGrabPut$" trans:"$m_SMInTrans$" int:"$Interaction$" inttrans:"$bInTransition$" vel="$ePawn.Velocity$" acc:"$eGame.m_onGroundAccel$" push:"$IsPushingGentle()$" grnd:"$ePawn.GroundSpeed$" speedcar:"$ePawn.GroundSpeed);
+//		log("grab:" $ bInGrabPut $ " trans:" $ m_SMInTrans $ " int:" $ Interaction $ " inttrans:" $ bInTransition $ " vel=" $ ePawn.Velocity $ " acc:" $ eGame.m_onGroundAccel $ " push:" $ IsPushingGentle() $ " grnd:" $ ePawn.GroundSpeed $ " speedcar:" $ ePawn.GroundSpeed);
 
 		if (bInGrabPut)
 		{
@@ -4462,7 +4462,7 @@ state s_Carry
 		{
 			epawn.ValidateFeetIK(false);
 			ePawn.PauseAnim(0, true);
-			//if(ePawn.bIsCrouched)
+			//if (ePawn.bIsCrouched)
 			//	ePawn.LoopAnimOnly('CaryCrAlNt0', , tweenTime);
 			//else
 			//	ePawn.LoopAnimOnly('CaryStAlNt0', , tweenTime);
@@ -4967,7 +4967,7 @@ function bool OnGroundScope()
 		return true;
 	}
 
-	//Log("ONGROUNDSCOPE"@ePawn.HandItem@ActiveGun@bInGunTransition);
+	//Log("ONGROUNDSCOPE" @ ePawn.HandItem @ ActiveGun @ bInGunTransition);
 
 	// Do Nothing if busy with weapon or stripped
 	if (bInGunTransition || bStripped)
@@ -5212,17 +5212,17 @@ state s_PlayerWalking
 		SetFeetIK(false);
 //		SetHandIKFadeout(0.1);
 		//make sure we reset hands to anim (used on switch)
-//		bHandIKJustChange=false;
+//		bHandIKJustChange = false;
 //		if (IsHandIKOnSwitch > 0)
 //		{
-////			if (IsHandIKOnSwitch==1)
-////				ePawn.SetBoneDirection('B L Hand',HandIKTargetRot,,0, SBD_ROT | SBD_TOANIM);
+////			if (IsHandIKOnSwitch == 1)
+////				ePawn.SetBoneDirection('B L Hand', HandIKTargetRot, , 0, SBD_ROT | SBD_TOANIM);
 ////			else
-////				ePawn.SetBoneDirection('B R Hand',HandIKTargetRot,,0,SBD_ROT | SBD_TOANIM);
-//			ePawn.AnimBlendToAlpha(EPawn.TRANSITIONCHANNEL,0,0.1f);
+////				ePawn.SetBoneDirection('B R Hand', HandIKTargetRot, , 0, SBD_ROT | SBD_TOANIM);
+//			ePawn.AnimBlendToAlpha(EPawn.TRANSITIONCHANNEL, 0, 0.1f);
 //		}
-//		IsHandIKOnSwitch=0;
-//		m_SwitchObject=None;
+//		IsHandIKOnSwitch = 0;
+//		m_SwitchObject = None;
 		ResetCTE();
 	}
 
@@ -5250,7 +5250,7 @@ state s_PlayerWalking
 				NewAccel.x *= -1;
 				NewAccel.y *= -1;
 			}
-			//Log("IsPushing Set Accel "$NewAccel$" | old "$ePawn.Acceleration$" | "$l_dot$" X "$X$" accel "$accel$" back "$epawn.bStrafeback);
+			//Log("IsPushing Set Accel " $ NewAccel $ " | old " $ ePawn.Acceleration $ " | " $ l_dot $ " X " $ X $ " accel " $ accel $ " back " $ epawn.bStrafeback);
 		}
 		else
 		{
@@ -5261,7 +5261,7 @@ state s_PlayerWalking
 		{
 			ePawn.Acceleration  = NewAccel;
 			ePawn.Acceleration *= accel;
-			//Log("Set Accel "$NewAccel$" | old "$ePawn.Acceleration$" | "$X dot Vector(targetRot)$" X "$X$" accel "$accel$" back "$epawn.bStrafeback);
+			//Log("Set Accel " $ NewAccel $ " | old " $ ePawn.Acceleration $ " | " $ X dot Vector(targetRot) $ " X " $ X $ " accel " $ accel $ " back " $ epawn.bStrafeback);
 
 		}
 	}
@@ -5288,11 +5288,11 @@ state s_PlayerWalking
 //			rotSpeed = FMin(rotSpeed, rotSpeed *  (1.0 - (VSize(ePawn.Velocity) / (m_speedRun * 4.0))));
 			EPawn.TurnDegrees = GetDegreeAngleYaw(prevRot.Yaw, newRot.Yaw);
 
-			//if (epawn.mUseHumanIK == false || epawn.mFootIKGlobalWeight <= 0.0 )
+			//if (epawn.mUseHumanIK == false || epawn.mFootIKGlobalWeight <= 0.0)
 			//{
 //				if (EPawn.TurnDegrees < OTHERSIDE_TURN_MIN_ANGLE)
 //				{
-					//Log("Normal turn..."$EPawn.TurnDegrees$" prev="$prevRot.Yaw$" new="$newRot.Yaw);
+					//Log("Normal turn..." $ EPawn.TurnDegrees $ " prev=" $ prevRot.Yaw $ " new=" $ newRot.Yaw);
 					////it's a normal turn
 					//ePawn.RotateTowardsRotator(newRot, rotSpeed / 0.5, 0.5);
 					//if (Abs(prevRot.Yaw - ePawn.Rotation.Yaw) < 2)
@@ -5301,9 +5301,9 @@ state s_PlayerWalking
 					//}
 
 					//deltaRot = ePawn.Rotation - prevRot;
-					//if(ePawn.Velocity dot Vector(ePawn.Rotation) > 0.0)
+					//if (ePawn.Velocity dot Vector(ePawn.Rotation) > 0.0)
 					//	ePawn.Velocity = ePawn.Velocity >> deltaRot;
-					//if(ePawn.Acceleration dot Vector(ePawn.Rotation) > 0.0)
+					//if (ePawn.Acceleration dot Vector(ePawn.Rotation) > 0.0)
 					//	ePawn.Acceleration = ePawn.Acceleration >> deltaRot;
 					//speedRatio = FClamp(VSize(ePawn.Velocity) / m_speedRun, 0.0, 1.0);
 					//deltaRot = Normalize(deltaRot);
@@ -5312,10 +5312,10 @@ state s_PlayerWalking
 				//}
 				//else
 				//{
-				//	if(IsPushing() && !IsPushingGentle())
+				//	if (IsPushing() && !IsPushingGentle())
 				//	{
 				//		//just strafe back instead of turning
-				//		ePawn.bStrafeBack=true;
+				//		ePawn.bStrafeBack = true;
 				//	}
 				//	if (IsPushingGentle())
 				//	{
@@ -5332,13 +5332,13 @@ state s_PlayerWalking
 			if (IsPushing() && (GetPushingForce() < eGame.m_moveBackwardThreshold) && (EPawn.TurnDegrees >= OTHERSIDE_TURN_MIN_ANGLE))
 			{
 				//just strafe back instead of turning
-				//Log("Strafe back, "$EPawn.TurnDegrees$" "$OTHERSIDE_TURN_MIN_ANGLE);
+				//Log("Strafe back, " $ EPawn.TurnDegrees $ " " $ OTHERSIDE_TURN_MIN_ANGLE);
 				ePawn.bStrafeBack = true;
 				l_doneTurning = true;
 			}
 			else //if (EPawn.TurnDegrees < OTHERSIDE_TURN_MIN_ANGLE)
 			{
-				//Log("Normal turn..."$EPawn.TurnDegrees$" prev="$prevRot.Yaw$" new="$newRot.Yaw);
+				//Log("Normal turn..." $ EPawn.TurnDegrees $ " prev=" $ prevRot.Yaw $ " new=" $ newRot.Yaw);
 				//it's a normal turn
 				ePawn.RotateTowardsRotator(newRot, rotSpeed * 2.0f, 0.5);
 				if (Abs(prevRot.Yaw - ePawn.Rotation.Yaw) < 2)
@@ -5367,14 +5367,14 @@ state s_PlayerWalking
 							l_tmp = ePawn.Rotation.Yaw - 65536;
 							if (prevRot.Yaw  < l_tmp)
 							{
-								//Log("Wrap Right turn "$prevRot.Yaw$" "$ePawn.Rotation.Yaw);
+								//Log("Wrap Right turn " $ prevRot.Yaw $ " " $ ePawn.Rotation.Yaw);
 								ePawn.iNoiseMotion = epawn.BitOp(ePawn.iNoiseMotion, ePawn.NOISEMOTION_EXTENDRIGHTARM, epawn.BITOP_OREQUAL);
 								epawn.m_RightArmNoiseTarget = 1.0f;
 							}
 						}
 						else
 						{
-							//Log("Right turn "$prevRot.Yaw$" "$ePawn.Rotation.Yaw);
+							//Log("Right turn " $ prevRot.Yaw $ " " $ ePawn.Rotation.Yaw);
 							ePawn.iNoiseMotion = epawn.BitOp(ePawn.iNoiseMotion, ePawn.NOISEMOTION_EXTENDRIGHTARM, epawn.BITOP_OREQUAL);
 							epawn.m_RightArmNoiseTarget = 1.0f;
 						}
@@ -5386,7 +5386,7 @@ state s_PlayerWalking
 							l_tmp = prevRot.Yaw - 65536;
 							if (prevRot.Yaw > l_tmp)
 							{
-								//Log("Wrap1 Right turn "$prevRot.Yaw$" "$ePawn.Rotation.Yaw);
+								//Log("Wrap1 Right turn " $ prevRot.Yaw $ " " $ ePawn.Rotation.Yaw);
 								ePawn.iNoiseMotion = epawn.BitOp(ePawn.iNoiseMotion, ePawn.NOISEMOTION_EXTENDRIGHTARM, epawn.BITOP_OREQUAL);
 								epawn.m_RightArmNoiseTarget = 1.0f;
 							}
@@ -5420,7 +5420,7 @@ state s_PlayerWalking
 
 	function ProcessSwitchCam()
 	{
-//		log("ProcessSwitchCam walk "$bInTransition);
+//		log("ProcessSwitchCam walk " $ bInTransition);
 		if ((bInTransition) || (VSize(ePawn.Velocity) > 0))
 			return;
 		Global.ProcessSwitchCam();
@@ -5474,7 +5474,7 @@ state s_PlayerWalking
 //		if (Abs(ePawn.TurnDegrees) > OTHERSIDE_TURN_MIN_ANGLE)
 //		{
 //			//make sure it pushes a bit in this direction...
-//			if (IsPushingGentle() && ePawn.bStrafeBack==false)
+//			if (IsPushingGentle() && ePawn.bStrafeBack == false)
 //			{
 ////				if (VSize(ePawn.Velocity) >= MAX_VELO_FOR_BRAKINGANIM)
 ////				{
@@ -5507,10 +5507,10 @@ state s_PlayerWalking
 	function CheckForStoppingAnim()
 	{
 		//check for playing a stopping anim
-		if (IsPushing() == false)// && (epawn.bIsCrouched==false))
+		if (IsPushing() == false)// && (epawn.bIsCrouched == false))
 		{
 			//player intends to stop Sam
-			//if (VSize(ePawn.Velocity) > m_speedRun*0.9)
+			//if (VSize(ePawn.Velocity) > m_speedRun * 0.9)
 			//{
 			//	if (epawn.BitOp(ePawn.iNoiseMotion, ePawn.NOISEMOTION_STOPWALK, epawn.BITOP_AND) == 0)
 			//	{
@@ -5561,7 +5561,7 @@ state s_PlayerWalking
 		//l_pawn is none if nothing is found...l_distance is set to -1 in this case
 
 		// TMP - disable CTE in multiplayer while Z gap is to high
-//		if(Level.bMultiplayerMap && (l_pawn != None))
+//		if (Level.bMultiplayerMap && (l_pawn != None))
 		if (l_pawn != None)
 		{
 			if (abs(ePawn.Location.Z - l_pawn.Location.Z) > ePawn.CollisionHeight)
@@ -5580,7 +5580,7 @@ state s_PlayerWalking
 			//no one is found, set to normal
 			if (epawn.eCTEMode != ECTEM_Normal)
 			{
-//				Log("mode Normal, NPCdist = "$l_distanceToNPC);
+//				Log("mode Normal, NPCdist = " $ l_distanceToNPC);
 				epawn.eCTEMode = ECTEM_Normal;
 				epawn.bCTEModeSwitch = true;
 				epawn.AssignAnimStPack(epawn.ABaseStAnim);
@@ -5603,18 +5603,18 @@ state s_PlayerWalking
 		{
 			if (epawn.eCTEMode != ECTEM_TCTE)
 			{
-//				Log("mode TCTE, NPCdist = "$l_distanceToNPC);
+//				Log("mode TCTE, NPCdist = " $ l_distanceToNPC);
 				epawn.eCTEMode = ECTEM_TCTE;
 				epawn.bCTEModeSwitch = true;
 				epawn.AssignAnimStPack(epawn.ATCTEStAnims);
 				epawn.AssignAnimCrPack(epawn.ATCTECrAnims);
 				//hand knife anim on
 				//epawn.AnimBlendParams(epawn.FLASHLIGHTCHANNEL, 1.0f, 0.0f, 0.0f, EPawn.RClavicleBoneName);
-				//if( EPawn.bIsCrouched )
+				//if (EPawn.bIsCrouched)
 				//	EPawn.LoopAnim('WalkCrAlFd4', 1.0f, 0.0f, epawn.FLASHLIGHTCHANNEL);
 				//else
 				//	EPawn.LoopAnim('WalkCrAlFd4', 1.0f, 0.0f, epawn.FLASHLIGHTCHANNEL);
-				//ePawn.AnimBlendToAlpha(EPawn.FLASHLIGHTCHANNEL,1,0.1);
+				//ePawn.AnimBlendToAlpha(EPawn.FLASHLIGHTCHANNEL, 1, 0.1);
 
 			}
 		}
@@ -5623,7 +5623,7 @@ state s_PlayerWalking
 		{
 			if (epawn.eCTEMode != ECTEM_ICTE)
 			{
-//				Log("mode ICTE, NPCdist = "$l_distanceToNPC);
+//				Log("mode ICTE, NPCdist = " $ l_distanceToNPC);
 				epawn.eCTEMode = ECTEM_ICTE;
 				epawn.bCTEModeSwitch = true;
 				epawn.AssignAnimStPack(epawn.AICTEStAnims);
@@ -5634,7 +5634,7 @@ state s_PlayerWalking
 		{
 			if (epawn.eCTEMode != ECTEM_GCTE)
 			{
-//				Log("mode GCTE, NPCdist = "$l_distanceToNPC);
+//				Log("mode GCTE, NPCdist = " $ l_distanceToNPC);
 				epawn.FadeHumanik(0.0f, 0.1f); //fade out humanik for a while (avoid funny leg when Sam don't move and NPC comes in range) (will refadin by itself in player move)
 				epawn.eCTEMode = ECTEM_GCTE;
 				epawn.bCTEModeSwitch = true;
@@ -5648,7 +5648,7 @@ state s_PlayerWalking
 			//pawn is too far, reset to normal
 			if (epawn.eCTEMode != ECTEM_Normal)
 			{
-//				Log("mode Normal, NPCdist = "$l_distanceToNPC);
+//				Log("mode Normal, NPCdist = " $ l_distanceToNPC);
 				epawn.eCTEMode = ECTEM_Normal;
 				epawn.bCTEModeSwitch = true;
 				epawn.AssignAnimStPack(epawn.ABaseStAnim);
@@ -5685,23 +5685,23 @@ state s_PlayerWalking
 		//
 		if (bDuck > 0 &&  IsPushingFull() && (VSize(ePawn.Velocity) > (m_speedRunCr - 1.0)))
 		{
-			//Log("playermove walking"@bIntransition);
+			//Log("playermove walking" @ bIntransition);
 			GotoState('s_Roll', 'FromWalking');
 			return;
 		}
 
 		CheckForBreath();
 		CheckForCrouch();
-		//if (epawn.mUseHumanIK == false || epawn.mFootIKGlobalWeight <= 0.0 )
+		//if (epawn.mUseHumanIK == false || epawn.mFootIKGlobalWeight <= 0.0)
 		//{
-		//	if(CheckForRoughTurns())
+		//	if (CheckForRoughTurns())
 		//		return; // dont try the other code.
 		//}
 		CheckForCTE();
 		CheckForStoppingAnim();
 //		CheckForHandFade();
 
-		if (bIsCollidingAWall == false)// && (IsHandIKOnSwitch==0))
+		if (bIsCollidingAWall == false)// && (IsHandIKOnSwitch == 0))
 			epawn.FadeHumanik(1.0f, 0.1f);
 
 		ePawn.ResetZones();
@@ -5863,35 +5863,35 @@ state s_PlayerWalking
 //		//do we have a switch object to turn on ?
 //		if (m_SwitchObject == None)
 //		{
-//			bHandIKJustChange=false;
+//			bHandIKJustChange = false;
 //			if (IsHandIKOnSwitch > 0)
 //			{
 ////				SetHandIKFadeout(0.5);
-////				ePawn.SetBoneDirection('B L Hand',HandIKTargetRot,,0, SBD_ROT | SBD_TOANIM);
-////				ePawn.SetBoneDirection('B R Hand',HandIKTargetRot,,0,SBD_ROT | SBD_TOANIM);
+////				ePawn.SetBoneDirection('B L Hand', HandIKTargetRot, , 0, SBD_ROT | SBD_TOANIM);
+////				ePawn.SetBoneDirection('B R Hand', HandIKTargetRot, , 0, SBD_ROT | SBD_TOANIM);
 ////				log("switch=null");
-//				ePawn.AnimBlendToAlpha(EPawn.TRANSITIONCHANNEL,0,0.2f);
+//				ePawn.AnimBlendToAlpha(EPawn.TRANSITIONCHANNEL, 0, 0.2f);
 //			}
-//			IsHandIKOnSwitch=0;
+//			IsHandIKOnSwitch = 0;
 //			return;
 //		}
-////		log("handfade "$bHandIKJustChange$" "$IsHandIKOnSwitch$" "$m_SwitchObject);
+////		log("handfade " $ bHandIKJustChange $ " " $ IsHandIKOnSwitch $ " " $ m_SwitchObject);
 //		//is it the first time we detect this switch ?
 //		if (bHandIKJustChange)
 //		{
 //			//yes, so set the target of the hand to this switch and move Sam near it
-//			bHandIKJustChange=false;
-//			gotostate(,'HandIKActivation');
+//			bHandIKJustChange = false;
+//			gotostate(, 'HandIKActivation');
 //		}
-//		else if (IsHandIKOnSwitch>0)
+//		else if (IsHandIKOnSwitch > 0)
 //		{
 //			//check if the blend is done
-//			if (epawn.IsAnimPastFrame(EPawn.TRANSITIONCHANNEL, 0.95f ))
+//			if (epawn.IsAnimPastFrame(EPawn.TRANSITIONCHANNEL, 0.95f))
 //			{
 ////				log("anim past frame");
 //
 //				//we're done
-//				ePawn.AnimBlendToAlpha(EPawn.TRANSITIONCHANNEL,0,0.2f);
+//				ePawn.AnimBlendToAlpha(EPawn.TRANSITIONCHANNEL, 0, 0.2f);
 //				IsHandIKOnSwitch = 0;
 ////				log("Reset switchobj");
 //				m_SwitchObject = None;
@@ -5914,9 +5914,9 @@ state s_PlayerWalking
 ////				if (l_blendtarget == 0.0f)
 ////				{
 ////					if (IsHandIKOnSwitch == 1)
-////						ePawn.SetBoneDirection('B L Hand',HandIKTargetRot,,l_blendval, SBD_ROT | SBD_TOANIM);
+////						ePawn.SetBoneDirection('B L Hand', HandIKTargetRot, , l_blendval, SBD_ROT | SBD_TOANIM);
 ////					else
-////						ePawn.SetBoneDirection('B R Hand',HandIKTargetRot,,l_blendval,SBD_ROT | SBD_TOANIM);
+////						ePawn.SetBoneDirection('B R Hand', HandIKTargetRot, , l_blendval, SBD_ROT | SBD_TOANIM);
 ////				}
 ////			}
 ////			else
@@ -5925,9 +5925,9 @@ state s_PlayerWalking
 ////				if (l_blendtarget == 0.0f)
 ////				{
 ////					if (IsHandIKOnSwitch == 1)
-////						ePawn.SetBoneDirection('B L Hand',HandIKTargetRot,,0, SBD_ROT | SBD_TOANIM);
+////						ePawn.SetBoneDirection('B L Hand', HandIKTargetRot, , 0, SBD_ROT | SBD_TOANIM);
 ////					else
-////						ePawn.SetBoneDirection('B R Hand',HandIKTargetRot,,0,SBD_ROT | SBD_TOANIM);
+////						ePawn.SetBoneDirection('B R Hand', HandIKTargetRot, , 0, SBD_ROT | SBD_TOANIM);
 ////					epawn.ResetHumanIKVars(0);
 ////					IsHandIKOnSwitch = 0;
 //////					log("Reset switchobj");
@@ -5957,11 +5957,11 @@ state s_PlayerWalking
 //
 ////		l_finaldest = Normal(l_targeting);
 //
-////		log("dist= "$in_centimetersfromtarget$"l_dist "$l_dist);
+////		log("dist= " $ in_centimetersfromtarget $ "l_dist " $ l_dist);
 //		if ((l_dist <= in_centimetersfromtarget) &&  (l_dist > 20))
 //			return false;//don't need to move!
 //
-////		l_dist = l_dist-in_centimetersfromtarget;
+////		l_dist = l_dist - in_centimetersfromtarget;
 ////		l_finaldest *= l_dist;
 ////		l_finaldest += epawn.Location;
 //
@@ -5984,7 +5984,7 @@ state s_PlayerWalking
 //			return false;
 //		l_targeting = Normal(m_SwitchObject.Location - epawn.Location);
 //		l_angledeg = GetDegreeAngleYaw(epawn.Rotation.Yaw, Rotator(l_targeting).Yaw);
-////		log("angle "$l_angledeg);
+////		log("angle " $ l_angledeg);
 //		if (l_angledeg > 100)
 //			return false;
 //		return true;
@@ -6003,9 +6003,9 @@ state s_PlayerWalking
 //		{
 ////			HandIKTargetRot = epawn.GetBoneRotation('B R Hand');
 ////			HandIKTargetRot.Pitch = Rotator(m_SwitchObject.Location - epawn.GetBoneLocation('B R Hand')).Pitch;
-//			IsHandIKOnSwitch=2;//right hand
+//			IsHandIKOnSwitch = 2;//right hand
 ////			SetHandIKTarget(m_SwitchObject.Location, 0.1, false);//will fade the hand IK to this object in 0.1 sec.
-////			ePawn.SetBoneDirection('B R Hand',HandIKTargetRot,,1,SBD_ROT);
+////			ePawn.SetBoneDirection('B R Hand', HandIKTargetRot, , 1, SBD_ROT);
 //////			log("Start switch right");
 //			ePawn.BlendAnimOverCurrent('LightSwchStNmFd_R',
 //							1.0f,/*blendalpha*/
@@ -6024,9 +6024,9 @@ state s_PlayerWalking
 //		{
 ////			HandIKTargetRot = epawn.GetBoneRotation('B L Hand');
 ////			HandIKTargetRot.Pitch = Rotator(m_SwitchObject.Location - epawn.GetBoneLocation('B L Hand')).Pitch;
-//			IsHandIKOnSwitch=1;//left hand
+//			IsHandIKOnSwitch = 1;//left hand
 ////			SetHandIKTarget(m_SwitchObject.Location, 0.1, true);//will fade the hand IK to this object in 0.1 sec.
-////			ePawn.SetBoneDirection('B L Hand',HandIKTargetRot,,1, SBD_ROT);
+////			ePawn.SetBoneDirection('B L Hand', HandIKTargetRot, , 1, SBD_ROT);
 //////			log("Start switch left");
 //			ePawn.BlendAnimOverCurrent('LightSwchStNmFd_L',
 //								1.0f,/*blendalpha*/
@@ -6046,8 +6046,8 @@ state s_PlayerWalking
 
 	event NotifySwitchObject(Actor switchobject)
 	{
-//		bHandIKJustChange=true;
-//		log("Set switchobj "$m_SwitchObject);
+//		bHandIKJustChange = true;
+//		log("Set switchobj " $ m_SwitchObject);
 //		m_SwitchObject = switchobject;
 		m_LookInterestObject = switchobject;
 	}
@@ -6214,7 +6214,7 @@ state s_Vent
 		ePawn.bIsStealth = true;
 		m_camera.m_forceTargetOffset = vect(0, 0, 0);
 		// Once we came back, remove flag
-		//log("s_Vent BeginState eEEVFrom:"$GetEnum(enum'eEEVFromState',eEEVFrom));
+		//log("s_Vent BeginState eEEVFrom:" $ GetEnum(enum'eEEVFromState', eEEVFrom));
 		if (eEEVFrom != eEEVFrom_None)
 		{
 			eEEVFrom = eEEVFrom_None;
@@ -6232,7 +6232,7 @@ state s_Vent
 	{
 		ePawn.bIsStealth = false;
 		m_camera.m_forceTargetOffset = vect(0, 0, 0);
-		//log("s_Vent EndState eEEVFrom:"$GetEnum(enum'eEEVFromState',eEEVFrom));
+		//log("s_Vent EndState eEEVFrom:" $ GetEnum(enum'eEEVFromState', eEEVFrom));
 		Interaction.PostInteract(Self);
 		if (eEEVFrom != eEEVFrom_None)
 			return;
@@ -6416,7 +6416,7 @@ OutFront:
 	ePawn.UnProne(m_SMInTrans, true);
 	ePawn.ResetRootBone();
 	bInTransition = false;
-	ePawn.ForceWaitingPose(PHYS_Walking, true/*m_SMInTrans*/, -1,  , -1);
+	ePawn.ForceWaitingPose(PHYS_Walking, true/*m_SMInTrans*/, -1, , -1);
 	GotoState('s_PlayerWalking');
 
 OutBack:
@@ -6468,7 +6468,7 @@ state s_Roll
 		pushingDir = GetPushingDir();
 		if (VSize(pushingDir) > 0.0)
 		{
-			//Log("  4-SetPawnRotation, %f"$rotSpeed$"pushingDir = %f,%f,%f"$pushingDir.x$pushingDir.y$pushingDir.z);
+			//Log("  4-SetPawnRotation, %f" $ rotSpeed $ "pushingDir = %f,%f,%f" $ pushingDir.x $ pushingDir.y $ pushingDir.z);
 			newRot.Yaw = Rotation.Yaw + Rotator(pushingDir).Yaw;
 			if ((Vector(newRot) dot Vector(ePawn.Rotation)) > 0.0)
 			{
@@ -6621,14 +6621,14 @@ state s_Camera
 
 	function UsePalm(bool bUse)
 	{
-//		log("Camera UsePalm"$bUse);
+//		log("Camera UsePalm" $ bUse);
 		if (!bUse)
 			Global.UsePalm(bUse);
 	}
 
 	function bool OnGroundScope()
 	{
-		//log("Camera OnGroundScope"@GetEnum(enum'ECamMode',m_camera.m_camMode));
+		//log("Camera OnGroundScope" @ GetEnum(enum'ECamMode', m_camera.m_camMode));
 		if (m_camera.m_camMode != ECM_Walking)
 		{
 			//log("    JumpLabelPrivate = 'BackToTargeting' & return Global.OnGroundScope()");
@@ -6644,7 +6644,7 @@ state s_Camera
 
 	function NotifyGoggleActivated()
 	{
-		//log("Camera NotifyGoggleActivated"@GetEnum(enum'ePlayerView', m_eActiveView)@Goggle.HasAvailableCam());
+		//log("Camera NotifyGoggleActivated" @ GetEnum(enum'ePlayerView', m_eActiveView) @ Goggle.HasAvailableCam());
 		if (Goggle.HasAvailableCam())
 			Goggle.SwitchCam(CAM_InOut);
 		else
@@ -6668,7 +6668,7 @@ state s_Camera
 
 	function ProcessPawnLostIt()
 	{
-		//log("ProcessPawnLostIt"@Goggle.IsInCamMode());
+		//log("ProcessPawnLostIt" @ Goggle.IsInCamMode());
 		if (Goggle.IsInCamMode())
 			Goggle.SwitchCam(CAM_InOut);
 	}
@@ -6943,7 +6943,7 @@ state s_FirstPersonTargeting extends s_Targeting
 
 		// this needs to be after Super.EndState
 		// make sur to reset everything related to MirrorAnim
-//		log("Endstate firstperson, guntrans "$bInGunTransition$" left="$bLeftHandness$" active="$ActiveGun);
+//		log("Endstate firstperson, guntrans " $ bInGunTransition $ " left=" $ bLeftHandness $ " active=" $ ActiveGun);
 		if (bInGunTransition && bLeftHandness && ActiveGun != None)
 		{
 			if (ActiveGun.AttachDATag == '')
@@ -7090,7 +7090,7 @@ state s_FirstPersonTargeting extends s_Targeting
 
 	function NotifySwitchItem(EInventoryItem newItem)
 	{
-		//log("NotifySwitchItem newItem:"$newItem$" ActiveGun:"$ActiveGun);
+		//log("NotifySwitchItem newItem:" $ newItem $ " ActiveGun:" $ ActiveGun);
 		if (!newItem.IsA('EWeapon'))
 			ProcessScope();
 		// Do not process all this if the call is to switch to current ActiveGun
@@ -7120,7 +7120,7 @@ state s_FirstPersonTargeting extends s_Targeting
 
 	function ProcessSwitchHandness(optional bool forceIt)
 	{
-//		log("ProcessSwitchHandness trans"$bInTransition$", guntrans "$bInGunTransition$" left="$bLeftHandness$" active="$ActiveGun);
+//		log("ProcessSwitchHandness trans" $ bInTransition $ ", guntrans " $ bInGunTransition $ " left=" $ bLeftHandness $ " active=" $ ActiveGun);
 		if (!bInTransition && !bInGunTransition && (!ePawn.IsTweening(ePawn.REFPOSECHANNEL) || forceIt) && !epawn.IsAnimating(epawn.OBJECT_OVERRIDE_CHANNEL))
 		{
 			bLeftHandness = !bLeftHandness;
@@ -7301,7 +7301,7 @@ state s_PlayerSniping extends s_Targeting
 		else
 		{
 			turnMul = (EMainGun(ActiveGun).GetZoom() / DesiredFOV) * 0.5;
-			//log(EMainGun(ActiveGun).GetZoom()@EMainGun(ActiveGun).GetZoom() / DesiredFOV@turnMul);
+			//log(EMainGun(ActiveGun).GetZoom() @ EMainGun(ActiveGun).GetZoom() / DesiredFOV @ turnMul);
 			if (m_holdingBreath)
 				turnMul /= 2;
 		}
@@ -7460,7 +7460,7 @@ state s_EEV
 
 	function BeginState()
 	{
-		//log("EEV Begin eEEVFrom:"$GetEnum(enum'eEEVFromState',eEEVFrom));
+		//log("EEV Begin eEEVFrom:" $ GetEnum(enum'eEEVFromState', eEEVFrom));
 		mouseWheelFactorModifiable = false;
 		bHideSam = true;
 		m_useTarget = true;
@@ -7490,7 +7490,7 @@ state s_EEV
 	}
 	function EndState()
 	{
-		//log("EEV End eEEVFrom:"$GetEnum(enum'eEEVFromState',eEEVFrom));
+		//log("EEV End eEEVFrom:" $ GetEnum(enum'eEEVFromState', eEEVFrom));
 		mouseWheelFactorModifiable = true;
 		bHideSam = false;
 		m_useTarget = false;
@@ -7535,7 +7535,7 @@ state s_EEV
 		if (EEV.eCurrentAction > eEEVActions_Scan)
 			return;
 
-		//log("EEV ProcessZoomToggle OUT eEEVFrom:"$GetEnum(enum'eEEVFromState',eEEVFrom));
+		//log("EEV ProcessZoomToggle OUT eEEVFrom:" $ GetEnum(enum'eEEVFromState', eEEVFrom));
 		EPawn.PlaySound(Sound'SCX_FisherGadget.Play_Sfx_EEV_ZoomOut', SLOT_Interface);
 		ReturnFromInteraction();
 	}
@@ -7563,7 +7563,7 @@ state s_EEV
 
 	function QuitComputer()
 	{
-		//log("EEV QuitComputer eEEVFrom:"$GetEnum(enum'eEEVFromState',eEEVFrom));
+		//log("EEV QuitComputer eEEVFrom:" $ GetEnum(enum'eEEVFromState', eEEVFrom));
 		NotifyMenu(eMenuEvent_Computer, 0);
 		if (Interaction != None)
 			Interaction.PostInteract(self);
@@ -7598,7 +7598,7 @@ state s_EEV
 		Super.PlayerTick(deltaTime);
 
 		// Block input when EEVin' something
-		//if( EEV == None || EEV.eCurrentAction <= eEEVActions_Scan )
+		//if (EEV == None || EEV.eCurrentAction <= eEEVActions_Scan)
 		//	Super.PlayerTick(deltaTime);
 		//else
 		//	KillPawnSpeed();
@@ -8112,7 +8112,7 @@ state s_PlayerJumping
 	function NotifyReloading()
 	{
 		//don't do the reload anim here but put ammo in the gun
-//		log("abort NotifyReloading state, reload anyway without anim"$GetStateName());
+//		log("abort NotifyReloading state, reload anyway without anim" $ GetStateName());
 		if (ActiveGun != None)
 			ActiveGun.ForceReload();
 	}
@@ -8616,7 +8616,7 @@ state s_Conversation extends s_InteractWithObject
 			ePawn.RotateTowardsRotator(Rotator(m_LookInterestObject.Location - ePawn.Location));
 	}
 
-	function Trigger(actor Other, pawn EventInstigator , optional Name EventID)
+	function Trigger(actor Other, pawn EventInstigator, optional Name EventID)
 	{
 		switch (EventID)
 		{
@@ -8964,7 +8964,7 @@ state s_Computer extends s_InteractWithObject
 	function ProcessHeadSet(float i)
 	{
 		// Switch available only in transition
-		//if( !bInTransition )
+		//if (!bInTransition)
 		//	return;
 		Global.ProcessHeadSet(i);
 	}
@@ -10304,7 +10304,7 @@ Begin:
 	else
 		ePawn.PlayAnimOnly('minecralbg0', , 0.1);
 	FinishAnim();
-	//ePawn.HandItem.GotoState('s_PawnPlacement','QuickCheck');
+	//ePawn.HandItem.GotoState('s_PawnPlacement', 'QuickCheck');
 	ePawn.HandItem.GotoState('s_PawnPlacement', 'PlaceOnWall');
 
 	// Loop
@@ -10313,7 +10313,7 @@ Begin:
 	else
 		ePawn.PlayAnimOnly('minecralnt0');
 	FinishAnim();
-	//ePawn.HandItem.GotoState('s_PawnPlacement','PlaceOnWall');
+	//ePawn.HandItem.GotoState('s_PawnPlacement', 'PlaceOnWall');
 
 	// End
 	if (!ePawn.bIsCrouched)
@@ -11443,7 +11443,7 @@ state s_ShortRangeAttack extends s_BreakObject
 		bGenericAttack = false;
 
 		// too much height difference so play simple anim
-//		log ("diff="$Abs((ePawn.Location.Z - ePawn.CollisionHeight) - (m_AttackTarget.Location.Z - m_AttackTarget.CollisionHeight)));
+//		log("diff=" $ Abs((ePawn.Location.Z - ePawn.CollisionHeight) - (m_AttackTarget.Location.Z - m_AttackTarget.CollisionHeight)));
 		if (!canTargetPlayAnim || (Abs((ePawn.Location.Z - ePawn.CollisionHeight) - (m_AttackTarget.Location.Z - m_AttackTarget.CollisionHeight)) > 17.0))
 		{
 			bGenericAttack = true;
@@ -12336,12 +12336,12 @@ state s_RappellingSniping extends s_PlayerSniping
 		ePawn.AimAt(AAFULL, Vector(Rotation), Vector(ePawn.Rotation), -90, 90, -90, 90);
 
 		// PB: Move in ProcessPlayerSniping
-		/*if( bPressedJump &&			// Go into sniper mode
+		/*if (bPressedJump &&			// Go into sniper mode
 		!bInGunTransition &&	// No drawing or sheating gun
 		JumpLabelPrivate == '' )// Scope wasn't just pushed
 		{
 		bInTransition = true;
-		GotoState(,'BackToFirstPerson');
+		GotoState(, 'BackToFirstPerson');
 		}*/
 	}
 
@@ -13139,7 +13139,7 @@ OutBottom:
 	bInTransition = false;
 	ePawn.ForceWaitingPose(PHYS_Walking, true, -1, -1, -1);
 	GoToState('s_PlayerWalking');
-	//	GoToState('s_Turn180','ForceTurn180');
+	//	GoToState('s_Turn180', 'ForceTurn180');
 
 FromGround:
 	bInTransition = true;
@@ -13595,7 +13595,7 @@ state s_Ledge
 		m_GECanGoLeft = (LType & 1) != 0;
 		m_GECanGoRight = (LType & 2) != 0;
 
-		//ScreenLog(m_GECanGoLeft@m_GECanGoRight@LType@pushingSide);
+		//ScreenLog(m_GECanGoLeft @ m_GECanGoRight @ LType @ pushingSide);
 
 		if (!m_GECanGoLeft  && !m_GECanGoRight)
 			GoToState('s_PlayerJumping');
@@ -14035,7 +14035,7 @@ state s_HandOverHand
 		{
 			GoToState('s_GrabbingPipe', 'FromHOH');
 		}
-		// else if(aForward > eGame.m_forwardGentle) // for absolute controls
+		// else if (aForward > eGame.m_forwardGentle) // for absolute controls
 		else if (IsPushingTowardFront(0.2)) // for camera relative controls
 		{
 			if (!ePawn.FastPointCheck(ePawn.Location + (Vector(ePawn.Rotation) * 2.0), ePawn.GetExtent(), ETT_AsPlayer, true))
@@ -14739,7 +14739,7 @@ state s_HOHTargeting extends s_FirstPersonTargeting
 	{
 		m_useTarget = false;
 		// If gun is still in hands, remove view
-		/*if( EMainHUD(myHud).hud_master == ActiveGun )
+		/*if (EMainHUD(myHud).hud_master == ActiveGun)
 		{
 		RestoreView(ePlayerView_Targeting);
 		}*/
@@ -15510,7 +15510,7 @@ OutBottom:
 	//	SetupOutHalfTurn();
 	//	MoveToDestination(100.0, true);
 	m_SMInTrans = false;
-	//	GoToState('s_Turn180','ForceTurn180');
+	//	GoToState('s_Turn180', 'ForceTurn180');
 	ePawn.ForceWaitingPose(PHYS_None, true, -1, -1, -1);
 	ResetClimbFlags();
 	GoToState('s_PlayerWalking');
@@ -16064,7 +16064,7 @@ OutBottom:
 	//	MoveToDestination(100.0, true);
 	bInTransition = false;
 	m_SMInTrans = false;
-	//	GoToState('s_Turn180','ForceTurn180');
+	//	GoToState('s_Turn180', 'ForceTurn180');
 	ePawn.ForceWaitingPose(PHYS_Walking, false, -1, 0.15, -1);
 //	epawn.ResetToIdlePose(/*0.41f*/, 0.15f);
 	GoToState('s_PlayerWalking');
@@ -17250,9 +17250,9 @@ begin:
 	//only reattach knife
 	if (bStripped == false)
 	{
-	//	if (MainGun!=None)
+	//	if (MainGun != None)
 	//		AttachObject(MainGun, MainGun.AttachAwayTag, -1, 0);
-	//	if (HandGun!=None)
+	//	if (HandGun != None)
 	//		AttachObject(HandGun, HandGun.AttachAwayTag, -1, 0);
 		if (Knife != None)
 			AttachObject(Knife, 'tagKnifeAway', -1, 0);

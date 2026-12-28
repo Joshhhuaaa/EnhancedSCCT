@@ -564,7 +564,7 @@ function NotifyWeapon1()
 
 function NotifyWeapon()
 {
-	//log(ePawn.Tag$"("$ePawn$") EAIController NotifyWeapon ePawn.HandItem="@ePawn.HandItem@" ePawn.CurrentWeapon="@ePawn.CurrentWeapon);
+	//log(ePawn.Tag $ "(" $ ePawn $ ") EAIController NotifyWeapon ePawn.HandItem=" @ ePawn.HandItem @ " ePawn.CurrentWeapon=" @ ePawn.CurrentWeapon);
 	//In case gun is not in hand
 	if (ePawn.HandItem != ePawn.CurrentWeapon)
 		ePawn.AttachWeaponToHand(false);
@@ -650,7 +650,7 @@ event SetHandIK(bool in_activate, optional float in_fade)
 
 	if (epawn.mUse2DIK)
 	{
-//		log("sethandik"$in_activate$" "$epawn.LeftArmChainIKID$" "$epawn.RightArmChainIKID);
+//		log("sethandik" $ in_activate $ " " $ epawn.LeftArmChainIKID $ " " $ epawn.RightArmChainIKID);
 		//will be set automatically when false (by the alpha)
 		if (in_activate)
 			epawn.mbHandIKActive = true;
@@ -674,7 +674,7 @@ function Possess(Pawn aPawn)
 	Super.Possess(aPawn);
 
 	EPawn			= EPawn(aPawn);
-	//AIEvent			= Spawn( class'EAIEvent' , Level );
+	//AIEvent			= Spawn(class'EAIEvent', Level);
 	AIManager		= EchelonLevelInfo(Level).LevelAIManager;
 	eGame			= EchelonGameInfo(Level.Game);
 
@@ -748,7 +748,7 @@ function Name	   GetNPCCurrentGoalID()
 function NotifyKilledPlayer(EPawn Player)
 {
 }
-//event AnimEnd( int Channel ){}
+//event AnimEnd(int Channel){}
 function NotifyOutOfAmmo()
 {
 }
@@ -759,7 +759,7 @@ function NotifyOutOfAmmo()
 event InitPatrolNetwork(Name PatrolPointTag)
 {
 }
-function Trigger(Actor other, Pawn EventInstigator , optional Name EventID)
+function Trigger(Actor other, Pawn EventInstigator, optional Name EventID)
 {
 }
 event GotoStateSafe(name State)
@@ -1342,7 +1342,7 @@ state s_Bed
 		if (Pattern != None)
 			Pattern.CheckForDrawGun();
 
-		//log(ePawn@"########### s_Bed EndState FurnitureStep"@FurnitureStep);
+		//log(ePawn @ "########### s_Bed EndState FurnitureStep" @ FurnitureStep);
 	}
 
 	function MoveToDestinationFailed()
@@ -1397,7 +1397,7 @@ GoIntoBed:
 	GoToState(, 'Finish');
 
 GoOutofBed:
-	//log(ePawn@"########### 111 FurnitureStep"@FurnitureStep);
+	//log(ePawn @ "########### 111 FurnitureStep" @ FurnitureStep);
 	SetSleeping(false);
 	ePawn.AElectrocution = ePawn.AElectrocutionStand;
 	if (FurnitureSide == FS_Right)
@@ -1416,7 +1416,7 @@ GoOutofBed:
 	}
 	ePawn.SetPhysics(PHYS_RootMotion);
 	FinishAnim();
-	//log(ePawn@"########### 222 FurnitureStep"@FurnitureStep);
+	//log(ePawn @ "########### 222 FurnitureStep" @ FurnitureStep);
 	GoToState('s_Default');
 
 Finish:
@@ -1565,7 +1565,7 @@ CheckUp:
 		GoToState(, 'GoUp');
 
 GrabFromTop:
-	//log(ePawn@"###### GrabFromTop");
+	//log(ePawn @ "###### GrabFromTop");
 	bDirectionDown = true;
 	bShouldGoDown = true;
 	ePawn.SetPhysics(PHYS_Linear);
@@ -1595,7 +1595,7 @@ GrabFromTop:
 		GoToState(, 'CheckUp');
 
 CheckDown:
-	//log(ePawn@"###### CheckDown");
+	//log(ePawn @ "###### CheckDown");
 	TestLadderOutLocation();
 	if (!ePawn.FastPointCheck(ePawn.Location + vect(0, 0, -10.0), ePawn.GetExtent(), ETT_AsPlayer, true))
 	{
@@ -1610,7 +1610,7 @@ CheckDown:
 	}
 
 GoUp:
-	//log(ePawn@"###### GoUp");
+	//log(ePawn @ "###### GoUp");
 	TestLadderOutLocation();
 	bDirectionDown = false;
 	if (bGoFast)
@@ -1634,7 +1634,7 @@ GoUp:
 		GoToState(, 'GoUp');
 
 GoDown:
-	//log(ePawn@"###### GoDown");
+	//log(ePawn @ "###### GoDown");
 	bDirectionDown = true;
 	ePawn.Acceleration.Z = eGame.m_NLDownwardSpeed;
 	ePawn.PlayNarrowLadderDown(1.0);
@@ -1651,7 +1651,7 @@ GoDown:
 		GoToState(, 'GoUp');
 
 GoDownSlide:
-	//log(ePawn@"###### GoDownSlide");
+	//log(ePawn @ "###### GoDownSlide");
 	TestLadderOutLocation();
 	bDirectionDown = true;
 	if (ePawn.m_currentHand == CHRIGHT)
@@ -1669,7 +1669,7 @@ GoDownSlide:
 	Stop;
 
 OutBottomSlide:
-	//log(ePawn@"###### OutBottomSlide");
+	//log(ePawn @ "###### OutBottomSlide");
 	bSlidingDown = false;
 	bOnLadder = false;
 	if (ePawn.CurrentWeapon != None)
@@ -1736,7 +1736,7 @@ OutTop:
 	}
 
 OutBottom:
-	//log(ePawn@"###### OutBottom");
+	//log(ePawn @ "###### OutBottom");
 	bOnLadder = false;
 	ePawn.PlayNarrowLadderOutBottom();
 	ePawn.SetPhysics(PHYS_None);
@@ -1745,7 +1745,7 @@ OutBottom:
 	GoToState(, 'OutEnd');
 
 OutEnd:
-	//log(ePawn@"###### OutEnd");
+	//log(ePawn @ "###### OutEnd");
 	if (ePawn.WeaponHandedness == 2 && ePawn.CurrentWeapon != None)
 	{
 		ePawn.AttachToBone(ePawn.CurrentWeapon, '', 0, 0);
@@ -1838,7 +1838,7 @@ state s_OpenDoor
 			Pattern.GoToState('s_Door', 'DoorIsBlocked');
 		}
 
-		//if(AIManager != None && AIManager.BarkManager != None && Pattern != None)
+		//if (AIManager != None && AIManager.BarkManager != None && Pattern != None)
 		//{
 		//	Pattern.SetStress();
 		//	AIManager.BarkManager.SendBarkRequest(EPawn, AI_DOOR_BLOCKED);
@@ -1871,7 +1871,7 @@ state s_OpenDoor
 			bDoorOpen = true;
 			if (baseDoor.eStatus == DST_Closed)
 			{
-				//log("### baseDoor.Instigator ###"@Instigator);
+				//log("### baseDoor.Instigator ###" @ Instigator);
 				Interaction.Interact(self);
 			}
 			else
@@ -1909,7 +1909,7 @@ state s_OpenDoor
 
 	function DoorStop()
 	{
-		//log(self$" function DoorStop() called");
+		//log(self $ " function DoorStop() called");
 		//ResetVariables();
 		bDoorMode = false;
 
@@ -1924,7 +1924,7 @@ state s_OpenDoor
 
 	function OpenDoor()
 	{
-		//log(self$" function OpenDoor() called");
+		//log(self $ " function OpenDoor() called");
 		GotoState(, 'UnLocked');
 	}
 
@@ -1971,9 +1971,9 @@ UnLocked:
 		ePawn.PlayAnimOnly(ePawn.ADoorOpenRt);
 
 	ePawn.SetPhysics(PHYS_RootMotion);
-	//log(self$" s_OpenDoor UnLocked FinishAnim---");
+	//log(self $ " s_OpenDoor UnLocked FinishAnim---");
 	FinishAnim();
-	//log(self$" s_OpenDoor UnLocked FinishAnim+++");
+	//log(self $ " s_OpenDoor UnLocked FinishAnim+++");
 
 	if (ePawn.CurrentWeapon != None)
 		ePawn.AttachToBone(ePawn.HandItem, ePawn.WeaponBone);
@@ -1999,9 +1999,9 @@ Cautious:
 		ePawn.PlayAnimOnly(ePawn.ADoorOpenCautiousR);
 
 	ePawn.SetPhysics(PHYS_RootMotion);
-	//log(self$" FinishAnim---");
+	//log(self $ " FinishAnim---");
 	FinishAnim();
-	//log(self$" FinishAnim+++");
+	//log(self $ " FinishAnim+++");
 
 	if (ePawn.CurrentWeapon != None)
 		ePawn.AttachToBone(ePawn.HandItem, ePawn.WeaponBone);
@@ -2050,9 +2050,9 @@ SlideOpen:
 	}
 
 	ePawn.SetPhysics(EPawn.BasicPhysics);
-	//log(self$" FinishAnim---");
+	//log(self $ " FinishAnim---");
 	FinishAnim();
-	//log(self$" FinishAnim+++");
+	//log(self $ " FinishAnim+++");
 
 	if (LastMoveFlag == MOVE_CombatFastJog || LastMoveFlag == MOVE_StandJog)
 	{
@@ -2121,23 +2121,23 @@ DoorSideOpen:
 	GoToState(, 'GetOut');
 
 BashUnLocked:
-	//log(ePawn$" BashUnLocked");
+	//log(ePawn $ " BashUnLocked");
 	ResetVariables();
 	ePawn.Velocity = vect(0, 0, 0);
 	ePawn.Acceleration = vect(0, 0, 0);
 	ePawn.SetPhysics(PHYS_Linear);
 	MoveToDestination(eGame.m_minInterpolSpeed);
 	ePawn.PlayAnimOnly(ePawn.AWait);
-	//Pattern.GoToState('s_Door','BashWarning');
+	//Pattern.GoToState('s_Door', 'BashWarning');
 	Stop;
 
 BashUnLockedContinue:
 	//MoveToDestination(eGame.m_minInterpolSpeed);
 	ePawn.PlayAnimOnly(ePawn.ADoorOpenKick);
 	ePawn.SetPhysics(PHYS_RootMotion);
-	//log(self$" FinishAnim---");
+	//log(self $ " FinishAnim---");
 	FinishAnim();
-	//log(self$" FinishAnim+++");
+	//log(self $ " FinishAnim+++");
 
 
 	ePawn.PlayAnimOnly(ePawn.AWaitGU);
@@ -2170,7 +2170,7 @@ Blocked:
 	Stop;
 
 UnLocked_Block:
-	//log(self$" UnLocked_Block");
+	//log(self $ " UnLocked_Block");
 	//Make sure handle goes back up
 	HandleUp();
 	//Play anim in reverse mode
@@ -2192,7 +2192,7 @@ UnLocked_Block:
 	GoToState(, 'BlockedEnd');
 
 Cautious_Block:
-	//log(self$" Cautious_Block");
+	//log(self $ " Cautious_Block");
 	//Make sure handle goes back up
 	HandleUp();
 	//Play anim in reverse mode
@@ -2213,7 +2213,7 @@ Cautious_Block:
 	GoToState(, 'BlockedEnd');
 
 DoorSide_Block:
-	//log(self$" DoorSide_Block");
+	//log(self $ " DoorSide_Block");
 	//Make sure handle goes back up
 	HandleUp();
 	//Play anim in reverse mode
@@ -2233,7 +2233,7 @@ DoorSide_Block:
 	GoToState(, 'BlockedEnd');
 
 BlockedEnd:
-	//log(self$" BlockedEnd");
+	//log(self $ " BlockedEnd");
 	bFocusWithGun = false;
 	bSwitchFocus = false;
 	ePawn.PlayAnimOnly(EPawn.AWait, , 0.3f);
@@ -2280,7 +2280,7 @@ state s_DoorOpener
 				bShouldCloseDoor = false;
 				DoorToBeClosed = None;
 			}
-			//baseDoor=None;
+			//baseDoor = None;
 		}
 
 		if (Pattern != None)
@@ -2294,7 +2294,7 @@ state s_DoorOpener
 
 	function DoorStop()
 	{
-		//log(self$" function DoorStop() called");
+		//log(self $ " function DoorStop() called");
 		//ResetVariables();
 		bDoorMode = false;
 
@@ -2424,7 +2424,7 @@ function damageAttitudeTo(pawn Other, float Damage, EDamageType DamageType, opti
 {
 	local int i;
 
-	//log("***************************************** damageAttitudeTo: "$Other$" Enemy: "$Enemy);
+	//log("***************************************** damageAttitudeTo: " $ Other $ " Enemy: " $ Enemy);
 
 	if (DamageType == DM_None && Other != None)
 	{
@@ -2611,7 +2611,7 @@ state s_Stunned
 		ePawn.CurrentYawDiff = 0;
 		bNotResponsive = true;
 		EnemyInfo[iEnemy].bEnemySeen = false;
-		//UpdateEnemyLocation(EPawn.KillerActor,false,true); //Moved to EPawn ResolveDamageType function to not update enemy location when gassed by a stickycam
+		//UpdateEnemyLocation(EPawn.KillerActor, false, true); //Moved to EPawn ResolveDamageType function to not update enemy location when gassed by a stickycam
 		GoalList.Reset();
 
 		//Flashlight
@@ -2690,7 +2690,7 @@ begin:
 	ePawn.AttachWeaponToHand(true);
 
 	AIManager.SubscribeToChangedActorManager(ePawn);
-	Level.NavObstacles[ Level.NavObstacles.Length ] = ePawn;
+	Level.NavObstacles[Level.NavObstacles.Length] = ePawn;
 	AIManager.RemoveFromAllUsersAcknowledgeList(ePawn);
 
 	if (ePawn.Interaction != None)

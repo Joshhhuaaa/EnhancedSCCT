@@ -32,9 +32,9 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "ChuAlreadyDead =" @ ChuAlreadyDead $ "LINE_BREAK" ;
-    strOutput = strOutput @ "ChuSeeYou =" @ ChuSeeYou $ "LINE_BREAK" ;
-    strOutput = strOutput @ "DeadChu =" @ DeadChu $ "LINE_BREAK" ;
+    strOutput = strOutput @ "ChuAlreadyDead =" @ ChuAlreadyDead $ "LINE_BREAK";
+    strOutput = strOutput @ "ChuSeeYou =" @ ChuSeeYou $ "LINE_BREAK";
+    strOutput = strOutput @ "DeadChu =" @ DeadChu $ "LINE_BREAK";
 
     return strOutput;
 }

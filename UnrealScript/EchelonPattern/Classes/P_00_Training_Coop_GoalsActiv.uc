@@ -31,11 +31,11 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "detect_cam =" @ detect_cam $ "LINE_BREAK" ;
-    strOutput = strOutput @ "InvertedHack_Done =" @ InvertedHack_Done $ "LINE_BREAK" ;
-    strOutput = strOutput @ "RetinalHack_Done =" @ RetinalHack_Done $ "LINE_BREAK" ;
-    strOutput = strOutput @ "TomoeNageLaser_Done =" @ TomoeNageLaser_Done $ "LINE_BREAK" ;
-    strOutput = strOutput @ "WallPanelDone =" @ WallPanelDone $ "LINE_BREAK" ;
+    strOutput = strOutput @ "detect_cam =" @ detect_cam $ "LINE_BREAK";
+    strOutput = strOutput @ "InvertedHack_Done =" @ InvertedHack_Done $ "LINE_BREAK";
+    strOutput = strOutput @ "RetinalHack_Done =" @ RetinalHack_Done $ "LINE_BREAK";
+    strOutput = strOutput @ "TomoeNageLaser_Done =" @ TomoeNageLaser_Done $ "LINE_BREAK";
+    strOutput = strOutput @ "WallPanelDone =" @ WallPanelDone $ "LINE_BREAK";
 
     return strOutput;
 }

@@ -38,7 +38,7 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "SKalley_on =" @ SKalley_on $ "LINE_BREAK" ;
+    strOutput = strOutput @ "SKalley_on =" @ SKalley_on $ "LINE_BREAK";
 
     return strOutput;
 }

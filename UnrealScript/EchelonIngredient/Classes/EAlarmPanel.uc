@@ -8,13 +8,13 @@ function PostBeginPlay()
 {
 /*
 	Handle				= spawn(class'EGameplayObject', self);
-	if( Handle == None )
-		log("Problem with EAlarmPanel"@self@"spawning handle");
+	if (Handle == None)
+		log("Problem with EAlarmPanel" @ self @ "spawning handle");
 	Handle.SetStaticMesh(StaticMesh'EMeshIngredient.Object.AlarmHandle');
 
 	Glass				= spawn(class'EGameplayObject', self);
-	if( Glass == None )
-		log("Problem with EAlarmPanel"@self@"spawning glass");
+	if (Glass == None)
+		log("Problem with EAlarmPanel" @ self @ "spawning glass");
 	Glass.SetStaticMesh(StaticMesh'EMeshIngredient.Object.AlarmGlass');
 */
 	Super.postBeginPlay();

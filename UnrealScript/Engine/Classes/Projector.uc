@@ -76,7 +76,7 @@ event PostBeginPlay()
 
 event Touch(Actor Other)
 {
-	//if( Other.bAcceptsProjectors && (ProjectTag=='' || Other.Tag==ProjectTag) )
+	//if (Other.bAcceptsProjectors && (ProjectTag == '' || Other.Tag == ProjectTag))
 	AttachActor(Other);
 }
 event Untouch(Actor Other)

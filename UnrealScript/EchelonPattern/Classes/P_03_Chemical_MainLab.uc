@@ -27,7 +27,7 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "SendGuardToSleep =" @ SendGuardToSleep $ "LINE_BREAK" ;
+    strOutput = strOutput @ "SendGuardToSleep =" @ SendGuardToSleep $ "LINE_BREAK";
 
     return strOutput;
 }

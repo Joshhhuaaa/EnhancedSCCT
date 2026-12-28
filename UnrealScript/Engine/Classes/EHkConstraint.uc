@@ -97,7 +97,7 @@ native(2030) final function UpdateConstraintDetails();
 function Trigger(actor Other, pawn EventInstigator, optional Name EventID)
 {
 	log("Constraint trigger" @ Other @ EventID);
-	//if( EventID == 'Break' )
+	//if (EventID == 'Break')
 	Destroy();
 }
 

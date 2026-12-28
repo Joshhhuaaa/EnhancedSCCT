@@ -30,8 +30,8 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "interro_PrimaryObjective_done =" @ interro_PrimaryObjective_done $ "LINE_BREAK" ;
-    strOutput = strOutput @ "interro_SecondaryObjective_done =" @ interro_SecondaryObjective_done $ "LINE_BREAK" ;
+    strOutput = strOutput @ "interro_PrimaryObjective_done =" @ interro_PrimaryObjective_done $ "LINE_BREAK";
+    strOutput = strOutput @ "interro_SecondaryObjective_done =" @ interro_SecondaryObjective_done $ "LINE_BREAK";
 
     return strOutput;
 }

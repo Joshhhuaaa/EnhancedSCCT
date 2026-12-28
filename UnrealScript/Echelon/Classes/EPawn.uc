@@ -1256,7 +1256,7 @@ native(1531) final function PlayAnimOnly(name Sequence, optional float Rate, opt
 native(1533) final function LoopAnimOnly(name Sequence, optional float Rate, optional float TweenTime, optional bool bBackward, optional bool bContinueAtFrame, optional bool bSkipTweenTarget);
 native(1538) final function BlendAnimOverCurrent(name Sequence, optional float BlendStrength, optional name BoneName, optional float Rate, optional float TweenTime, optional int Channel, optional bool bBackward, optional float BlendTime, optional bool in_loop, optional float in_pauseatframe);
 native(1542) final function PlayBlend(SAnimBlend anims, Rotator lookDir, vector moveDir, float minForwardRatio, float tweenTime, optional bool noloop);
-native(1543) final function PlayMove(SAnimBlend anims, Rotator lookDir, vector moveDir, float tweenTime, optional bool FBNeg , optional bool LRNeg, optional bool FFNeg);
+native(1543) final function PlayMove(SAnimBlend anims, Rotator lookDir, vector moveDir, float tweenTime, optional bool FBNeg, optional bool LRNeg, optional bool FFNeg);
 native(1544) final function PlayWait(float turnSpeed, optional float waitTween, optional bool in_snapanims);
 native(1547) final function SetFacial(optional name FacialName);
 native(1548) final function bool IsAnimPastFrame(INT in_channel, FLOAT in_frame);
@@ -1360,7 +1360,7 @@ event SpecialTick(float DeltaTime)
 	ResidualAmbientDamage += CumulativeDamage * DeltaTime;
 	DamageThisTick = ResidualAmbientDamage;
 
-	//Log(self$" SpecialTick ambientDam["$AmbientDamagePerSeconds$"] AmbientFire["$AmbientDamageFromFire$"] ResidualAmbientDamage["$ResidualAmbientDamage$"] DamageThisTick["$DamageThisTick$"]");
+	//Log(self $ " SpecialTick ambientDam[" $ AmbientDamagePerSeconds $ "] AmbientFire[" $ AmbientDamageFromFire $ "] ResidualAmbientDamage[" $ ResidualAmbientDamage $ "] DamageThisTick[" $ DamageThisTick $ "]");
 
 	if (DamageThisTick > 0)
 	{
@@ -1452,7 +1452,7 @@ function plog(coerce string S)
 	log(Name $ " - " $ Controller.Name $ " -- STATE:  " $ GetStateName() $ " -- " $ S, , LAICONTROLLER);
 }
 
-function Trigger(actor Other, pawn EventInstigator , optional Name EventID)
+function Trigger(actor Other, pawn EventInstigator, optional Name EventID)
 {
 	Super.Trigger(Other, EventInstigator, EventID);
 }
@@ -1589,9 +1589,9 @@ event SetVolumeZone(bool bEntering, EVolume Volume)
 	{
 		/*
 		// Cold
-		if( Volume.bColdZone && Health > 0 )
+		if (Volume.bColdZone && Health > 0)
 		{
-			if( BreathEmitter == None )
+			if (BreathEmitter == None)
 			{
 				BreathEmitter = spawn(class'ESmokeBreath', self);
 				AttachToBone(BreathEmitter, 'tagMouth', -1, 0);
@@ -1603,20 +1603,20 @@ event SetVolumeZone(bool bEntering, EVolume Volume)
 		}
 
 		// Water
-		if( Volume.bLiquid )
+		if (Volume.bLiquid)
 		{
 			// If liquid zone .. kill fire emitter
 			AttenuateEffect(1);
 
 			// When entering ocean
-			if( Volume.bDyingZone )
+			if (Volume.bDyingZone)
 			{
 				StopAllVoicesActor(true);
-				Spawn(class'EWaterSplash', self,,Location+CollisionHeight*Vect(0,0,1));
+				Spawn(class'EWaterSplash', self, , Location + CollisionHeight * Vect(0, 0, 1));
 			}
 
-			if ( IsPlaying(Sound'FisherVoice.Play_SamFallDeath') )
-				StopSound( Sound'FisherVoice.Play_SamFallDeath' );
+			if (IsPlaying(Sound'FisherVoice.Play_SamFallDeath'))
+				StopSound(Sound'FisherVoice.Play_SamFallDeath');
 		}*/
 	}
 	// Exiting volumeh
@@ -1635,7 +1635,7 @@ event SetVolumeZone(bool bEntering, EVolume Volume)
 
 function SpawnDust(name Bone)
 {
-	//spawn(class'ELedgeDust', self,,GetBoneCoords(Bone).Origin + (Vect(4,0,4)>>Rotation));
+	//spawn(class'ELedgeDust', self, , GetBoneCoords(Bone).Origin + (Vect(4, 0, 4) >> Rotation));
 }
 
 //---------------------------------------[Frederic Blais - 25 Apr 2001]-----
@@ -2998,7 +2998,7 @@ function SetWeaponLethalness()
 //
 //------------------------------------------------------------------------
 
-event MoveFlags UpdateMoveFlagState(MoveFlags NewMoveFlags , optional bool _bForceAware)
+event MoveFlags UpdateMoveFlagState(MoveFlags NewMoveFlags, optional bool _bForceAware)
 {
 	return NewMoveFlags;
 }
@@ -3065,7 +3065,7 @@ function int PlayFenceBlend(float rate, float deltaTime)
 		//	  ((GetAnimName(BASEMOVEMENTCHANNEL) == ABlendFence.m_forward) &&
 		//	   (IsAnimBackward(BASEMOVEMENTCHANNEL)))))
 		//{
-		//	log("willtween1 "$IsTweening(BASEMOVEMENTCHANNEL)$" "$GetAnimName(BASEMOVEMENTCHANNEL)$" "$ABlendFence.m_forward$" "$IsAnimBackward(BASEMOVEMENTCHANNEL));
+		//	log("willtween1 " $ IsTweening(BASEMOVEMENTCHANNEL) $ " " $ GetAnimName(BASEMOVEMENTCHANNEL) $ " " $ ABlendFence.m_forward $ " " $ IsAnimBackward(BASEMOVEMENTCHANNEL));
 		//	l_willtween = true;
 		//}
 		LoopAnim(ABlendFence.m_forward, rate, 0.1);
@@ -3076,9 +3076,9 @@ function int PlayFenceBlend(float rate, float deltaTime)
 		//if (IsTweening(BASEMOVEMENTCHANNEL) ||
 		//	((GetAnimName(BASEMOVEMENTCHANNEL) != ABlendFence.m_forward) ||
 		//	 ((GetAnimName(BASEMOVEMENTCHANNEL) == ABlendFence.m_forward) &&
-		//	  (IsAnimBackward(BASEMOVEMENTCHANNEL)==false))))
+		//	  (IsAnimBackward(BASEMOVEMENTCHANNEL) == false))))
 		//{
-		//	log("willtween2 "$IsTweening(BASEMOVEMENTCHANNEL)$" "$GetAnimName(BASEMOVEMENTCHANNEL)$" "$ABlendFence.m_forward$" "$IsAnimBackward(BASEMOVEMENTCHANNEL));
+		//	log("willtween2 " $ IsTweening(BASEMOVEMENTCHANNEL) $ " " $ GetAnimName(BASEMOVEMENTCHANNEL) $ " " $ ABlendFence.m_forward $ " " $ IsAnimBackward(BASEMOVEMENTCHANNEL));
 		//	l_willtween = true;
 		//}
 		LoopAnim(ABlendFence.m_forward, rate, 0.1, , true);
@@ -3101,11 +3101,11 @@ function int PlayFenceBlend(float rate, float deltaTime)
 			//		(blendalpha <0.0001f))))
 			//{
 			//	//wait for tweening to be done on other channel
-			//	log("tween1 "$l_willtween$" "$GetAnimName(BLENDMOVEMENTCHANNEL)$" "$ABlendFence.m_forwardRight$" "$IsAnimBackward(BLENDMOVEMENTCHANNEL)$" "$blendalpha);
+			//	log("tween1 " $ l_willtween $ " " $ GetAnimName(BLENDMOVEMENTCHANNEL) $ " " $ ABlendFence.m_forwardRight $ " " $ IsAnimBackward(BLENDMOVEMENTCHANNEL) $ " " $ blendalpha);
 			//}
 			//else
 			//{
-			//	log("notween1 "$l_willtween$" "$GetAnimName(BLENDMOVEMENTCHANNEL)$" "$ABlendFence.m_forwardRight$" "$IsAnimBackward(BLENDMOVEMENTCHANNEL)$" "$blendalpha);
+			//	log("notween1 " $ l_willtween $ " " $ GetAnimName(BLENDMOVEMENTCHANNEL) $ " " $ ABlendFence.m_forwardRight $ " " $ IsAnimBackward(BLENDMOVEMENTCHANNEL) $ " " $ blendalpha);
 			SynchAnim(ABlendFence.m_forwardRight, BLENDMOVEMENTCHANNEL, true, 0.1, fRatio);
 			if (l_dir <= 1)
 				l_dir = 8;
@@ -3117,15 +3117,15 @@ function int PlayFenceBlend(float rate, float deltaTime)
 			//if (l_willtween &&
 			//	 ((GetAnimName(BLENDMOVEMENTCHANNEL) != ABlendFence.m_forwardRight) ||
 			//	  ((GetAnimName(BLENDMOVEMENTCHANNEL) == ABlendFence.m_forwardRight) &&
-			//	    (IsAnimBackward(BLENDMOVEMENTCHANNEL)==false) ||
+			//	    (IsAnimBackward(BLENDMOVEMENTCHANNEL) == false) ||
 			//	    (blendalpha <0.0001f))))
 			//{
 			//	//wait for tweening to be done on other channel
-			//	log("tween2 "$l_willtween$" "$GetAnimName(BLENDMOVEMENTCHANNEL)$" "$ABlendFence.m_forwardRight$" "$IsAnimBackward(BLENDMOVEMENTCHANNEL)$" "$blendalpha);
+			//	log("tween2 " $ l_willtween $ " " $ GetAnimName(BLENDMOVEMENTCHANNEL) $ " " $ ABlendFence.m_forwardRight $ " " $ IsAnimBackward(BLENDMOVEMENTCHANNEL) $ " " $ blendalpha);
 			//}
 			//else
 			//{
-			//	log("notween2 "$l_willtween$" "$GetAnimName(BLENDMOVEMENTCHANNEL)$" "$ABlendFence.m_forwardRight$" "$IsAnimBackward(BLENDMOVEMENTCHANNEL)$" "$blendalpha);
+			//	log("notween2 " $ l_willtween $ " " $ GetAnimName(BLENDMOVEMENTCHANNEL) $ " " $ ABlendFence.m_forwardRight $ " " $ IsAnimBackward(BLENDMOVEMENTCHANNEL) $ " " $ blendalpha);
 			SynchAnim(ABlendFence.m_forwardRight, BLENDMOVEMENTCHANNEL, true, 0.1, fRatio, , , true);
 			if (l_dir <= 1)
 				l_dir = 4;
@@ -3380,12 +3380,12 @@ event PlayWaitingBlend(vector ForwardDirection, vector FocusDirection, float Yaw
 	if (AWaitIn != '')
 	{
 		// special stop transition anim
-		//AddTransition('s_Waiting', AWaitIn,, 0.45f, 0.3f,,true);
+		//AddTransition('s_Waiting', AWaitIn, , 0.45f, 0.3f, , true);
 	}
 	else
 	{
 		// tweening to wait anims
-		//AddTransition('s_Waiting', AWait,, 0.275f, 0.3f,,true);
+		//AddTransition('s_Waiting', AWait, , 0.275f, 0.3f, , true);
 	}
 
 	if (TransitionQueue.Length > 0)
@@ -3398,7 +3398,7 @@ function PlayMoveTo(Rotator ViewRotation, optional Actor ViewTarget)
 	if (!bIsCrouched)
 		LoopAnimOnly(AWalk, , 0.2);
 //	else
-//		LoopAnim(AWalkCrouch,,0.2);
+//		LoopAnim(AWalkCrouch, , 0.2);
 }
 
 function DoJumping()
@@ -3483,7 +3483,7 @@ function PlayInAir()
 
 	switch (AnimName)
 	{
-		case AJumpStart :
+		case AJumpStart:
 			if (!IsAnimating())
 			{
 				if (AJumpStart == 'jumpStAlUm0')
@@ -3493,8 +3493,8 @@ function PlayInAir()
 			}
 			break;
 
-		case AJumpForwardR :
-		case AJumpForwardL :
+		case AJumpForwardR:
+		case AJumpForwardL:
 			if (IsAnimating())
 				return;
 
@@ -3511,9 +3511,9 @@ function PlayInAir()
 			}
 			break;
 
-		case AFall :
-		case AFallQuiet :
-		case AFallFree :
+		case AFall:
+		case AFallQuiet:
+		case AFallFree:
 			// Play fall to death animation if velocity is exceeding defined value
 			if (Abs(Velocity.Z) >= (eGame.MaxBeforeDeath + 100.0)) // 100.0 is for safety, not to play sound before really dying
 			{
@@ -3534,7 +3534,7 @@ function PlayInAir()
 				LoopAnimOnly(AFallFree, , 0.2);
 				return;
 			}
-		default :
+		default:
 			if (SpecialAnim != '')
 				LoopAnimOnly(SpecialAnim, , 0.2);
 			else
@@ -3614,7 +3614,7 @@ event bool IsReloading()
 
 function ForceWaitingPose(EPhysics inPhysictype, optional bool bForceRelax, optional float in_framepct, optional float in_tween, optional float in_relaxtime)
 {
-//	Log("befpct="$in_framepct$" beffram="$in_tween);
+//	Log("befpct=" $ in_framepct $ " beffram=" $ in_tween);
 
 	if (inPhysictype != PHYS_None)
 		SetPhysics(inPhysictype);
@@ -3633,7 +3633,7 @@ function ForceWaitingPose(EPhysics inPhysictype, optional bool bForceRelax, opti
 	if (in_relaxtime < 0.0f)
 		in_relaxtime = 0.0f;//we want a real 0.0f !
 
-//	Log("pct="$in_framepct$" fram="$in_tween);
+//	Log("pct=" $ in_framepct $ " fram=" $ in_tween);
 
 	if (bForceRelax == false)
 		ResetRelax();
@@ -3955,7 +3955,7 @@ function GetApproxPillFromHit(out int PillTag, eDamageType DType, Vector HitLoca
 	if (PillTag == 0)
 		Log("ERROR in GetApproxBoneFromHit to calculate pill from cylinder");
 
-	//log("GetApproxPillFromHit returned pill"@PillTag);
+	//log("GetApproxPillFromHit returned pill" @ PillTag);
 }
 
 function UnValidateFacial(INT in_facial)
@@ -4108,7 +4108,7 @@ function ApplyFacialDamageEmotion(float in_pctloss, EDamageType DamageType)
 	l_alpha = FClamp(in_pctloss, 0.0f, 0.25f);
 	l_alpha = l_alpha / 0.25f;
 
-	//log("apply damage ["$in_pctloss$"] = "$l_alpha);
+	//log("apply damage [" $ in_pctloss $ "] = " $ l_alpha);
 	if (Emotions != None)
 		Emotions.SetMood(Emotions.EMT_Pain, l_alpha * 255, 0.0f, 0.1f, 1.0f, true);
 }
@@ -4178,7 +4178,7 @@ function TakeDamage(int Damage, Pawn instigatedBy, Vector Hitlocation, vector Hi
 	bAlreadyDead = (Health <= 0);
 	backUpdamageType = DamageType;
 
-	//log("GLOBAL TAKE DAMAGE ["$name$"]: damage["$damage$"] by["$instigatedBy$"] type["$GetEnum(enum'edamagetype',DamageType)$"] pill["$pilltag$"] health["$health$"] ex["$AmbientDamagePerSeconds$"/"$AmbientDamageFromFire$"] ["$GetStateName()$"]");
+	//log("GLOBAL TAKE DAMAGE [" $ name $ "]: damage[" $ damage $ "] by[" $ instigatedBy $ "] type[" $ GetEnum(enum'edamagetype', DamageType) $ "] pill[" $ pilltag $ "] health[" $ health $ "] ex[" $ AmbientDamagePerSeconds $ "/" $ AmbientDamageFromFire $ "] [" $ GetStateName() $ "]");
 
 	// Check to be sure there is a pill .. else, use body pill
 	GetApproxPillFromHit(PillTag, DamageType, HitLocation);
@@ -4196,7 +4196,7 @@ function TakeDamage(int Damage, Pawn instigatedBy, Vector Hitlocation, vector Hi
 	if (instigatedBy != None && instigatedBy.bIsPlayerPawn)
 		Level.AddTotals(GST_damageDone, damage);
 
-	//Log(self@damage@GetEnum(enum'edamagetype',DamageType)@health);
+	//Log(self @ damage @ GetEnum(enum'edamagetype', DamageType) @ health);
 
 	// Spawn flames on burned actor if fire comes from another source
 	ManageEffect(momentum, DamageType);
@@ -4209,7 +4209,7 @@ function TakeDamage(int Damage, Pawn instigatedBy, Vector Hitlocation, vector Hi
 	// play damage animations
 	if (Health > 0)
 	{
-	//	log("Pawn alive...TAKING DAMAGE "$GetStateName()$" "$Controller.GetStateName());
+	//	log("Pawn alive...TAKING DAMAGE " $ GetStateName() $ " " $ Controller.GetStateName());
 		bTran = false;
 
 		if (!Controller.bIsPlayer)
@@ -4275,7 +4275,7 @@ function ResolveDamage(Pawn instigatedBy, out int Damage, out int PillTag, out E
 	bInjured = false;
 	bAvoidHeadShot = false;
 
-	//Log("Hit damage="$Damage$" of type="$GetEnum(enum'edamagetype',DamageType)$" on pill="$PillTag$" health="$health$" w/ modifier="$PillLookupTable[PillTag].DmgMod);
+	//Log("Hit damage=" $ Damage $ " of type=" $ GetEnum(enum'edamagetype', DamageType) $ " on pill=" $ PillTag $ " health=" $ health $ " w/ modifier=" $ PillLookupTable[PillTag].DmgMod);
 	if (DamageType == DM_None && !bIsPlayerPawn)
 	{
 		//Apply body armor protection if necessary
@@ -4347,7 +4347,7 @@ function ResolveDamage(Pawn instigatedBy, out int Damage, out int PillTag, out E
 function ResolveDamageType(Pawn InstigatedBy, int PillTag, vector Momentum, EDamageType DamageType)
 {
 	local int Speed;
-//	Log("Global ResolveDamageType"@PillTag@Momentum@DamageType);
+//	Log("Global ResolveDamageType" @ PillTag @ Momentum @ DamageType);
 
 	if (DamageType == DM_None)
 		return;
@@ -4362,7 +4362,7 @@ function ResolveDamageType(Pawn InstigatedBy, int PillTag, vector Momentum, EDam
 		}
 	}
 
-	//log("Global ResolveDamageType - KillerActor: "$KillerActor);
+	//log("Global ResolveDamageType - KillerActor: " $ KillerActor);
 
 	Speed = VSize(Velocity);
 	switch (DamageType)
@@ -4416,10 +4416,10 @@ function PlayHitE(int PillTag, Vector HitLocation, Vector Momentum)
 	}
 
 
-	//Log("hit on bone"@PillTag);
+	//Log("hit on bone" @ PillTag);
 	Switch (PillTag)
 	{
-		case P_Head :
+		case P_Head:
 			if (bFront)
 			{
 				//log("front head");
@@ -4432,65 +4432,65 @@ function PlayHitE(int PillTag, Vector HitLocation, Vector Momentum)
 			}
 			break;
 
-		case P_LUpperArm :
-		case P_LForeArm :
+		case P_LUpperArm:
+		case P_LForeArm:
 			//log("left arm");
 			AnimName = ADamageArmLeft;
 			break;
 
-		case P_LHand :
+		case P_LHand:
 			AnimName = AHurtHandLeft;
 			break;
 
-		case P_RUpperArm :
-		case P_RForeArm :
+		case P_RUpperArm:
+		case P_RForeArm:
 			//log("right arm");
 			AnimName = ADamageArmRight;
 			break;
 
-		case P_RHand :
+		case P_RHand:
 			AnimName = AHurtHandRight;
 			break;
 
-		case P_LBody :
-		case P_LChest :
+		case P_LBody:
+		case P_LChest:
 			//log("left body");
 			AnimName = ADamageChestLeft;
 			break;
 
-		case P_RBody :
-		case P_RChest :
+		case P_RBody:
+		case P_RChest:
 			//log("right body");
 			AnimName = ADamageChestRight;
 			break;
 
-		case P_LThigh :
-		case P_LCalf :
+		case P_LThigh:
+		case P_LCalf:
 			//log("left leg");
 			AnimName = ADamageLegLeft;
 			break;
 
-		case P_LFoot :
+		case P_LFoot:
 			AnimName = AHurtFootLeft;
 			break;
 
-		case P_RThigh :
-		case P_RCalf :
+		case P_RThigh:
+		case P_RCalf:
 			//log("right leg");
 			AnimName = ADamageLegRight;
 			break;
 
-		case P_RFoot :
+		case P_RFoot:
 			AnimName = AHurtFootRight;
 			break;
 	}
 
-	//Log(self$" Playhit animation "$AnimName);
+	//Log(self $ " Playhit animation " $ AnimName);
 	if (bInTransition)
 		PlayAnimOnly(AnimName, , 0.30);
 	else
 		PlayAnimOnly(AnimName, , 0.10);
-	//BlendAnimOverCurrent(AnimName, 0.7, UpperBodyBoneName,,0.2);
+	//BlendAnimOverCurrent(AnimName, 0.7, UpperBodyBoneName, , 0.2);
 }
 
 function AddNeutralizeStat(Pawn InstigatedBy)
@@ -4586,7 +4586,7 @@ function Electrocuted(Pawn InstigatedBy)
 function Stunned(Pawn InstigatedBy, name Label)
 {
 	AddNeutralizeStat(InstigatedBy);
-	//log(self@"######################## EPawn Stunned function "@Label);
+	//log(self @ "######################## EPawn Stunned function " @ Label);
 	//If the NPC is sitting on a chair or laying down on a bed, stand up before going in stunned state
 	if (bIsNPCPawn && Controller != None &&
 		(Label == 'Stunned' && (EAIController(Controller).bChairMode || EAIController(Controller).bBedMode || EAIController(Controller).bOnLadder)) ||
@@ -4618,10 +4618,10 @@ function DiedE(Controller Killer, int PillTag, vector momentum, bool bDontChoose
 	// used to drop inventory
 
 	// Change mesh for dude on fire before death anim
-	//if( !Controller.bIsPlayer && IsBodyEffected() )
+	//if (!Controller.bIsPlayer && IsBodyEffected())
 	//	Do change SKINS
 
-	//log(self@"DiedE"@Killer);
+	//log(self @ "DiedE" @ Killer);
 
 	/* big multiplayer hack */
 	if (Controller(Owner).bIsPlayer && Level.bMultiplayerMap)
@@ -4685,7 +4685,7 @@ function DiedE(Controller Killer, int PillTag, vector momentum, bool bDontChoose
 	if (Controller != None && !Controller.bIsPlayer)
 	{
 		bWantsDeathAnim = Controller.ShouldChooseDeathAnim();
-		//Log("EPawn Died -- Controller.GotoState('s_Dead');"@self@Controller);
+		//Log("EPawn Died -- Controller.GotoState('s_Dead');" @ self @ Controller);
 
 		if (bKeepNPCAlive)
 			Controller.GotoState('s_Unconscious');
@@ -4896,7 +4896,7 @@ event Transition_WeaponSelect()
 
 	if (WeaponStance > 0)
 	{
-		//AddTransition('s_Waiting',,,,0.2f,,true,TRANN_WeaponSelect);
+		//AddTransition('s_Waiting', , , , 0.2f, , true, TRANN_WeaponSelect);
 		plog("			Transition_WeaponSelect.");
 	}
 }
@@ -4921,7 +4921,7 @@ event Transition_WeaponAway()
 			//CurrentWeapon.StopLoopSound();
 		}
 
-		//AddTransition('s_Waiting',,,,0.2f,,true,TRANN_WeaponAway);
+		//AddTransition('s_Waiting', , , , 0.2f, , true, TRANN_WeaponAway);
 	}
 }
 
@@ -4937,7 +4937,7 @@ event Transition_ItemSelect(EInventoryItem NewItem)
 {
 	PendingItem = NewItem;
 	plog("			Transition_ItemSelect.");
-	//AddTransition('s_Waiting',,,,0.2f,,true,TRANN_ItemSelect);
+	//AddTransition('s_Waiting', , , , 0.2f, , true, TRANN_ItemSelect);
 }
 
 //----------------------------------------[Frederic Blais - 2 May 2002]-----
@@ -4950,7 +4950,7 @@ event Transition_ItemSelect(EInventoryItem NewItem)
 
 event AI_AttachNotify()
 {
-	/*if ( TransitionQueue.Length == 0 )
+	/*if (TransitionQueue.Length == 0)
 	{
 		log("WARNING : AI_AttachNotify called outside s_Transition?");
 		AttachWeaponToHand();
@@ -4958,17 +4958,17 @@ event AI_AttachNotify()
 	else
 	{
 		// if we're playing the animation backwards, call AttachWeaponAway
-		switch ( TransitionQueue[0].NotifyType )
+		switch (TransitionQueue[0].NotifyType)
 		{
-			case TRANN_WeaponSelect :
+			case TRANN_WeaponSelect:
 				AttachWeaponToHand();
 				break;
 
-			case TRANN_WeaponAway :
+			case TRANN_WeaponAway:
 				AttachWeaponAway();
 				break;
 
-			case TRANN_ItemSelect :
+			case TRANN_ItemSelect:
 				AttachItemToHand();
 				break;
 		}
@@ -5170,7 +5170,7 @@ auto state DefaultState
 {
 	/*function BeginState()
 	{
-		if( bIsNPCPawn )
+		if (bIsNPCPawn)
 			GotoState('s_UsingMachinery');
 	}*/
 }
@@ -5180,18 +5180,18 @@ state s_UsingMachinery
 	function NotifyAction()
 	{
 		//AttachToBone(Machine, 'LMG', -1, 0);
-		//Machine.SetRelativeLocation(Vect(0,0,0));
-		//Machine.SetRelativeRotation(Rot(0,0,0));
+		//Machine.SetRelativeLocation(Vect(0, 0, 0));
+		//Machine.SetRelativeRotation(Rot(0, 0, 0));
 	}
 
 begin:
 	NotifyAction();
-	PlayAnimOnly('LMGStAlBg0',,0.1);
+	PlayAnimOnly('LMGStAlBg0', , 0.1);
 	FinishAnim();
 
-	LoopAnim('LMGStAlNtMd0',,,BASEMOVEMENTCHANNEL);
-	LoopAnim('LMGStAlNtMd0',,,TURNLEFTCHANNEL);
-	LoopAnim('LMGStAlNtMd0',,,TURNRIGHTCHANNEL);
+	LoopAnim('LMGStAlNtMd0', , , BASEMOVEMENTCHANNEL);
+	LoopAnim('LMGStAlNtMd0', , , TURNLEFTCHANNEL);
+	LoopAnim('LMGStAlNtMd0', , , TURNRIGHTCHANNEL);
 }
 */
 // ----------------------------------------------------------------------
@@ -5244,18 +5244,18 @@ state s_Falling
 state s_Waiting
 {
 	// this means it's time to exit ...
-	/*function PlayBlend( SAnimBlend anims, Rotator lookDir, vector moveDir, float minForwardRatio, float TweenTim, optional bool noloop )
+	/*function PlayBlend(SAnimBlend anims, Rotator lookDir, vector moveDir, float minForwardRatio, float TweenTim, optional bool noloop)
 	{
 		// play Wait to Move transition if it exists ..
-		if ( AWaitOut != '' )
+		if (AWaitOut != '')
 		{
-			AddTransition('DefaultState', AWaitOut,, 0.45f, 0.3f,,true);
+			AddTransition('DefaultState', AWaitOut, , 0.45f, 0.3f, , true);
 			GotoState('s_Transition');
 		}
 	    else
 	    {
 		    // tweening to wait anims
-		    AddTransition('DefaultState', AWait,, 0.275f, 0.3f,,true);
+		    AddTransition('DefaultState', AWait, , 0.275f, 0.3f, , true);
             GotoState('s_Transition');
 	    }
 
@@ -5346,7 +5346,7 @@ function AddTransition(name TargetState, optional name TransitionAnim, optional 
 	TransitionQueue[TransitionQueue.Length - 1].bBackwards					= bBackwards;
 
 /*
-	for ( i=0; i<TransitionQueue.Length; i++ )
+	for (i = 0; i < TransitionQueue.Length; i++)
 		plog("TransitionQueue[ " $ i $ "] ==> "
 			@ TransitionQueue[i].TransitionState
 			@ TransitionQueue[i].ATransition
@@ -5376,7 +5376,7 @@ function AddTransition(name TargetState, optional name TransitionAnim, optional 
 function Transition_RootMotion(name TargetState, name TransitionAnim, name TargetAnim)
 {
 	plog("Transition RootMotion : " $ TargetState @ TransitionAnim @ TargetAnim);
-	//AddTransition(TargetState, TransitionAnim, TargetAnim,,,true,false);
+	//AddTransition(TargetState, TransitionAnim, TargetAnim, , , true, false);
 }
 
 
@@ -5390,7 +5390,7 @@ function Transition_RootMotion(name TargetState, name TransitionAnim, name Targe
 function Transition_Standard(name TransitionAnim, float TweenTime, bool bAllowRotation, optional bool bBackwards)
 {
 	plog("Transition Standard : " $ TransitionAnim @ TweenTime @ bAllowRotation @ bBackwards);
-	//AddTransition('s_Waiting', TransitionAnim,,,TweenTime,,bAllowRotation,,bBackwards);
+	//AddTransition('s_Waiting', TransitionAnim, , , TweenTime, , bAllowRotation, , bBackwards);
 }
 
 
@@ -5404,7 +5404,7 @@ state s_Transition
 	{
 		local float AnimTime;
 
-		//TmpDamage=0;
+		//TmpDamage = 0;
 
 		if (TransitionQueue.Length == 0)
 		{
@@ -5417,12 +5417,12 @@ state s_Transition
 
 		switch (TransitionQueue[0].NotifyType)
 		{
-			case TRANN_WeaponSelect :
-			case TRANN_WeaponAway :
+			case TRANN_WeaponSelect:
+			case TRANN_WeaponAway:
 				TransitionQueue[0].ATransition = GetWeaponSelectAnim();
 				break;
 
-			case TRANN_ItemSelect :
+			case TRANN_ItemSelect:
 				TransitionQueue[0].ATransition = GetItemSelectAnim();
 				break;
 		}
@@ -5523,12 +5523,12 @@ state s_Transition
 		// inform controller
 		Controller.TransitionEnd();
 
-		/*if(Health-TmpDamage <= 0)
+		/*if (Health - TmpDamage <= 0)
 		{
-			if( Controller != None )
+			if (Controller != None)
 			{
 				Controller.NextState = '';
-				DiedE(none, 1,vect(0,0,0));
+				DiedE(none, 1, vect(0, 0, 0));
 
 			}
 
@@ -5601,7 +5601,7 @@ state s_Transition
 		{
 			if (TransitionQueue[0].bRootMotionTransition)
 			{
-				DamageType = DM_None ;
+				DamageType = DM_None;
 				if (VSize(Hitlocation) != 0)
 				{
 					if (bInexperienced)
@@ -5683,7 +5683,7 @@ state s_Stunned
 	// Prevent the fire from respawning on _wanna stop fire fire Npc_.
 	/*function CatchOnFire()
 	{
-		if( !IsOnFire() )
+		if (!IsOnFire())
 			Global.CatchOnFire();
 	}*/
 
@@ -5694,7 +5694,7 @@ state s_Stunned
 
 	function ResolveDamageType(Pawn instigatedBy, int PillTag, vector Momentum, EDamageType DamageType)
 	{
-//		log("Resolve damage "$instigatedBy$" "$PillTag$" "$Momentum$" "$DamageType);
+//		log("Resolve damage " $ instigatedBy $ " " $ PillTag $ " " $ Momentum $ " " $ DamageType);
 		if (DamageType == DM_None)
 			return;
 
@@ -5705,10 +5705,10 @@ state s_Stunned
 
 			case DM_Fire:
 				// Stay until all flames are gone. Anim time.
-			/*if( bInTransition )
+			/*if (bInTransition)
 				SetTimer(3, false);
 			else
-				GotoState(,'Burned');*/
+				GotoState(, 'Burned');*/
 				break;
 
 			case DM_Stun:
@@ -5759,7 +5759,7 @@ Gassed:
 	Stop;
 
 Burned:
-	//log("label Burned"@AStunned);
+	//log("label Burned" @ AStunned);
 	bInTransition = true;
 
 	if (bInexperienced)
@@ -5773,7 +5773,7 @@ Burned:
 	Goto('Begin');
 
 Stunned:
-	//log("label Stunned"@AStunned);
+	//log("label Stunned" @ AStunned);
 	bInTransition = true;
 	if (AStunned == 'StunStGDNt2') //StunStGDNt1
 		Goto('RefreshTimer');
@@ -5800,7 +5800,7 @@ Stunned:
 	Goto('Begin');
 
 Begin:
-	//log("label Begin"@AStunned);
+	//log("label Begin" @ AStunned);
 	Acceleration = vect(0, 0, 0);
 
 	// If the NPC is prone, make him stand up before playing the stun anims.
@@ -5828,7 +5828,7 @@ RefreshTimer:
 	Stop;
 
 End:
-	//log("label End"@AStunEnd);
+	//log("label End" @ AStunEnd);
 	// Finish current cycle
 	FinishAnim();
 	// Play End if not dying
@@ -6067,7 +6067,7 @@ ShakeIt:
 	if (Interaction != None)
 		ENpcZoneInteraction(Interaction).ResetInert();  // should be when ragdoll is near stable
 	Stop;
-	//PlayAnimOnly('tripstalfd2',,0.2);
+	//PlayAnimOnly('tripstalfd2', , 0.2);
 }
 
 // ----------------------------------------------------------------------
@@ -6141,7 +6141,7 @@ state s_Dying extends s_Inert
 	{
 		Super.BeginState();
 
-		//log(self@"s_Dying bKilledByPlayer"@bKilledByPlayer);
+		//log(self @ "s_Dying bKilledByPlayer" @ bKilledByPlayer);
 		bFacialAnimation = false;
 		bEyeAnimation = false;
 
@@ -6257,7 +6257,7 @@ state s_Grabbed
 		// play damage animations
 		if (Health > 0)
 		{
-			//log(self@"DamageType="@DamageType);
+			//log(self @ "DamageType=" @ DamageType);
 
 			if (DamageType == DM_None)
 			{
@@ -6450,7 +6450,7 @@ state s_Carried
 			if (instigatedBy != None)
 				Killer = instigatedBy.Controller;
 
-			//log(self@GetStateName()@"TakeDamage Killer"@Killer);
+			//log(self @ GetStateName() @ "TakeDamage Killer" @ Killer);
 			DiedE(Killer, PillTag, momentum, true, DamageType);
 		}
 	}

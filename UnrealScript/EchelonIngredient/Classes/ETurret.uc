@@ -34,9 +34,9 @@ event SetDefaults()
 {
 	Super.SetDefaults();
 
-	//if(SensorHeadMesh == None)
+	//if (SensorHeadMesh == None)
 	SensorHeadMesh = StaticMesh(DynamicLoadObject("Ingredients_obj.Turret.SCX_Turret_COLL", class'StaticMesh'));
-//if(SensorBaseMesh == None)
+//if (SensorBaseMesh == None)
 	SensorBaseMesh = StaticMesh(DynamicLoadObject("Ingredients_obj.Turret.SCX_TurretTripod_COLL", class'StaticMesh'));
 
 	if (Mesh == None)

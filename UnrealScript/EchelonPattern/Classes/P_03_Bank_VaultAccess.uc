@@ -29,9 +29,9 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "PresOffHack =" @ PresOffHack $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SecOffHack =" @ SecOffHack $ "LINE_BREAK" ;
-    strOutput = strOutput @ "VPOffHack =" @ VPOffHack $ "LINE_BREAK" ;
+    strOutput = strOutput @ "PresOffHack =" @ PresOffHack $ "LINE_BREAK";
+    strOutput = strOutput @ "SecOffHack =" @ SecOffHack $ "LINE_BREAK";
+    strOutput = strOutput @ "VPOffHack =" @ VPOffHack $ "LINE_BREAK";
 
     return strOutput;
 }

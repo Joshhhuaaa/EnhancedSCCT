@@ -27,7 +27,7 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "dialog_launched =" @ dialog_launched $ "LINE_BREAK" ;
+    strOutput = strOutput @ "dialog_launched =" @ dialog_launched $ "LINE_BREAK";
 
     return strOutput;
 }

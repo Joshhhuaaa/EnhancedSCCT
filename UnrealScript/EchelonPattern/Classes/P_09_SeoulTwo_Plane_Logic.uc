@@ -31,11 +31,11 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "EEVopen =" @ EEVopen $ "LINE_BREAK" ;
-    strOutput = strOutput @ "firstplane_played =" @ firstplane_played $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Pilot_last_played =" @ Pilot_last_played $ "LINE_BREAK" ;
-    strOutput = strOutput @ "pilot_remarkdeadA =" @ pilot_remarkdeadA $ "LINE_BREAK" ;
-    strOutput = strOutput @ "pilot_remarkdeadB =" @ pilot_remarkdeadB $ "LINE_BREAK" ;
+    strOutput = strOutput @ "EEVopen =" @ EEVopen $ "LINE_BREAK";
+    strOutput = strOutput @ "firstplane_played =" @ firstplane_played $ "LINE_BREAK";
+    strOutput = strOutput @ "Pilot_last_played =" @ Pilot_last_played $ "LINE_BREAK";
+    strOutput = strOutput @ "pilot_remarkdeadA =" @ pilot_remarkdeadA $ "LINE_BREAK";
+    strOutput = strOutput @ "pilot_remarkdeadB =" @ pilot_remarkdeadB $ "LINE_BREAK";
 
     return strOutput;
 }

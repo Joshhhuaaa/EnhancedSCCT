@@ -28,8 +28,8 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "reset_goals =" @ reset_goals $ "LINE_BREAK" ;
-    strOutput = strOutput @ "teleports =" @ teleports $ "LINE_BREAK" ;
+    strOutput = strOutput @ "reset_goals =" @ reset_goals $ "LINE_BREAK";
+    strOutput = strOutput @ "teleports =" @ teleports $ "LINE_BREAK";
 
     return strOutput;
 }

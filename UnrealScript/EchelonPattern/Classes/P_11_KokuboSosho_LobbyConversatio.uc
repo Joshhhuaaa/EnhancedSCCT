@@ -29,7 +29,7 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "LobbEnded =" @ LobbEnded $ "LINE_BREAK" ;
+    strOutput = strOutput @ "LobbEnded =" @ LobbEnded $ "LINE_BREAK";
 
     return strOutput;
 }

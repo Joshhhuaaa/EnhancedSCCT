@@ -23,7 +23,7 @@ function Trigger(Actor Other, Pawn EventInstigator, optional Name EventID)
 	Super.Trigger(Other, EventInstigator, EventID);
 
 	// light up the button
-	//if( !ControllerPanel.bPowered && EventInstigator == EchelonGameInfo(Level.game).pPlayer.ePawn )
+	//if (!ControllerPanel.bPowered && EventInstigator == EchelonGameInfo(Level.game).pPlayer.ePawn)
 	//	EchelonGameInfo(Level.game).pPlayer.SendTransmissionMessage(Localize("Transmission", "ElevatorPower", "Localization\\HUD"), TR_NONE);
 
 	Button.Push(false);

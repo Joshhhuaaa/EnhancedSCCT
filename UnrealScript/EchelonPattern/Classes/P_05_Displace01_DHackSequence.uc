@@ -29,7 +29,7 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "DHackFailureProgress =" @ DHackFailureProgress $ "LINE_BREAK" ;
+    strOutput = strOutput @ "DHackFailureProgress =" @ DHackFailureProgress $ "LINE_BREAK";
 
     return strOutput;
 }

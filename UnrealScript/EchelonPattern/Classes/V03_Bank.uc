@@ -24,20 +24,20 @@ function String GetLevelVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "AccessGranted =" @ AccessGranted $ "LINE_BREAK" ;
-    strOutput = strOutput @ "BaseAlert =" @ BaseAlert $ "LINE_BREAK" ;
-    strOutput = strOutput @ "BonusFound =" @ BonusFound $ "LINE_BREAK" ;
-    strOutput = strOutput @ "CamVaultSaw =" @ CamVaultSaw $ "LINE_BREAK" ;
-    strOutput = strOutput @ "GardenguardMoved =" @ GardenguardMoved $ "LINE_BREAK" ;
-    strOutput = strOutput @ "GuyJumpedDown =" @ GuyJumpedDown $ "LINE_BREAK" ;
-    strOutput = strOutput @ "KeypadWorks =" @ KeypadWorks $ "LINE_BREAK" ;
-    strOutput = strOutput @ "LasersVaultTripped =" @ LasersVaultTripped $ "LINE_BREAK" ;
-    strOutput = strOutput @ "PrimariesDone =" @ PrimariesDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "RamonSearched =" @ RamonSearched $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SecondaryDone =" @ SecondaryDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SpinklerIsOn =" @ SpinklerIsOn $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SRCdUnderway =" @ SRCdUnderway $ "LINE_BREAK" ;
-    strOutput = strOutput @ "ThreeCPUgoalgiven =" @ ThreeCPUgoalgiven $ "LINE_BREAK" ;
+    strOutput = strOutput @ "AccessGranted =" @ AccessGranted $ "LINE_BREAK";
+    strOutput = strOutput @ "BaseAlert =" @ BaseAlert $ "LINE_BREAK";
+    strOutput = strOutput @ "BonusFound =" @ BonusFound $ "LINE_BREAK";
+    strOutput = strOutput @ "CamVaultSaw =" @ CamVaultSaw $ "LINE_BREAK";
+    strOutput = strOutput @ "GardenguardMoved =" @ GardenguardMoved $ "LINE_BREAK";
+    strOutput = strOutput @ "GuyJumpedDown =" @ GuyJumpedDown $ "LINE_BREAK";
+    strOutput = strOutput @ "KeypadWorks =" @ KeypadWorks $ "LINE_BREAK";
+    strOutput = strOutput @ "LasersVaultTripped =" @ LasersVaultTripped $ "LINE_BREAK";
+    strOutput = strOutput @ "PrimariesDone =" @ PrimariesDone $ "LINE_BREAK";
+    strOutput = strOutput @ "RamonSearched =" @ RamonSearched $ "LINE_BREAK";
+    strOutput = strOutput @ "SecondaryDone =" @ SecondaryDone $ "LINE_BREAK";
+    strOutput = strOutput @ "SpinklerIsOn =" @ SpinklerIsOn $ "LINE_BREAK";
+    strOutput = strOutput @ "SRCdUnderway =" @ SRCdUnderway $ "LINE_BREAK";
+    strOutput = strOutput @ "ThreeCPUgoalgiven =" @ ThreeCPUgoalgiven $ "LINE_BREAK";
 
     return strOutput;
 }

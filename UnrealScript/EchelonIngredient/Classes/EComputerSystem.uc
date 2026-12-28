@@ -112,7 +112,7 @@ function Trigger(Actor Other, Pawn EventInstigator, optional Name EventID)
 {
 	local int i;
 
-	//log("EComputerSystem function Trigger."@EventID);
+	//log("EComputerSystem function Trigger." @ EventID);
 	if (EventID != 'TurnComputerOn' && EventID != 'TurnComputerOff')
 		Super.Trigger(Other, EventInstigator, EventID);
 
@@ -207,7 +207,7 @@ state s_Boot
 			Level.AddChange(Keyboard, AI_CHANGED_DEVICE_ON);
 		}
 	}
-	function Trigger(Actor Other, Pawn EventInstigator , optional Name EventID)
+	function Trigger(Actor Other, Pawn EventInstigator, optional Name EventID)
 	{
 		//log("EComputerSystem state s_Boot function Trigger.");
 		Global.Trigger(Other, EventInstigator, EventID);
@@ -240,7 +240,7 @@ state() s_InUse
 		HeatIntensity = default.HeatIntensity;
 	}
 
-	function Trigger(Actor Other, Pawn EventInstigator , optional Name EventID)
+	function Trigger(Actor Other, Pawn EventInstigator, optional Name EventID)
 	{
 		//log("EComputerSystem state s_InUse function Trigger.");
 		Global.Trigger(Other, EventInstigator, EventID);

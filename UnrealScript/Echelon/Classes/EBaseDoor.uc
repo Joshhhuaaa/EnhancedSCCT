@@ -153,7 +153,7 @@ function MakeGroupStop()
 {
 	// Stop moving immediately.
 	//bInterpolating = false;
-	//GotoState( , '' );
+	//GotoState(, '');
 
 	if (Follower != None)
 		Follower.MakeGroupStop();
@@ -161,7 +161,7 @@ function MakeGroupStop()
 
 event MakeGroupReturn(Actor Other)
 {
-	//log("MakeGroupReturn"@Other@eStatus);
+	//log("MakeGroupReturn" @ Other @ eStatus);
 	// Abort move and reverse course.
 	//bInterpolating = false;
 	if (eStatus == DST_Opening)
@@ -171,7 +171,7 @@ event MakeGroupReturn(Actor Other)
 
 	if (Follower != None)
 	{
-		//Log("Follower.MakeGroupReturn"@Follower);
+		//Log("Follower.MakeGroupReturn" @ Follower);
 		Follower.MakeGroupReturn(self);
 	}
 }
@@ -215,7 +215,7 @@ auto state s_Interpolating
 		default:
 			log("*** ERROR ERROR ERROR ***");
 			log("Don't try to send Unreal Event to doors with undefined keywords");
-			log("Info from:"@Other@" keyword:"@EventID);
+			log("Info from:" @ Other @ " keyword:" @ EventID);
 			log("This Unreal event is ignored");
 			return;*/
 		}

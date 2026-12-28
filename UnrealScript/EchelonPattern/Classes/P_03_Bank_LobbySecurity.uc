@@ -30,10 +30,10 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "DoorsClosed =" @ DoorsClosed $ "LINE_BREAK" ;
-    strOutput = strOutput @ "FanWentOff =" @ FanWentOff $ "LINE_BREAK" ;
-    strOutput = strOutput @ "KeypadGood =" @ KeypadGood $ "LINE_BREAK" ;
-    strOutput = strOutput @ "VaultSprinklerOn =" @ VaultSprinklerOn $ "LINE_BREAK" ;
+    strOutput = strOutput @ "DoorsClosed =" @ DoorsClosed $ "LINE_BREAK";
+    strOutput = strOutput @ "FanWentOff =" @ FanWentOff $ "LINE_BREAK";
+    strOutput = strOutput @ "KeypadGood =" @ KeypadGood $ "LINE_BREAK";
+    strOutput = strOutput @ "VaultSprinklerOn =" @ VaultSprinklerOn $ "LINE_BREAK";
 
     return strOutput;
 }

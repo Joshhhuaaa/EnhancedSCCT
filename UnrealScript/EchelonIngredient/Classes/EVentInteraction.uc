@@ -99,7 +99,7 @@ function InitInteract(Controller Instigator)
 			}
 			Instigator.GotoState(, 'OutBack');
 		}
-		else //  if(!EPC.m_GECanGoForward)
+		else //  if (!EPC.m_GECanGoForward)
 		{
 			EPC.m_SMInTrans = Vent.EntranceHeight == VENT_Low; // only for Low
 			testPos = vect(72.0, 0.0, 0.0);
@@ -161,7 +161,7 @@ function InitInteract(Controller Instigator)
 	}
 }
 
-function Tick (float DeltaTime)
+function Tick(float DeltaTime)
 {
 	if (UpdateVent)
 	{

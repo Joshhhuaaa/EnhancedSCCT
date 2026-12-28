@@ -18,14 +18,14 @@ class Pawn extends Actor
 //-----------------------------------------------------------------------------
 // Pawn variables.
 
-const IKCOMP_NOTHING		= 0x0000	;
-const IKCOMP_LEFTFEET		= 0x0001	;
-const IKCOMP_RIGHTFEET		= 0x0002	;
-const IKCOMP_LEFTARM		= 0x0004	;
-const IKCOMP_RIGHTARM		= 0x0008	;
-const IKCOMP_USEANIMDIFF	= 0x0010	;
-const IKCOMP_USEBLENDTO		= 0x0020	;
-const IKCOMP_USEWORLDTARGET	= 0x0040 ;
+const IKCOMP_NOTHING		= 0x0000;
+const IKCOMP_LEFTFEET		= 0x0001;
+const IKCOMP_RIGHTFEET		= 0x0002;
+const IKCOMP_LEFTARM		= 0x0004;
+const IKCOMP_RIGHTARM		= 0x0008;
+const IKCOMP_USEANIMDIFF	= 0x0010;
+const IKCOMP_USEBLENDTO		= 0x0020;
+const IKCOMP_USEWORLDTARGET	= 0x0040;
 
 var Controller Controller;
 
@@ -341,7 +341,7 @@ var(EPawn)(StopWalk) float disfadeoutbase;
 function PossessedBy(Controller C)
 {
 	Controller = C;
-	//if ( C.IsA('PlayerController') )
+	//if (C.IsA('PlayerController'))
 	//	BecomeViewTarget();
 
 	SetOwner(Controller);
@@ -361,7 +361,7 @@ function UnPossessed()
 
 /*function SetWalking(bool bNewIsWalking)
 {
-	if ( bNewIsWalking != bIsWalking )
+	if (bNewIsWalking != bIsWalking)
 	{
 		bIsWalking = bNewIsWalking;
 	}
@@ -381,11 +381,11 @@ function DisplayDebug(Canvas Canvas, out float YL, out float YPos)
 
 	Canvas.SetPos(4, YPos);
 
-	//T = "Floor "$Floor$" DesiredSpeed "$DesiredSpeed$" Crouched "$bIsCrouched$" Try to uncrouch "$UncrouchTime;
+	//T = "Floor " $ Floor $ " DesiredSpeed " $ DesiredSpeed $ " Crouched " $ bIsCrouched $ " Try to uncrouch " $ UncrouchTime;
 	Canvas.DrawText(T);
 	YPos += YL;
 	Canvas.SetPos(4, YPos);
-	//Canvas.DrawText("EyeHeight "$Eyeheight$" BaseEyeHeight "$BaseEyeHeight$" Physics Anim "$bPhysicsAnimUpdate);
+	//Canvas.DrawText("EyeHeight " $ Eyeheight $ " BaseEyeHeight " $ BaseEyeHeight $ " Physics Anim " $ bPhysicsAnimUpdate);
 	YPos += YL;
 	Canvas.SetPos(4, YPos);
 	Canvas.SetDrawColor(255, 0, 0);
@@ -441,7 +441,7 @@ final function bool PressingAltFire()
 
 /*function bool LineOfSightTo(actor Other)
 {
-	return ( (Controller != None) && Controller.LineOfSightTo(Other) );
+	return ((Controller != None) && Controller.LineOfSightTo(Other));
 } */
 
 function Trigger(actor Other, pawn EventInstigator, optional Name EventID)
@@ -507,14 +507,14 @@ event StartCrouch(float HeightAdjust)
 
 function RestartPlayer();
 
-/*function KilledBy( pawn EventInstigator )
+/*function KilledBy(pawn EventInstigator)
 {
 	local Controller Killer;
 
 	Health = 0;
-	if ( EventInstigator != None )
+	if (EventInstigator != None)
 		Killer = EventInstigator.Controller;
-	Died( Killer, DM_Crush, Location );
+	Died(Killer, DM_Crush, Location);
 }*/
 
 function ClientReStart()
@@ -552,23 +552,23 @@ singular event BaseChange();
 /*{
 	local float decorMass;
 
-	if ( bInterpolating )
+	if (bInterpolating)
 		return;
-	if ( (base == None) && (Physics == PHYS_None) )
+	if ((base == None) && (Physics == PHYS_None))
 		SetPhysics(PHYS_Falling);
-	else if ( Pawn(Base) != None )
+	else if (Pawn(Base) != None)
 	{
-		Base.TakeDamage( (1-Velocity.Z/400)* Mass/Base.Mass, Self,Location,vect(0,0,1), 0.5 * Velocity , DM_Crush);
+		Base.TakeDamage((1 - Velocity.Z / 400) * Mass / Base.Mass, Self, Location, vect(0, 0, 1), 0.5 * Velocity, DM_Crush);
 		JumpOffPawn();
 	}
 }*/
 
-/*event UpdateEyeHeight( float DeltaTime )
+/*event UpdateEyeHeight(float DeltaTime)
 {
 	local float smooth;
 	local float OldEyeHeight;
 
-	if (Controller == None )
+	if (Controller == None)
 	{
 		EyeHeight = 0;
 		return;
@@ -576,7 +576,7 @@ singular event BaseChange();
 
 	// smooth up/down stairs
 	smooth = FMin(1.0, 10.0 * DeltaTime);
-	If( Physics==PHYS_Walking )
+	If (Physics == PHYS_Walking)
 	{
 		OldEyeHeight = EyeHeight;
 		EyeHeight = FClamp((EyeHeight - Location.Z + OldZ) * (1 - smooth) + BaseEyeHeight * smooth,
@@ -585,7 +585,7 @@ singular event BaseChange();
 	}
 	else
 	{
-		EyeHeight = EyeHeight * ( 1 - smooth) + BaseEyeHeight * smooth;
+		EyeHeight = EyeHeight * (1 - smooth) + BaseEyeHeight * smooth;
 	}
 	Controller.AdjustView(DeltaTime);
 }*/
@@ -603,7 +603,7 @@ function vector EyePosition()
 
 event Destroyed()
 {
-	/*if ( Shadow != None )
+	/*if (Shadow != None)
 		Shadow.Destroy();*/
 	if (Controller != None)
 		Controller.PawnDestroyed();
@@ -645,7 +645,7 @@ event PreBeginPlay()
 		m_TraceHitActor[i] = None;
 		m_TraceLastTick[i] = 0;
 	}
-	//if ( menuname == "" )
+	//if (menuname == "")
 	//	menuname = GetItemName(string(class));
 }
 
@@ -674,13 +674,13 @@ event PostBeginPlay()
 
 /*function Died(Controller Killer, EDamageType DamageType, vector HitLocation)
 {
-	if ( bDeleteMe )
+	if (bDeleteMe)
 		return; //already destroyed
 
 	Health = Min(0, Health);
 	Level.Game.Killed(Killer, Controller, self, DamageType);
 
-	if ( Killer != None )
+	if (Killer != None)
 		TriggerEvent(Event, self, Killer.Pawn);
 	else
 		TriggerEvent(Event, self, None);
@@ -704,7 +704,7 @@ event Falling()
 /*event PlayDying(EDamageType DamageType, vector HitLoc)
 {
 	GotoState('Dying');
-	if ( bPhysicsAnimUpdate )
+	if (bPhysicsAnimUpdate)
 	{
 		SetPhysics(PHYS_Falling);
 	}

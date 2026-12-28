@@ -160,7 +160,7 @@ out and floor checks
 native(526) final function bool PickWallAdjust(vector HitNormal);
 
 /* WaitForLanding()
-latent function returns when pawn is on ground (no longer falling)
+latent function returns when pawn is on ground(no longer falling)
 */
 native(527) final latent function WaitForLanding();
 
@@ -252,7 +252,7 @@ interface for hearing appropriate sounds instead
 // ***********************************************************************************************
 // * BEGIN UBI MODIF mlaforce
 // ***********************************************************************************************
-event AIHearSound (
+event AIHearSound(
 	actor Actor,
 	sound S
 );

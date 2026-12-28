@@ -30,7 +30,7 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "PatternPlayed =" @ PatternPlayed $ "LINE_BREAK" ;
+    strOutput = strOutput @ "PatternPlayed =" @ PatternPlayed $ "LINE_BREAK";
 
     return strOutput;
 }

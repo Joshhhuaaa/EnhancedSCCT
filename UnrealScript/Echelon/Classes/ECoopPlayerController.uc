@@ -104,7 +104,7 @@ event RemoveViewSharingInteraction()
 	local ECoopPlayerController peerEPC;
 
 	peerEPC = ECoopPlayerController(GetPeerEPC());
-	//log("RemoveViewSharingInteraction to "$peerEPC);
+	//log("RemoveViewSharingInteraction to " $ peerEPC);
 	if (peerEPC.ShareViewInteraction != None)
 	{
 		peerEPC.ShareViewInteraction.bActive = false;
@@ -112,7 +112,7 @@ event RemoveViewSharingInteraction()
 	}
 	if (peerEPC.GetStateName() == 's_coopViewSharing')
 	{
-		//log("RemoveViewSharingInteraction to "$peerEPC$" in view sharing state");
+		//log("RemoveViewSharingInteraction to " $ peerEPC $ " in view sharing state");
 		// If we are sharing a sticky camera, remove it immediately before it gets destroyed
 		if (peerEPC.ViewSharingMode == VIEW_SHARING_CAMERA)
 			peerEPC.RemoveCameraView();
@@ -125,7 +125,7 @@ function RemoveCameraView()
 	//log("[ViewSharing::EndState] Ending Camera view sharing");
 	if (ViewSharingCam != None)
 	{
-		//log("[ViewSharing::EndState] Camera found: "$ViewSharingCam);
+		//log("[ViewSharing::EndState] Camera found: " $ ViewSharingCam);
 		PopCamera(ViewSharingCam);
 		if (Base == ViewSharingCam)
 		{
@@ -237,12 +237,12 @@ function float GetRotationSleepTime(rotator targetRot)
 {
 	local float l_temp;
 	local float l_time;
-//	log("target="$targetRot.Yaw$" cam="$m_camera.m_EPC.rotation.Yaw);
+//	log("target=" $ targetRot.Yaw $ " cam=" $ m_camera.m_EPC.rotation.Yaw);
 	l_temp =	GetDegreeAngleYaw(targetRot.Yaw, m_camera.m_EPC.Rotation.Yaw);
-//	log(" temp="$l_temp);
+//	log(" temp=" $ l_temp);
 	//sleep 1.0 for every 170 degrees
 	l_time = l_temp / 170.0;
-//	log(" time= "$l_time);
+//	log(" time= " $ l_time);
 	return l_time;
 }
 
@@ -346,9 +346,9 @@ event bool PerformWalkCoopAction()
 	}
 
 	Action = AvailableCoopInteract();
-//	log("Action = "$Action);
+//	log("Action = " $ Action);
 
-	//		if(PeerEPC.PerformingContextualInteract())
+	//		if (PeerEPC.PerformingContextualInteract())
 	//		{
 	//			CannotInitiateDynCoopAction();
 	//			return false;
@@ -436,7 +436,7 @@ state s_PlayerWalking
 		DiscardPickup();
 
 		Action = AvailableCoopInteract();
-//		log("DoAction = "$Action);
+//		log("DoAction = " $ Action);
 		if (PeerEPC.PerformingCoopInteract(Action))
 		{
 			switch (action)
@@ -937,8 +937,8 @@ state s_OpticCable
 	//	peerEPC = ECoopPlayerController(GetPeerEPC());
 	//	peerEPC.ShareViewInteraction.bActive = false;
 	//	peerEPC.Imanager.RemoveInteractionObj(peerEPC.ShareViewInteraction);
-	//	if(peerEPC.GetStateName() == 's_coopViewSharing')
-	//		peerEPC.GotoState(,'End');
+	//	if (peerEPC.GetStateName() == 's_coopViewSharing')
+	//		peerEPC.GotoState(, 'End');
 	//}
 
 	//LPS: Function not used in PC view sharing. Call EnableViewSharingInteraction instead
@@ -946,7 +946,7 @@ state s_OpticCable
 	//{
 	//	local ECoopPlayerController peerEPC;
 	//  peerEPC = ECoopPlayerController(GetPeerEPC());
-	//	if(peerEPC.ShareViewInteraction != None)
+	//	if (peerEPC.ShareViewInteraction != None)
 	//		peerEPC.ShareViewInteraction.bActive = true;
 	//}
 }
@@ -1126,7 +1126,7 @@ state s_coopViewSharing extends s_InteractWithObject
 		log("[ECoopPlayerController::s_coopViewSharing] EndState");
 
 		peerEPC = ECoopPlayerController(GetPeerEPC());
-		//if(bInTransition && ((peerEPC.GetStateName() == 's_Camera') || (peerEPC.GetStateName() == 's_OpticCable')) )
+		//if (bInTransition && ((peerEPC.GetStateName() == 's_Camera') || (peerEPC.GetStateName() == 's_OpticCable')))
 		if (bInTransition && (ViewSharingMode != VIEW_SHARING_NONE))
 			Level.bForceZoneStreaming = false;	// do not restore view right away
 		else
@@ -1492,7 +1492,7 @@ begin:
 		FinishAnim();
 		//EPawn.bWantsToCrouch = true;
 		//EPawn.Crouch(false);
-		//EPawn.ForceWaitingPose(PHYS_None, true,-1,,-1);
+		//EPawn.ForceWaitingPose(PHYS_None, true, -1, , -1);
 	}
 	else
 	{
@@ -1991,7 +1991,7 @@ end:
 	ePawn.bWantsToCrouch = true;
 	ePawn.Crouch(false);
 	ePawn.ForceWaitingPose(PHYS_Walking, true, -1, -1, -1);
-	//ePawn.PlayWait(0,0,true);
+	//ePawn.PlayWait(0, 0, true);
 	m_camera.StopFixeTarget();
 	bInTransition = false;
 	Interaction.PostInteract(self);
@@ -3614,7 +3614,7 @@ ComputerEnd:
 	Goggle.SynchGoggleStatus();
 ComputerStop:
 KeypadStop:
-	//log("[KeypadStop] "@self);
+	//log("[KeypadStop] " @ self);
 	NotifyMenu(eMenuEvent_KeyPad, 0);
 bugPhoneStop:
 	bPerformingSecondInteraction = false;
@@ -3657,7 +3657,7 @@ ComputerStart:
 	GotoState(, 'ComputerStop');
 	Stop;
 KeypadStart:
-	//log("[KeypadStart] "@self);
+	//log("[KeypadStart] " @ self);
 	bInTransition = true;
 	bDownLimitReached = true;
 	bPerformingSecondInteraction = true;
@@ -3829,14 +3829,14 @@ state s_CoopHackRopeSecondary extends s_CoopInteract
 
 	function BeginState()
 	{
-		//log("[s_CoopHackRopeSecondary] Begin "@self);
+		//log("[s_CoopHackRopeSecondary] Begin " @ self);
 		ePawn.iNoiseMotion = epawn.BitOp(ePawn.iNoiseMotion, ePawn.NOISEMOTION_BREATH, epawn.BITOP_OREQUAL);
 		Super.BeginState();
 	}
 
 	function EndState()
 	{
-		///log("[s_CoopHackRopeSecondary] End "@self);
+		///log("[s_CoopHackRopeSecondary] End " @ self);
 		RumbleVibrate(1000.0, 0.05, -2.0);
 		RumbleShake(0.25, 0.85, 0.0);
 		bCoopActionKeyPressed = false;
@@ -4108,7 +4108,7 @@ pauseLimit:
 
 moveDown:
 	bBalancing = false;
-	//log("Distance : "$Abs(EPawn.Location.Z - GetPeerEPC().ePawn.Location.Z));
+	//log("Distance : " $ Abs(EPawn.Location.Z - GetPeerEPC().ePawn.Location.Z));
 	if (Abs(EPawn.Location.Z - GetPeerEPC().Pawn.Location.Z) >= (ECoopHackRope(Interaction).fLength - 1))
 	{
 		RumbleShake(0.25, 0.85, 0.0);
@@ -5042,7 +5042,7 @@ state s_DualRappelling extends s_Rappelling
 		return false;
 
 		// TODO - allow grab from side window
-		//if( IntObj.class.name == 'EWindowInteraction' )
+		//if (IntObj.class.name == 'EWindowInteraction')
 		//	return true;
 	}
 
@@ -5644,7 +5644,7 @@ begin:
 		else
 			MoveToDestination(300, true, EPawn.ABaseStAnim.m_Walk);
 
-//		while(ECoopPlayerController(GetPeerEPC()).bInCoopTransition)
+//		while (ECoopPlayerController(GetPeerEPC()).bInCoopTransition)
 //			Sleep(0.15);
 		ECoopInteractObject(Interaction).PeerPC.GoToState(, 'ClimbPeer'); /* advertise primary player */
 		m_camera.SetFixeTarget(GetEndLocation1(), 100);
@@ -5774,8 +5774,8 @@ state s_TeamShouldersTargeting
 	{
 		if (bUse)
 		{
-//			log(" "$bInTransition$" "$bInGunTransition);
-			if (!bInTransition)// && !bInGunTransition )
+//			log(" " $ bInTransition $ " " $ bInGunTransition);
+			if (!bInTransition)// && !bInGunTransition)
 				GotoState(, 'BeginUsingPalm');
 		}
 		else
@@ -6090,7 +6090,7 @@ state s_Dead
 	{
 		local ECoopPlayerController lEPC;
 
-		//log("[s_Dead - BeginState] "$self);
+		//log("[s_Dead - BeginState] " $ self);
 		NotifyMenu(eMenuEvent_Opsat, 0, 1); //rest
 
 		// Remove Sam's vision
@@ -6112,7 +6112,7 @@ state s_Dead
 
 			if (lEPC.bViewSharing)
 			{
-				//log("[s_Dead - BeginState] EPC "$lEPC$" IS View Sharing");
+				//log("[s_Dead - BeginState] EPC " $ lEPC $ " IS View Sharing");
 				RemoveViewSharingInteraction();
 			}
 
@@ -6125,7 +6125,7 @@ state s_Dead
 			// exit teammate from contextual action if needed
 			if (lEPC.InteractionDispatcher != None)
 			{
-				//log("[s_Dead - BeginState] EPC "$lEPC$" ExitFromContextualAction");
+				//log("[s_Dead - BeginState] EPC " $ lEPC $ " ExitFromContextualAction");
 				lEPC.ExitFromContextualAction();
 			}
 

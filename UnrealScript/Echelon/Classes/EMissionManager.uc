@@ -160,7 +160,7 @@ native(1001) final function SetupPlayer(EPlayerController Epc);
 native(1002) final function ObjectiveAdd(string package, string section, string key, string ID, ePSObjectiveType type, int ratingpt, optional ePSObjectiveRule rule, optional float TimeLimit, optional int ObjectivePriority, optional string detailkey);
 native(1003) final function ObjectiveRemove(byte id, ePSObjectiveStatus Status);
 native(1004) final function RetrieveEquipmentSetup(string szMapName);
-function give(EPawn pawn, int nb, string c , bool bLoading)
+function give(EPawn pawn, int nb, string c, bool bLoading)
 {
 	local class<EInventoryItem> ItemClass;
 	local int i;

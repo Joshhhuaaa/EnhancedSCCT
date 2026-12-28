@@ -17,7 +17,7 @@ state s_Flying
 		Level.AddTotals(GST_numFireGazGrenade, 1);
 
 		//detection volume
-		DetectionZone = Spawn(class'EDetect' , self);
+		DetectionZone = Spawn(class'EDetect', self);
 
 		// May go flying if it takes damage from an explosion
 		// In this case, remove interaction
@@ -63,10 +63,10 @@ state s_Flying
 
 		ratio = float(Gaz.Emitters[gazEmitterIdx].LivingParticles) / Gaz.Emitters[gazEmitterIdx].MaxParticles;
 		ratio = fclamp(ratio * 3.f, 0.f, 1.f);
-		//log("gaz ratio"@ratio@Gaz.Emitters[gazEmitterIdx].LivingParticles@Gaz.Emitters[gazEmitterIdx].MaxParticles);
+		//log("gaz ratio" @ ratio @ Gaz.Emitters[gazEmitterIdx].LivingParticles @ Gaz.Emitters[gazEmitterIdx].MaxParticles);
 		ForEach VisibleCollidingActors(class'EPawn', P, ratio * gazRadius)
 		{
-			//log("Hitting p"@p);
+			//log("Hitting p" @ p);
 			if (P.bIsPlayerPawn)
 				damage = 3;
 			else

@@ -35,15 +35,15 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "Pattern_12 =" @ Pattern_12 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Pattern_123 =" @ Pattern_123 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Pattern_1234 =" @ Pattern_1234 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Pattern_23 =" @ Pattern_23 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Pattern_234 =" @ Pattern_234 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Pattern_34 =" @ Pattern_34 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Pattern_341 =" @ Pattern_341 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Pattern_41 =" @ Pattern_41 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Pattern_412 =" @ Pattern_412 $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Pattern_12 =" @ Pattern_12 $ "LINE_BREAK";
+    strOutput = strOutput @ "Pattern_123 =" @ Pattern_123 $ "LINE_BREAK";
+    strOutput = strOutput @ "Pattern_1234 =" @ Pattern_1234 $ "LINE_BREAK";
+    strOutput = strOutput @ "Pattern_23 =" @ Pattern_23 $ "LINE_BREAK";
+    strOutput = strOutput @ "Pattern_234 =" @ Pattern_234 $ "LINE_BREAK";
+    strOutput = strOutput @ "Pattern_34 =" @ Pattern_34 $ "LINE_BREAK";
+    strOutput = strOutput @ "Pattern_341 =" @ Pattern_341 $ "LINE_BREAK";
+    strOutput = strOutput @ "Pattern_41 =" @ Pattern_41 $ "LINE_BREAK";
+    strOutput = strOutput @ "Pattern_412 =" @ Pattern_412 $ "LINE_BREAK";
 
     return strOutput;
 }

@@ -25,16 +25,16 @@ native(2051) final function Flicker(bool bOn);
 // Description
 //		Turns on and off lights
 //------------------------------------------------------------------------
-function Trigger(actor Other, pawn EventInstigator , optional Name EventID)
+function Trigger(actor Other, pawn EventInstigator, optional Name EventID)
 {
-	//log(self$" gets triggered by "@Other);
+	//log(self $ " gets triggered by " @ Other);
 	switch (Other.GetStateName())
 	{
-		case 's_On' :
+		case 's_On':
 			ProcessTurn(true);
 			break;
 
-		case 's_Off' :
+		case 's_Off':
 			ProcessTurn(false);
 			break;
 	}

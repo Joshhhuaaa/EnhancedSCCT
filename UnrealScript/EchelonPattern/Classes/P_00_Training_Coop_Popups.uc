@@ -29,9 +29,9 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "ComputerPopupDone =" @ ComputerPopupDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "DeathPopup_Done =" @ DeathPopup_Done $ "LINE_BREAK" ;
-    strOutput = strOutput @ "TomoeNagePopup_Done =" @ TomoeNagePopup_Done $ "LINE_BREAK" ;
+    strOutput = strOutput @ "ComputerPopupDone =" @ ComputerPopupDone $ "LINE_BREAK";
+    strOutput = strOutput @ "DeathPopup_Done =" @ DeathPopup_Done $ "LINE_BREAK";
+    strOutput = strOutput @ "TomoeNagePopup_Done =" @ TomoeNagePopup_Done $ "LINE_BREAK";
 
     return strOutput;
 }

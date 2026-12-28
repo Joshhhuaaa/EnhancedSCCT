@@ -125,7 +125,7 @@ function SetSniperMode(bool bIsSniping)
 
 	Epc = EPlayerController(Controller);
 
-	//log("set sniper mode "@bIsSniping);
+	//log("set sniper mode " @ bIsSniping);
 	Scope.ToggleScope(bIsSniping);
 	SetAccuracy();
 
@@ -165,7 +165,7 @@ event bool IsInScopeMode(out rotator ViewRotation)
 // ----------------------------------------------------------------------
 function Link(ESecondaryAmmo Ammo)
 {
-	//log("Linking to:"@Launcher@"OldAmmo:"@Launcher.SecondaryAmmo@"NewAmmo:"@Ammo);
+	//log("Linking to:" @ Launcher @ "OldAmmo:" @ Launcher.SecondaryAmmo @ "NewAmmo:" @ Ammo);
 	if (Launcher == None)
 		log("EMainGun::Link ERROR, can't assign a secondary ammo if launcher is not active");
 
@@ -189,13 +189,13 @@ function Link(ESecondaryAmmo Ammo)
 function bool SwitchROF()
 {
 	// switch ROF
-	//if( IsSniperActive() )
+	//if (IsSniperActive())
 	//	return false;
 
 	switch (eROFMode)
 	{
-		case ROF_Single : eROFMode = ROF_Auto; break;
-		case ROF_Auto :	eROFMode = ROF_Single; break;
+		case ROF_Single: eROFMode = ROF_Auto; break;
+		case ROF_Auto:	eROFMode = ROF_Single; break;
 	}
 
 	return true;
@@ -265,7 +265,7 @@ function bool Reload()
 
 function bool ReloadAttach()
 {
-	//log("Reload Attach"@Controller@Controller.MayReload()@ActiveAttach@ActiveAttach.MayReload());
+	//log("Reload Attach" @ Controller @ Controller.MayReload() @ ActiveAttach @ ActiveAttach.MayReload());
 	if (Controller != None && Controller.MayReload() &&
 		ActiveAttach != None && ActiveAttach.MayReload())
 	{
@@ -334,7 +334,7 @@ state s_ReloadingSecondary
 	}
 	function StepReload(int step)
 	{
-		//log("MainGun StepReload"@Step);
+		//log("MainGun StepReload" @ Step);
 		if (step == 1)
 			ActiveAttach.StepReload(RS_Ammo);
 	}

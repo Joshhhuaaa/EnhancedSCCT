@@ -105,7 +105,7 @@ function Resized()
 	colColumn = FirstColumn;
 	while (colColumn != None)
 	{
-		colColumn.WinLeft = Offset ;
+		colColumn.WinLeft = Offset;
 		colColumn.WinTop = 0;
 		colColumn.WinHeight = WinHeight;
 		Offset = Offset + colColumn.WinWidth;

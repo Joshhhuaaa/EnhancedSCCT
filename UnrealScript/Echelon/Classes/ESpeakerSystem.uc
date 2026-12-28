@@ -20,7 +20,7 @@ function PostBeginPlay()
 	bIgnoreStasis = true;
 	Disabled = false;
 
-	for (j = 0; j < SpeakerList.Length ; j++)
+	for (j = 0; j < SpeakerList.Length; j++)
 	{
 		if (EGameplayObject(SpeakerList[j]) != None)
 		{
@@ -36,7 +36,7 @@ function PlayEventOnActiveSpeakers(Sound SndEvent)
 	local bool ShouldPlay;
 	local EGameplayObject GO;
 
-	for (i = 0; i < SpeakerList.Length ; i++)
+	for (i = 0; i < SpeakerList.Length; i++)
 	{
 		ShouldPlay = false;
 
@@ -112,7 +112,7 @@ function Trigger(actor Other, pawn EventInstigator, optional Name EventID)
 	else
 	{
 		//Stop all other events
-		for (i = 0; i < SpeakerList.Length ; i++)
+		for (i = 0; i < SpeakerList.Length; i++)
 		{
 			SpeakerList[i].StopAllSoundsActor(false);
 		}

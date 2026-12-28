@@ -31,7 +31,7 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "RadioOnOff =" @ RadioOnOff $ "LINE_BREAK" ;
+    strOutput = strOutput @ "RadioOnOff =" @ RadioOnOff $ "LINE_BREAK";
 
     return strOutput;
 }

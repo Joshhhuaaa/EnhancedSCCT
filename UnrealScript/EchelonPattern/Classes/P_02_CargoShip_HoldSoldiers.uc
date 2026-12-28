@@ -34,7 +34,7 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "PumpActivatedBySomeOne =" @ PumpActivatedBySomeOne $ "LINE_BREAK" ;
+    strOutput = strOutput @ "PumpActivatedBySomeOne =" @ PumpActivatedBySomeOne $ "LINE_BREAK";
 
     return strOutput;
 }

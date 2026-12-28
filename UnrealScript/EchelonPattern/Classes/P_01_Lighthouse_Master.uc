@@ -43,14 +43,14 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "ExtractionActivated =" @ ExtractionActivated $ "LINE_BREAK" ;
-    strOutput = strOutput @ "HighFlyerTakenOut =" @ HighFlyerTakenOut $ "LINE_BREAK" ;
-    strOutput = strOutput @ "HighTechGunCommTriggered =" @ HighTechGunCommTriggered $ "LINE_BREAK" ;
-    strOutput = strOutput @ "LighthouseLight =" @ LighthouseLight $ "LINE_BREAK" ;
-    strOutput = strOutput @ "LighthouseLightLowered =" @ LighthouseLightLowered $ "LINE_BREAK" ;
-    strOutput = strOutput @ "LightShot =" @ LightShot $ "LINE_BREAK" ;
-    strOutput = strOutput @ "OceanRaised =" @ OceanRaised $ "LINE_BREAK" ;
-    strOutput = strOutput @ "TortureTriggered =" @ TortureTriggered $ "LINE_BREAK" ;
+    strOutput = strOutput @ "ExtractionActivated =" @ ExtractionActivated $ "LINE_BREAK";
+    strOutput = strOutput @ "HighFlyerTakenOut =" @ HighFlyerTakenOut $ "LINE_BREAK";
+    strOutput = strOutput @ "HighTechGunCommTriggered =" @ HighTechGunCommTriggered $ "LINE_BREAK";
+    strOutput = strOutput @ "LighthouseLight =" @ LighthouseLight $ "LINE_BREAK";
+    strOutput = strOutput @ "LighthouseLightLowered =" @ LighthouseLightLowered $ "LINE_BREAK";
+    strOutput = strOutput @ "LightShot =" @ LightShot $ "LINE_BREAK";
+    strOutput = strOutput @ "OceanRaised =" @ OceanRaised $ "LINE_BREAK";
+    strOutput = strOutput @ "TortureTriggered =" @ TortureTriggered $ "LINE_BREAK";
 
     return strOutput;
 }

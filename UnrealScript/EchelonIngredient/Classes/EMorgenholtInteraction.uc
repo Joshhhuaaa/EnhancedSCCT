@@ -5,7 +5,7 @@ var() name	MorgenholtPatternID, MorgenholtShootLabel, MorgenholtDigLabel;
 function Trigger(Actor Other, Pawn EventInstigator, optional name EventID)
 {
 	Super.Trigger(Other, EventInstigator, EventID);
-	//log("TRIGGER"@MorgenholtShootLabel@MorgenholtPatternID@MorgenholtShootLabel);
+	//log("TRIGGER" @ MorgenholtShootLabel @ MorgenholtPatternID @ MorgenholtShootLabel);
 	if (EventID == 'EVENT_MorgenholtDamage')
 		EchelonLevelInfo(Level).SendPatternEvent(MorgenholtPatternID, MorgenholtShootLabel);
 }

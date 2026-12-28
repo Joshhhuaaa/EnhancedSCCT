@@ -28,8 +28,8 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "AlreadyDone =" @ AlreadyDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "UnconsciousAlreadySayed =" @ UnconsciousAlreadySayed $ "LINE_BREAK" ;
+    strOutput = strOutput @ "AlreadyDone =" @ AlreadyDone $ "LINE_BREAK";
+    strOutput = strOutput @ "UnconsciousAlreadySayed =" @ UnconsciousAlreadySayed $ "LINE_BREAK";
 
     return strOutput;
 }

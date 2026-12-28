@@ -24,15 +24,15 @@ event PreBeginPlay()
 performing a latent MoveToward() */
 /*event UpdateTactics()
 {
-	if ( bTacticalDir )
+	if (bTacticalDir)
 	{
 		bTacticalDir = false;
-		bNoTact = ( FRand() < 0.3 );
+		bNoTact = (FRand() < 0.3);
 	}
 	else
 	{
 		bTacticalDir = true;
-		bNoTact = ( FRand() < 0.3 );
+		bNoTact = (FRand() < 0.3);
 	}
 }*/
 

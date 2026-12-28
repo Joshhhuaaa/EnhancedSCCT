@@ -182,7 +182,7 @@ state s_Sneaking
 			clamped_yaw	   += delta_damping;
 			clamped_yaw		= CenterToZero(clamped_yaw);
 
-			//Log("start["$start_rotation.yaw$"] range["$65535/4$"] clamped_yaw["$clamped_yaw$"] IsInRange"@IsInRange(start_rotation.yaw, 65535/4, clamped_yaw));
+			//Log("start[" $ start_rotation.yaw $ "] range[" $ 65535 / 4 $ "] clamped_yaw[" $ clamped_yaw $ "] IsInRange" @ IsInRange(start_rotation.yaw, 65535 / 4, clamped_yaw));
 			if (IsInRange(start_rotation.yaw, valid_range, clamped_yaw))
 			{
 				camera_rotation.yaw	   =  clamped_yaw;
@@ -207,8 +207,8 @@ state s_Sneaking
 			clamped_yaw	       += Epc.aTurn * Damping * 2;		//2 adjust the speed faster
 			clamped_yaw	 	    = CenterToZero(clamped_yaw);
 
-			//Log("start["$start_pitch$"] range["$valid_range$"] clamped_pitch["$clamped_pitch$"] IsInRange"@IsInRange(start_pitch, valid_range, clamped_pitch));
-			//Log("delta_damping["$delta_damping$"] lookup["$Epc.aLookUp$"] Damping["$Damping$"]");
+			//Log("start[" $ start_pitch $ "] range[" $ valid_range $ "] clamped_pitch[" $ clamped_pitch $ "] IsInRange" @ IsInRange(start_pitch, valid_range, clamped_pitch));
+			//Log("delta_damping[" $ delta_damping $ "] lookup[" $ Epc.aLookUp $ "] Damping[" $ Damping $ "]");
 			bTemp = false;
 			if (bAboveTrap)
 			{
@@ -247,7 +247,7 @@ state s_Sneaking
 		delta = previous_rotation - camera_rotation;
 		if (delta != Rot(0, 0, 0))
 		{
-			//log("rumble "$delta.pitch$" "$delta.yaw$" "$damping$" "$(FMax(Abs(delta.pitch), Abs(delta.yaw))/Damping) * 0.25 + 0.1);
+			//log("rumble " $ delta.pitch $ " " $ delta.yaw $ " " $ damping $ " " $ (FMax(Abs(delta.pitch), Abs(delta.yaw)) / Damping) * 0.25 + 0.1);
 			EPC.RumbleVibrate(0.07f, FClamp((FMax(Abs(delta.pitch), Abs(delta.yaw)) / Damping) * 0.25 + 0.1, 0.0f, 0.25f), 0.0);
 		}
 

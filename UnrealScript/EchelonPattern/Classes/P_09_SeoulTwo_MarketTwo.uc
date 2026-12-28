@@ -35,8 +35,8 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "gil_run =" @ gil_run $ "LINE_BREAK" ;
-    strOutput = strOutput @ "NK_Out =" @ NK_Out $ "LINE_BREAK" ;
+    strOutput = strOutput @ "gil_run =" @ gil_run $ "LINE_BREAK";
+    strOutput = strOutput @ "NK_Out =" @ NK_Out $ "LINE_BREAK";
 
     return strOutput;
 }

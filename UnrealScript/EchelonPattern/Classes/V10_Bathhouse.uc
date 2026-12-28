@@ -31,27 +31,27 @@ function String GetLevelVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "Bomb_01_Defused =" @ Bomb_01_Defused $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Bomb_01_Timed_Out =" @ Bomb_01_Timed_Out $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Bomb_02_Defused =" @ Bomb_02_Defused $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Bomb_02_Timed_Out =" @ Bomb_02_Timed_Out $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Bomb_03_Defused =" @ Bomb_03_Defused $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Bomb_03_Timed_Out =" @ Bomb_03_Timed_Out $ "LINE_BREAK" ;
-    strOutput = strOutput @ "BombDefusalCompleted =" @ BombDefusalCompleted $ "LINE_BREAK" ;
-    strOutput = strOutput @ "BonusObjectiveCompleted =" @ BonusObjectiveCompleted $ "LINE_BREAK" ;
-    strOutput = strOutput @ "ComSummaryModeActive =" @ ComSummaryModeActive $ "LINE_BREAK" ;
-    strOutput = strOutput @ "ISDF_Located =" @ ISDF_Located $ "LINE_BREAK" ;
-    strOutput = strOutput @ "LightShuttersPatternNumber =" @ LightShuttersPatternNumber $ "LINE_BREAK" ;
-    strOutput = strOutput @ "MeetingPlaying =" @ MeetingPlaying $ "LINE_BREAK" ;
-    strOutput = strOutput @ "MeetingReady =" @ MeetingReady $ "LINE_BREAK" ;
-    strOutput = strOutput @ "OBJ_10_P_10 =" @ OBJ_10_P_10 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "OppObjCompleted =" @ OppObjCompleted $ "LINE_BREAK" ;
-    strOutput = strOutput @ "PrivateBaths_Conversation01_Playing =" @ PrivateBaths_Conversation01_Playing $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Reception_Conversation01_Playing =" @ Reception_Conversation01_Playing $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SamKiller =" @ SamKiller $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SecondaryObjCompleted =" @ SecondaryObjCompleted $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SpyRoomConvEndedNormally =" @ SpyRoomConvEndedNormally $ "LINE_BREAK" ;
-    strOutput = strOutput @ "UpdateLightShuttersPattern =" @ UpdateLightShuttersPattern $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Bomb_01_Defused =" @ Bomb_01_Defused $ "LINE_BREAK";
+    strOutput = strOutput @ "Bomb_01_Timed_Out =" @ Bomb_01_Timed_Out $ "LINE_BREAK";
+    strOutput = strOutput @ "Bomb_02_Defused =" @ Bomb_02_Defused $ "LINE_BREAK";
+    strOutput = strOutput @ "Bomb_02_Timed_Out =" @ Bomb_02_Timed_Out $ "LINE_BREAK";
+    strOutput = strOutput @ "Bomb_03_Defused =" @ Bomb_03_Defused $ "LINE_BREAK";
+    strOutput = strOutput @ "Bomb_03_Timed_Out =" @ Bomb_03_Timed_Out $ "LINE_BREAK";
+    strOutput = strOutput @ "BombDefusalCompleted =" @ BombDefusalCompleted $ "LINE_BREAK";
+    strOutput = strOutput @ "BonusObjectiveCompleted =" @ BonusObjectiveCompleted $ "LINE_BREAK";
+    strOutput = strOutput @ "ComSummaryModeActive =" @ ComSummaryModeActive $ "LINE_BREAK";
+    strOutput = strOutput @ "ISDF_Located =" @ ISDF_Located $ "LINE_BREAK";
+    strOutput = strOutput @ "LightShuttersPatternNumber =" @ LightShuttersPatternNumber $ "LINE_BREAK";
+    strOutput = strOutput @ "MeetingPlaying =" @ MeetingPlaying $ "LINE_BREAK";
+    strOutput = strOutput @ "MeetingReady =" @ MeetingReady $ "LINE_BREAK";
+    strOutput = strOutput @ "OBJ_10_P_10 =" @ OBJ_10_P_10 $ "LINE_BREAK";
+    strOutput = strOutput @ "OppObjCompleted =" @ OppObjCompleted $ "LINE_BREAK";
+    strOutput = strOutput @ "PrivateBaths_Conversation01_Playing =" @ PrivateBaths_Conversation01_Playing $ "LINE_BREAK";
+    strOutput = strOutput @ "Reception_Conversation01_Playing =" @ Reception_Conversation01_Playing $ "LINE_BREAK";
+    strOutput = strOutput @ "SamKiller =" @ SamKiller $ "LINE_BREAK";
+    strOutput = strOutput @ "SecondaryObjCompleted =" @ SecondaryObjCompleted $ "LINE_BREAK";
+    strOutput = strOutput @ "SpyRoomConvEndedNormally =" @ SpyRoomConvEndedNormally $ "LINE_BREAK";
+    strOutput = strOutput @ "UpdateLightShuttersPattern =" @ UpdateLightShuttersPattern $ "LINE_BREAK";
 
     return strOutput;
 }

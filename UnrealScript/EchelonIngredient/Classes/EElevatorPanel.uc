@@ -80,26 +80,26 @@ event UpdateDisplays(int FloorNumber)
 	local int i;
 /*
 	// Set B if under 0 else stay None
-	if( FloorNumber < 0 )
+	if (FloorNumber < 0)
 		NewDigit1 = StaticMesh'keypad_Bdigit';
 
-	switch( Abs(FloorNumber) )
+	switch (Abs(FloorNumber))
 	{
-	case 0 : NewDigit0 = StaticMesh'keypad_Gdigit'; break;
-	case 1 : NewDigit0 = StaticMesh'keypad_1digit'; break;
-	case 2 : NewDigit0 = StaticMesh'keypad_2digit'; break;
-	case 3 : NewDigit0 = StaticMesh'keypad_3digit'; break;
-	case 4 : NewDigit0 = StaticMesh'keypad_4digit'; break;
-	case 5 : NewDigit0 = StaticMesh'keypad_5digit'; break;
-	case 6 : NewDigit0 = StaticMesh'keypad_6digit'; break;
-	case 7 : NewDigit0 = StaticMesh'keypad_7digit'; break;
-	case 8 : NewDigit0 = StaticMesh'keypad_8digit'; break;
-	case 9 : NewDigit0 = StaticMesh'keypad_9digit'; break;
+	case 0: NewDigit0 = StaticMesh'keypad_Gdigit'; break;
+	case 1: NewDigit0 = StaticMesh'keypad_1digit'; break;
+	case 2: NewDigit0 = StaticMesh'keypad_2digit'; break;
+	case 3: NewDigit0 = StaticMesh'keypad_3digit'; break;
+	case 4: NewDigit0 = StaticMesh'keypad_4digit'; break;
+	case 5: NewDigit0 = StaticMesh'keypad_5digit'; break;
+	case 6: NewDigit0 = StaticMesh'keypad_6digit'; break;
+	case 7: NewDigit0 = StaticMesh'keypad_7digit'; break;
+	case 8: NewDigit0 = StaticMesh'keypad_8digit'; break;
+	case 9: NewDigit0 = StaticMesh'keypad_9digit'; break;
 	}
 
-	//Log("Updating displays to floor["$FloorNumber$"] mesh["$NewDigit$"]");
+	//Log("Updating displays to floor[" $ FloorNumber $ "] mesh[" $ NewDigit $ "]");
 
-	for( i=0; i<Displays.Length; i++ )
+	for (i = 0; i < Displays.Length; i++)
 		Displays[i].UpdateDisplays(NewDigit0, NewDigit1);
 
 	// Change my mesh
@@ -112,7 +112,7 @@ auto state s_Idle
 {
 	function BeginState()
 	{
-		//log(self@"s_Idle"@Interaction@LinkedHighRes);
+		//log(self @ "s_Idle" @ Interaction @ LinkedHighRes);
 		// No special display if not player
 		if (LinkedHighRes == None &&
 			Interaction != None &&
@@ -132,7 +132,7 @@ state s_Use
 {
 	function BeginState()
 	{
-		//log(self@"s_Use"@Interaction@LinkedHighRes);
+		//log(self @ "s_Use" @ Interaction @ LinkedHighRes);
 		// No special display if not player
 		if (LinkedHighRes == None &&
 			Interaction != None &&

@@ -27,7 +27,7 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "OnPatrol =" @ OnPatrol $ "LINE_BREAK" ;
+    strOutput = strOutput @ "OnPatrol =" @ OnPatrol $ "LINE_BREAK";
 
     return strOutput;
 }

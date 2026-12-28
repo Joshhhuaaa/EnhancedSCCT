@@ -266,10 +266,10 @@ function UnPossess()
 
 event Destroyed()
 {
-	/*if ( Pawn != None )
+	/*if (Pawn != None)
 	{
 		Pawn.Health = 0;
-		Pawn.Died( self, DM_None, Pawn.Location );
+		Pawn.Died(self, DM_None, Pawn.Location);
 	}*/
 	Super.Destroyed();
 	if (myHud != None)
@@ -308,7 +308,7 @@ event Destroyed()
 
 /*function HandleWalking()
 {
-	if ( Pawn != None )
+	if (Pawn != None)
 		Pawn.SetWalking((bRun != 0) || (bDuck != 0));
 }*/
 
@@ -325,12 +325,12 @@ function damageAttitudeTo(pawn Other, float Damage, EDamageType DamageType, opti
 
 /*exec function RestartLevel()
 {
-	ClientTravel( "?restart", TRAVEL_Relative, false );
+	ClientTravel("?restart", TRAVEL_Relative, false);
 }*/
 
-/*exec function LocalTravel( string URL )
+/*exec function LocalTravel(string URL)
 {
-	ClientTravel( URL, TRAVEL_Relative, true );
+	ClientTravel(URL, TRAVEL_Relative, true);
 }*/
 
 event bool SetPause(BOOL bPause)
@@ -345,7 +345,7 @@ exec function Pause()
 
 /*exec function Suicide()
 {
-	Pawn.KilledBy( None );
+	Pawn.KilledBy(None);
 }*/
 
 function Restart()
@@ -391,14 +391,14 @@ native(547) final function StopRenderWorld(bool b);
 // ***********************************************************************************************
 // * BEGIN UBI MODIF
 // ***********************************************************************************************
-/*event PlayerCalcEye( out vector EyeLocation, out rotator EyeRotation )
+/*event PlayerCalcEye(out vector EyeLocation, out rotator EyeRotation)
 {
-	local vector X,Y,Z;
+	local vector X, Y, Z;
 	EyeRotation = Pawn.GetViewRotation();
-	GetAxes(EyeRotation, X,Y,Z);
+	GetAxes(EyeRotation, X, Y, Z);
 	EyeLocation = Pawn.Location;
-	EyeLocation.Z += Pawn.CollisionHeight*0.8;
-	EyeLocation += X*Pawn.CollisionRadius/2;
+	EyeLocation.Z += Pawn.CollisionHeight * 0.8;
+	EyeLocation += X * Pawn.CollisionRadius / 2;
 }*/
 // ***********************************************************************************************
 // * END UBI MODIF

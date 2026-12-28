@@ -27,7 +27,7 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "IsHeAtPointA =" @ IsHeAtPointA $ "LINE_BREAK" ;
+    strOutput = strOutput @ "IsHeAtPointA =" @ IsHeAtPointA $ "LINE_BREAK";
 
     return strOutput;
 }

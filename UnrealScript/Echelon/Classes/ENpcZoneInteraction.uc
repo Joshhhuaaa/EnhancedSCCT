@@ -99,7 +99,7 @@ state s_NpcSpeechInteraction
 	}
 
 	// Called from pattern on Pawn then here to start a conversation
-	function Trigger(actor Other, pawn EventInstigator , optional Name EventID)
+	function Trigger(actor Other, pawn EventInstigator, optional Name EventID)
 	{
 		// multiplayer tentative.. use EventInstigator instead of pPlayer directly
 		Touch(EventInstigator);
@@ -169,7 +169,7 @@ state s_NpcInert
 		Pos = Npc.Location;
 		Pos.Z += 20.0;
 
-		//if ( !Npc.bNoPickupInteraction )
+		//if (!Npc.bNoPickupInteraction)
 		//{
 		SetCollision(true);
 		SetBase(None);

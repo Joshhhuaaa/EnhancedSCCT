@@ -29,7 +29,7 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "OfficeProjectorProgress =" @ OfficeProjectorProgress $ "LINE_BREAK" ;
+    strOutput = strOutput @ "OfficeProjectorProgress =" @ OfficeProjectorProgress $ "LINE_BREAK";
 
     return strOutput;
 }

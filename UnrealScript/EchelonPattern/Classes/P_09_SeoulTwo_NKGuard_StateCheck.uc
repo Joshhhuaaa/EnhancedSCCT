@@ -29,7 +29,7 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "NK_GuardOut =" @ NK_GuardOut $ "LINE_BREAK" ;
+    strOutput = strOutput @ "NK_GuardOut =" @ NK_GuardOut $ "LINE_BREAK";
 
     return strOutput;
 }

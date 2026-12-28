@@ -30,7 +30,7 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "PostDeathShocks =" @ PostDeathShocks $ "LINE_BREAK" ;
+    strOutput = strOutput @ "PostDeathShocks =" @ PostDeathShocks $ "LINE_BREAK";
 
     return strOutput;
 }

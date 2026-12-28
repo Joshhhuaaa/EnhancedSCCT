@@ -28,24 +28,24 @@ function String GetLevelVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "AbortCodesObtained =" @ AbortCodesObtained $ "LINE_BREAK" ;
-    strOutput = strOutput @ "BaseOnRedAlert =" @ BaseOnRedAlert $ "LINE_BREAK" ;
-    strOutput = strOutput @ "BIOSObjectiveComplete =" @ BIOSObjectiveComplete $ "LINE_BREAK" ;
-    strOutput = strOutput @ "DoorCodeInterogation =" @ DoorCodeInterogation $ "LINE_BREAK" ;
-    strOutput = strOutput @ "FoundFirstLog =" @ FoundFirstLog $ "LINE_BREAK" ;
-    strOutput = strOutput @ "FoundLastLog =" @ FoundLastLog $ "LINE_BREAK" ;
-    strOutput = strOutput @ "FoundSecondLog =" @ FoundSecondLog $ "LINE_BREAK" ;
-    strOutput = strOutput @ "FoundThirdLog =" @ FoundThirdLog $ "LINE_BREAK" ;
-    strOutput = strOutput @ "InsertionCommFinished =" @ InsertionCommFinished $ "LINE_BREAK" ;
-    strOutput = strOutput @ "LauncherPanelOpen =" @ LauncherPanelOpen $ "LINE_BREAK" ;
-    strOutput = strOutput @ "MissileAHacked =" @ MissileAHacked $ "LINE_BREAK" ;
-    strOutput = strOutput @ "MissileBHacked =" @ MissileBHacked $ "LINE_BREAK" ;
-    strOutput = strOutput @ "MissileObjectiveComplete =" @ MissileObjectiveComplete $ "LINE_BREAK" ;
-    strOutput = strOutput @ "PassedThroughTimerCheckpoint =" @ PassedThroughTimerCheckpoint $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SamEscaped =" @ SamEscaped $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SamHeardCriticalSpeech =" @ SamHeardCriticalSpeech $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SamInsideVolume =" @ SamInsideVolume $ "LINE_BREAK" ;
-    strOutput = strOutput @ "TimerHasBegun =" @ TimerHasBegun $ "LINE_BREAK" ;
+    strOutput = strOutput @ "AbortCodesObtained =" @ AbortCodesObtained $ "LINE_BREAK";
+    strOutput = strOutput @ "BaseOnRedAlert =" @ BaseOnRedAlert $ "LINE_BREAK";
+    strOutput = strOutput @ "BIOSObjectiveComplete =" @ BIOSObjectiveComplete $ "LINE_BREAK";
+    strOutput = strOutput @ "DoorCodeInterogation =" @ DoorCodeInterogation $ "LINE_BREAK";
+    strOutput = strOutput @ "FoundFirstLog =" @ FoundFirstLog $ "LINE_BREAK";
+    strOutput = strOutput @ "FoundLastLog =" @ FoundLastLog $ "LINE_BREAK";
+    strOutput = strOutput @ "FoundSecondLog =" @ FoundSecondLog $ "LINE_BREAK";
+    strOutput = strOutput @ "FoundThirdLog =" @ FoundThirdLog $ "LINE_BREAK";
+    strOutput = strOutput @ "InsertionCommFinished =" @ InsertionCommFinished $ "LINE_BREAK";
+    strOutput = strOutput @ "LauncherPanelOpen =" @ LauncherPanelOpen $ "LINE_BREAK";
+    strOutput = strOutput @ "MissileAHacked =" @ MissileAHacked $ "LINE_BREAK";
+    strOutput = strOutput @ "MissileBHacked =" @ MissileBHacked $ "LINE_BREAK";
+    strOutput = strOutput @ "MissileObjectiveComplete =" @ MissileObjectiveComplete $ "LINE_BREAK";
+    strOutput = strOutput @ "PassedThroughTimerCheckpoint =" @ PassedThroughTimerCheckpoint $ "LINE_BREAK";
+    strOutput = strOutput @ "SamEscaped =" @ SamEscaped $ "LINE_BREAK";
+    strOutput = strOutput @ "SamHeardCriticalSpeech =" @ SamHeardCriticalSpeech $ "LINE_BREAK";
+    strOutput = strOutput @ "SamInsideVolume =" @ SamInsideVolume $ "LINE_BREAK";
+    strOutput = strOutput @ "TimerHasBegun =" @ TimerHasBegun $ "LINE_BREAK";
 
     return strOutput;
 }

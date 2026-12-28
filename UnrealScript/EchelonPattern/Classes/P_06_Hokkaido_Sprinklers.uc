@@ -33,11 +33,11 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "sound =" @ sound $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SprinklerC_ON =" @ SprinklerC_ON $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SprinklerGardenTimeTriggered =" @ SprinklerGardenTimeTriggered $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SprinklersAB_ON =" @ SprinklersAB_ON $ "LINE_BREAK" ;
-    strOutput = strOutput @ "WindowsOpen =" @ WindowsOpen $ "LINE_BREAK" ;
+    strOutput = strOutput @ "sound =" @ sound $ "LINE_BREAK";
+    strOutput = strOutput @ "SprinklerC_ON =" @ SprinklerC_ON $ "LINE_BREAK";
+    strOutput = strOutput @ "SprinklerGardenTimeTriggered =" @ SprinklerGardenTimeTriggered $ "LINE_BREAK";
+    strOutput = strOutput @ "SprinklersAB_ON =" @ SprinklersAB_ON $ "LINE_BREAK";
+    strOutput = strOutput @ "WindowsOpen =" @ WindowsOpen $ "LINE_BREAK";
 
     return strOutput;
 }

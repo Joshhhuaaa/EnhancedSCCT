@@ -28,8 +28,8 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "AtPointA =" @ AtPointA $ "LINE_BREAK" ;
-    strOutput = strOutput @ "MCC_In =" @ MCC_In $ "LINE_BREAK" ;
+    strOutput = strOutput @ "AtPointA =" @ AtPointA $ "LINE_BREAK";
+    strOutput = strOutput @ "MCC_In =" @ MCC_In $ "LINE_BREAK";
 
     return strOutput;
 }

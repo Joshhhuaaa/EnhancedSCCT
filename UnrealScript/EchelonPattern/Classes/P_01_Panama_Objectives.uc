@@ -28,8 +28,8 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "ExtractionPanamaSetting =" @ ExtractionPanamaSetting $ "LINE_BREAK" ;
-    strOutput = strOutput @ "FirstGrilleOpen =" @ FirstGrilleOpen $ "LINE_BREAK" ;
+    strOutput = strOutput @ "ExtractionPanamaSetting =" @ ExtractionPanamaSetting $ "LINE_BREAK";
+    strOutput = strOutput @ "FirstGrilleOpen =" @ FirstGrilleOpen $ "LINE_BREAK";
 
     return strOutput;
 }

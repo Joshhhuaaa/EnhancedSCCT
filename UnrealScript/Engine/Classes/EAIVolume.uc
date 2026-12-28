@@ -56,7 +56,7 @@ function Touch(actor Other)
 
 	Super.Touch(Other);
 
-	//log(""$Other$" as TOUCH "$self);
+	//log("" $ Other $ " as TOUCH " $ self);
 	if (!Other.bIsPlayerPawn && PawnTrigger == None || Other.bIsPlayerPawn && PawnTrigger != None)
 	{
 		return;
@@ -76,7 +76,7 @@ function Touch(actor Other)
 		//If we have a Pattern to launch, do it!
 		if (PatternID != '' && JumpLabel != '')
 		{
-			Level.SendPatternEvent(PatternID , JumpLabel , Pawn(Other).Controller);
+			Level.SendPatternEvent(PatternID, JumpLabel, Pawn(Other).Controller);
 		}
 
 		//If we have a Dynamic Event to Trigger, do it!
@@ -98,7 +98,7 @@ function PawnEnteredVolume(Pawn P)
 	if (!(bAllReadyBeenTrigged && bTriggerOnlyOnce) && (P.bIsPlayerPawn) && (PEPatternID != '') && (PEJumpLabel != ''))
 	{
 		bAllReadyBeenTrigged = true;
-		Level.SendPatternEvent(PEPatternID, PEJumpLabel , P.Controller);
+		Level.SendPatternEvent(PEPatternID, PEJumpLabel, P.Controller);
 	}
 }
 

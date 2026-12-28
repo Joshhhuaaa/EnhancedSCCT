@@ -37,13 +37,13 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "CaveExplorersActivated =" @ CaveExplorersActivated $ "LINE_BREAK" ;
-    strOutput = strOutput @ "ConversationSequenceCount =" @ ConversationSequenceCount $ "LINE_BREAK" ;
-    strOutput = strOutput @ "QuintonBusy =" @ QuintonBusy $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Singer =" @ Singer $ "LINE_BREAK" ;
-    strOutput = strOutput @ "StefanoBusy =" @ StefanoBusy $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Talker =" @ Talker $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Whistler =" @ Whistler $ "LINE_BREAK" ;
+    strOutput = strOutput @ "CaveExplorersActivated =" @ CaveExplorersActivated $ "LINE_BREAK";
+    strOutput = strOutput @ "ConversationSequenceCount =" @ ConversationSequenceCount $ "LINE_BREAK";
+    strOutput = strOutput @ "QuintonBusy =" @ QuintonBusy $ "LINE_BREAK";
+    strOutput = strOutput @ "Singer =" @ Singer $ "LINE_BREAK";
+    strOutput = strOutput @ "StefanoBusy =" @ StefanoBusy $ "LINE_BREAK";
+    strOutput = strOutput @ "Talker =" @ Talker $ "LINE_BREAK";
+    strOutput = strOutput @ "Whistler =" @ Whistler $ "LINE_BREAK";
 
     return strOutput;
 }

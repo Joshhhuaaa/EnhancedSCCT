@@ -30,8 +30,8 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "Interro_About_Primary =" @ Interro_About_Primary $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Interro_About_Secondary =" @ Interro_About_Secondary $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Interro_About_Primary =" @ Interro_About_Primary $ "LINE_BREAK";
+    strOutput = strOutput @ "Interro_About_Secondary =" @ Interro_About_Secondary $ "LINE_BREAK";
 
     return strOutput;
 }

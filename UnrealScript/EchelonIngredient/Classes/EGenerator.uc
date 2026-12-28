@@ -87,7 +87,7 @@ auto state() s_On
 	{
 		local float speed;
 		Super.Tick(deltaTime);
-		//screenlog(getenum(enum'eGeneratorHeat',egenheat)@"HEat:"$HeatIntensity@"default"$default.HeatIntensity);
+		//screenlog(getenum(enum'eGeneratorHeat', egenheat) @ "HEat:" $ HeatIntensity @ "default" $ default.HeatIntensity);
 		if (eGenHeat == eGeneratorHeat_None)
 			return;
 		if (eGenHeat == eGeneratorHeat_HeatUp)
@@ -104,7 +104,7 @@ auto state() s_On
 	}
 
 SlowStart:
-	//log("SlowStart"@fPowerUpTime);
+	//log("SlowStart" @ fPowerUpTime);
 	if (fPowerUpTime > 0)
 	{
 		eGenHeat = eGeneratorHeat_HeatUp;
@@ -119,7 +119,7 @@ SlowStart:
 	Stop;
 
 SlowStop:
-	//log("SlowStop"@fPowerDownTime);
+	//log("SlowStop" @ fPowerDownTime);
 	if (bPierced)
 	{
 		if (fPierceDownTime > 0)

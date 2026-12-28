@@ -36,14 +36,14 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "ComputerFoundLongPlayed =" @ ComputerFoundLongPlayed $ "LINE_BREAK" ;
-    strOutput = strOutput @ "DataObjSet =" @ DataObjSet $ "LINE_BREAK" ;
-    strOutput = strOutput @ "HighTechGunPremature =" @ HighTechGunPremature $ "LINE_BREAK" ;
-    strOutput = strOutput @ "LambertMorgenholtSpeechInterrupted =" @ LambertMorgenholtSpeechInterrupted $ "LINE_BREAK" ;
-    strOutput = strOutput @ "LambertTemporaryPause =" @ LambertTemporaryPause $ "LINE_BREAK" ;
-    strOutput = strOutput @ "MorgenholtInteractShot =" @ MorgenholtInteractShot $ "LINE_BREAK" ;
-    strOutput = strOutput @ "ScratchLacerdaIntServ =" @ ScratchLacerdaIntServ $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SkipNote =" @ SkipNote $ "LINE_BREAK" ;
+    strOutput = strOutput @ "ComputerFoundLongPlayed =" @ ComputerFoundLongPlayed $ "LINE_BREAK";
+    strOutput = strOutput @ "DataObjSet =" @ DataObjSet $ "LINE_BREAK";
+    strOutput = strOutput @ "HighTechGunPremature =" @ HighTechGunPremature $ "LINE_BREAK";
+    strOutput = strOutput @ "LambertMorgenholtSpeechInterrupted =" @ LambertMorgenholtSpeechInterrupted $ "LINE_BREAK";
+    strOutput = strOutput @ "LambertTemporaryPause =" @ LambertTemporaryPause $ "LINE_BREAK";
+    strOutput = strOutput @ "MorgenholtInteractShot =" @ MorgenholtInteractShot $ "LINE_BREAK";
+    strOutput = strOutput @ "ScratchLacerdaIntServ =" @ ScratchLacerdaIntServ $ "LINE_BREAK";
+    strOutput = strOutput @ "SkipNote =" @ SkipNote $ "LINE_BREAK";
 
     return strOutput;
 }
