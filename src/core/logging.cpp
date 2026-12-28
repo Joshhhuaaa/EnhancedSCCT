@@ -181,6 +181,30 @@ namespace
             spdlog::warn("GPU: EnumDisplayDevices returned nothing");
     }
 
+    void LogOtherASIs(const std::filesystem::path& asiPath)
+    {
+        for (const wchar_t* folder : { L"", L"plugins", L"scripts", L"update" })
+        {
+            std::error_code ec;
+            for (std::filesystem::recursive_directory_iterator it(sExePath / folder, ec), end; it != end; it.increment(ec))
+            {
+                if (!*folder || it.depth() > 0)
+                    it.disable_recursion_pending();
+
+                const auto& path = it->path();
+                std::error_code entryError;
+                if (_wcsicmp(path.extension().c_str(), L".asi") != 0 || !it->is_regular_file(entryError) ||
+                    std::filesystem::equivalent(path, asiPath, entryError))
+                    continue;
+
+                const auto name = path.filename().wstring();
+                const bool incompatible = name.find(L"WidescreenFix") != std::wstring::npos || name.find(L"FusionFix") != std::wstring::npos;
+                spdlog::warn("Detected another .asi file: {}{}", path.lexically_proximate(sExePath),
+                    incompatible ? ". This is not compatible with " APP_NAME " and may cause issues until it is removed." : "");
+            }
+        }
+    }
+
     bool IsLocalAddress(const int (&octet)[4])
     {
         return octet[0] == 0 || octet[0] == 10 || octet[0] == 127 || (octet[0] == 169 && octet[1] == 254) ||
@@ -332,6 +356,7 @@ void Logging::LogSystemInfo()
     spdlog::info("ASI: {} (base 0x{:08X})",
         std::filesystem::path(module).lexically_proximate(sExePath),
         reinterpret_cast<uintptr_t>(baseModule));
+    LogOtherASIs(module);
 
     auto game = FileVersion(sExePath / sExeName);
     spdlog::info("Game: {}{} (base 0x{:08X})", sExeName,
