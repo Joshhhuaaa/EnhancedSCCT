@@ -12,7 +12,6 @@ var int ForkliftEastUp;
 var int ForkliftWestUp;
 var int SamHackedElevator;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

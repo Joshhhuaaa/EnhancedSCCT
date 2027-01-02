@@ -11,7 +11,6 @@ var int Before_played;
 var int Disrupted_played;
 var int Sam_seen_played;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

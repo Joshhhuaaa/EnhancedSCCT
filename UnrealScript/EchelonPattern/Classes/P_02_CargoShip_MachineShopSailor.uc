@@ -10,7 +10,6 @@ class P_02_CargoShip_MachineShopSailor extends EPattern;
 var int EmitterActive;
 var int NPCDeadOrKo;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

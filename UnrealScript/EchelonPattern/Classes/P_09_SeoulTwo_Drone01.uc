@@ -7,7 +7,6 @@ class P_09_SeoulTwo_Drone01 extends EPattern;
 
 var int drone2b_patrol;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

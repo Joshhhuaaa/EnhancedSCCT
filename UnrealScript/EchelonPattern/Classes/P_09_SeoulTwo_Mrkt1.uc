@@ -7,7 +7,6 @@ class P_09_SeoulTwo_Mrkt1 extends EPattern;
 
 var int sniper;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

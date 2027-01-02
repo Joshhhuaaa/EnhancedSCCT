@@ -7,7 +7,6 @@ class P_11_KokuboSosho_WaitsMasakazu extends EPattern;
 
 var int MasakazuPatrols;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

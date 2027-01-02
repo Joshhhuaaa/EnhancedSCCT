@@ -12,7 +12,6 @@ var int FirstPartLacerdaNotFoundDone;
 var int SecondPartLacerdaFoundDone;
 var int SecondPartLacerdaNotFoundDone;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

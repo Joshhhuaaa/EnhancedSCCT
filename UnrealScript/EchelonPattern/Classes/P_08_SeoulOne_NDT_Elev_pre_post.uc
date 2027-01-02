@@ -8,7 +8,6 @@ class P_08_SeoulOne_NDT_Elev_pre_post extends EPattern;
 var int NPC1_ps_done;
 var int NPC2_ps_done;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

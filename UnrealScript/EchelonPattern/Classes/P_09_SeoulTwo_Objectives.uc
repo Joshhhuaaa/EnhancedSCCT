@@ -19,7 +19,6 @@ var int RadarDdisabled;
 var int RadarEdisabled;
 var int uav_obj;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

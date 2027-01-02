@@ -9,7 +9,6 @@ class P_05_Displace01_InterroServElevator extends EPattern;
 
 var int InterroComplete;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

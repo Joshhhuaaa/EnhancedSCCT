@@ -7,7 +7,6 @@ class P_03_Chemical_MissileRoom extends EPattern;
 
 var int MissileRoomConversationAborted;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

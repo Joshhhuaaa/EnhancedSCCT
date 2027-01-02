@@ -11,7 +11,6 @@ class P_04_GCS_ConvCellPhoneChu extends EPattern;
 
 var int AlreadyPlayed;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

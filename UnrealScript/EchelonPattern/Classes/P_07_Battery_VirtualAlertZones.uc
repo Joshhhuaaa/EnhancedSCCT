@@ -8,7 +8,6 @@ class P_07_Battery_VirtualAlertZones extends EPattern;
 var int IsBedroomStressed;
 var int IsOfficeStressed;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

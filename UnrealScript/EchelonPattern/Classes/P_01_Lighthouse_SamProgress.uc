@@ -9,7 +9,6 @@ class P_01_Lighthouse_SamProgress extends EPattern;
 
 var int SaidDark;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

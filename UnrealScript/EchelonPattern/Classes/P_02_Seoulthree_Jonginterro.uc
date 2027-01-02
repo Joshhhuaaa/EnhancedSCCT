@@ -9,7 +9,6 @@ class P_02_Seoulthree_Jonginterro extends EPattern;
 
 var int interro;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

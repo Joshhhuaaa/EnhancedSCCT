@@ -13,7 +13,6 @@ var int BombBCommDone;
 var int BombCCommDone;
 var int ScareChuCommDone;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

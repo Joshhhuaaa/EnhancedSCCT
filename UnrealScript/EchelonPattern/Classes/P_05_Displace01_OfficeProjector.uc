@@ -9,7 +9,6 @@ class P_05_Displace01_OfficeProjector extends EPattern;
 
 var int OfficeProjectorProgress;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

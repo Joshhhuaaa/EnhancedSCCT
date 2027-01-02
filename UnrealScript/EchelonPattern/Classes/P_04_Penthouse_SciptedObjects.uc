@@ -11,7 +11,6 @@ var int Elevator_volume_disable;
 var int helico_is_coming;
 var int legumes;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

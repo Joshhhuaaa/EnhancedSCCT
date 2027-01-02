@@ -14,7 +14,6 @@ var int Singer;
 var int Talker;
 var int Whistler;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

@@ -9,7 +9,6 @@ class P_02_Seoulthree_fake_jong_interro extends EPattern;
 
 var int inter;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

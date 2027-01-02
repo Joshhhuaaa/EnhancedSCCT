@@ -11,7 +11,6 @@ var int FromLockers;
 var int FromMainBath;
 var int PatternPlayed;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

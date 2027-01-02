@@ -10,7 +10,6 @@ class P_04_Penthouse_InterroPatioGuard extends EPattern;
 var int Interro_About_Primary;
 var int Interro_About_Secondary;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

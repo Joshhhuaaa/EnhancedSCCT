@@ -10,7 +10,6 @@ class P_09_SeoulTwo_Laser extends EPattern;
 var int airstrike_one;
 var int interupt_convo;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

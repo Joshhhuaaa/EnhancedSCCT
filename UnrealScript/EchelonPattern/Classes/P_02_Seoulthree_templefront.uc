@@ -10,7 +10,6 @@ class P_02_Seoulthree_templefront extends EPattern;
 var int light_flash;
 var int look_tanky;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

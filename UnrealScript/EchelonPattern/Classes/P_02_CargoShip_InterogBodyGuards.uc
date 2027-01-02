@@ -9,7 +9,6 @@ class P_02_CargoShip_InterogBodyGuards extends EPattern;
 
 var int intergFinished;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

@@ -9,7 +9,6 @@ class P_08_SeoulOne_Interro_NDT_C4_Sol extends EPattern;
 
 var int Interro_Played;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

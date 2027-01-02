@@ -7,7 +7,6 @@ class P_09_SeoulTwo_SKAlley extends EPattern;
 
 var int SKalley_on;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

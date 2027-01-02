@@ -9,7 +9,6 @@ class P_11_KokuboSosho_InterroFirstTunnel extends EPattern;
 
 var int TalkedOnceFirstTunnel;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

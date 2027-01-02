@@ -7,7 +7,6 @@ class P_07_Battery_GPlayBatteryEastHall extends EPattern;
 
 var int AlreadySetOff;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

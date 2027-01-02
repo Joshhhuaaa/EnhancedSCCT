@@ -9,7 +9,6 @@ class P_03_Bank_GardenSensors extends EPattern;
 
 var int FountainOn;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

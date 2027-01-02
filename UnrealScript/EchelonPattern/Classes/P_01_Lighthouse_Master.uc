@@ -16,7 +16,6 @@ var int LightShot;
 var int OceanRaised;
 var int TortureTriggered;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

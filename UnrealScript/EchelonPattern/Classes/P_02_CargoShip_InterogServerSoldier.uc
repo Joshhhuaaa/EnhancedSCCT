@@ -9,7 +9,6 @@ class P_02_CargoShip_InterogServerSoldier extends EPattern;
 
 var int InterogationFinished;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

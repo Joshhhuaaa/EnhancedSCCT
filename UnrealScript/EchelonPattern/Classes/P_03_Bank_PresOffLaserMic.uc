@@ -9,7 +9,6 @@ class P_03_Bank_PresOffLaserMic extends EPattern;
 
 var int FanSaid;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

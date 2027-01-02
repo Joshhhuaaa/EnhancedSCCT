@@ -10,7 +10,6 @@ class P_07_Battery_GPlayCmdCenter extends EPattern;
 var int PlayedOnce;
 var int SamHearCriticalSpeech;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

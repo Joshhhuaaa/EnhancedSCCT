@@ -9,7 +9,6 @@ class P_03_Bank_InterroGarden extends EPattern;
 
 var int GardenTalkedOnce;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

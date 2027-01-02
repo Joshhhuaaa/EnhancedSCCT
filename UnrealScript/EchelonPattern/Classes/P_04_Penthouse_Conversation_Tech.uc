@@ -10,7 +10,6 @@ class P_04_Penthouse_Conversation_Tech extends EPattern;
 
 var int guard_disturbed;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

@@ -9,7 +9,6 @@ class P_09_SeoulTwo_Bombdrop extends EPattern;
 
 var int drop_played;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

@@ -8,7 +8,6 @@ class P_04_Penthouse_SamPosition extends EPattern;
 var int Greenhouse_ok;
 var int Patio_ok;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

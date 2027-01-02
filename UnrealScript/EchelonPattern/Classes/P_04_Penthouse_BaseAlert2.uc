@@ -7,7 +7,6 @@ class P_04_Penthouse_BaseAlert2 extends EPattern;
 
 var int Ambush_done2;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

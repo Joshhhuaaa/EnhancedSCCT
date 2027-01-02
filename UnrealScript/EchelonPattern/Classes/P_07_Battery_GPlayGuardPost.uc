@@ -8,7 +8,6 @@ class P_07_Battery_GPlayGuardPost extends EPattern;
 var int GuardGoingDown;
 var int InsideOfElevator;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

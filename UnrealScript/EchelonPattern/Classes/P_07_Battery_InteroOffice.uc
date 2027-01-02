@@ -9,7 +9,6 @@ class P_07_Battery_InteroOffice extends EPattern;
 
 var int AlreadySpokeOffice;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

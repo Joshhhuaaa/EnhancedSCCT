@@ -9,7 +9,6 @@ class P_07_Battery_InteroColonel extends EPattern;
 
 var int AlreadySpokeColonel;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

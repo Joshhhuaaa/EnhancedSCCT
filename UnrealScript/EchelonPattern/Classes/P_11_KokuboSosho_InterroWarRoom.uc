@@ -9,7 +9,6 @@ class P_11_KokuboSosho_InterroWarRoom extends EPattern;
 
 var int TalkedOnceWarRoom;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

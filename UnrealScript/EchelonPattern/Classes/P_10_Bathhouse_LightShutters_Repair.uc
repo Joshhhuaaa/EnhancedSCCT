@@ -13,7 +13,6 @@ var int CurrentAction_RepairShutters_12;
 var int CurrentAction_RepairShutters_34;
 var int DrillState;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

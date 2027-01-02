@@ -9,7 +9,6 @@ class P_11_KokuboSosho_OfficersTalk extends EPattern;
 
 var int TalkedWithOfficers;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

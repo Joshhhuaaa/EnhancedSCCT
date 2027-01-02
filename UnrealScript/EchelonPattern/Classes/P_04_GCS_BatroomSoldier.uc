@@ -7,7 +7,6 @@ class P_04_GCS_BatroomSoldier extends EPattern;
 
 var int DeadBarfBoy;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

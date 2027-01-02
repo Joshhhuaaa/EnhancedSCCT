@@ -9,7 +9,6 @@ var int ChuAlreadyDead;
 var int ChuSeeYou;
 var int DeadChu;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

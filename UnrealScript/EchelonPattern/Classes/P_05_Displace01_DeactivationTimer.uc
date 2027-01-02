@@ -7,7 +7,6 @@ class P_05_Displace01_DeactivationTimer extends EPattern;
 
 var int Deactivated;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

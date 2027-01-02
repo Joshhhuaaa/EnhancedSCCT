@@ -7,7 +7,6 @@ class P_08_SeoulOne_PopUp extends EPattern;
 
 var int NDTDrives_done;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

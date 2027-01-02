@@ -9,7 +9,6 @@ class P_10_Bathhouse_InterroPrivateVent extends EPattern;
 
 var int InterrogationPlayed;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

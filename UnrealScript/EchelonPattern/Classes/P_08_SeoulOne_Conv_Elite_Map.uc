@@ -9,7 +9,6 @@ class P_08_SeoulOne_Conv_Elite_Map extends EPattern;
 
 var int Conv_played;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

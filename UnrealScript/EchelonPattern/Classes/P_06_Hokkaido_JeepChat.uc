@@ -9,7 +9,6 @@ class P_06_Hokkaido_JeepChat extends EPattern;
 
 var int AlreadyTriggered;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

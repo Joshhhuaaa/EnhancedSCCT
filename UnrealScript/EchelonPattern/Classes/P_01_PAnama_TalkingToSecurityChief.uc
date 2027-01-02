@@ -10,7 +10,6 @@ class P_01_PAnama_TalkingToSecurityChief extends EPattern;
 var int ChefOutVolum;
 var int SpeechAlreadyDone;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

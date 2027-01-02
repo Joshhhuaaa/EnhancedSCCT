@@ -12,7 +12,6 @@ class P_08_SeoulOne_Radio extends EPattern;
 var int RadioDestroy;
 var int RadioOnOff;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

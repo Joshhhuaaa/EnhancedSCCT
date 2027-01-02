@@ -10,7 +10,6 @@ class P_08_SeoulOne_Interro_Garden_Tech extends EPattern;
 var int Interro_MMC_closed_Played;
 var int Interro_MMC_opened_Played;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

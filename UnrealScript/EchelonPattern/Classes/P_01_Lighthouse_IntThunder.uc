@@ -9,7 +9,6 @@ class P_01_Lighthouse_IntThunder extends EPattern;
 
 var int IntThunderPlayed;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

@@ -15,7 +15,6 @@ var int SinkersHacked;
 var int TurretCameOut;
 var int WaterFallIsRunning;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

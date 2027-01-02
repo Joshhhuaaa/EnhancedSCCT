@@ -7,7 +7,6 @@ class P_03_Chemical_MainLabTech02 extends EPattern;
 
 var int SwitchComputer;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

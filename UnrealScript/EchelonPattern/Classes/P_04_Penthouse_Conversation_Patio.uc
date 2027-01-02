@@ -9,7 +9,6 @@ class P_04_Penthouse_Conversation_Patio extends EPattern;
 
 var int dial_done;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

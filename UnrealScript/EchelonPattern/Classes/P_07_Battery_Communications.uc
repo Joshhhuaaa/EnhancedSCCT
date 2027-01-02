@@ -11,7 +11,6 @@ class P_07_Battery_Communications extends EPattern;
 
 var int RedAlert;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

@@ -7,7 +7,6 @@ class P_10_Bathhouse_LightShutters_Patrol extends EPattern;
 
 var int CurrentAction_Patrol;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

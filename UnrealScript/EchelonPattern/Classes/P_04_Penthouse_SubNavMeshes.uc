@@ -7,7 +7,6 @@ class P_04_Penthouse_SubNavMeshes extends EPattern;
 
 var int SamIsOnTheRoof;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

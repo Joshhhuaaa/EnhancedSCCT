@@ -9,7 +9,6 @@ class P_06_Hokkaido_InteriorGardenChat extends EPattern;
 
 var int AlreadyStarted;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

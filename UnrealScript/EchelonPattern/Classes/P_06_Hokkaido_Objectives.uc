@@ -8,7 +8,6 @@ class P_06_Hokkaido_Objectives extends EPattern;
 var int LicencePlate_A;
 var int LicencePlate_B;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

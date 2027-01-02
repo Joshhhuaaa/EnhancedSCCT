@@ -7,7 +7,6 @@ class P_03_Chemical_Objectives extends EPattern;
 
 var int MissionCompleted;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

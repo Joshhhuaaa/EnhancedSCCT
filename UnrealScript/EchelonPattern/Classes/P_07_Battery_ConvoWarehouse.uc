@@ -9,7 +9,6 @@ class P_07_Battery_ConvoWarehouse extends EPattern;
 
 var int AlreadySpoke;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

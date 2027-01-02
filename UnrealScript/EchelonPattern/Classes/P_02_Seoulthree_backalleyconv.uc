@@ -10,7 +10,6 @@ class P_02_Seoulthree_backalleyconv extends EPattern;
 var int check_officer;
 var int killbob;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

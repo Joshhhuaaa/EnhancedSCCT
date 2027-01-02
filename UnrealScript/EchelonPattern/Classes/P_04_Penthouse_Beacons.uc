@@ -7,7 +7,6 @@ class P_04_Penthouse_Beacons extends EPattern;
 
 var int Old_building_Visited;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

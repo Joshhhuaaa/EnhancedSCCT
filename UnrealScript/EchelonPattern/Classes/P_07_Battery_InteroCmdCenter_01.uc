@@ -9,7 +9,6 @@ class P_07_Battery_InteroCmdCenter_01 extends EPattern;
 
 var int AlreadySpokeCmdCenter_01;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

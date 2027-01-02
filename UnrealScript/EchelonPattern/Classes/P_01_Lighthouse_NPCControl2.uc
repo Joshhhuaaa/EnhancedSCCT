@@ -9,7 +9,6 @@ class P_01_Lighthouse_NPCControl2 extends EPattern;
 
 var int BlowTorchBlowing;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

@@ -9,7 +9,6 @@ class P_03_Bank_InterroLobby extends EPattern;
 
 var int LobbyTalkedOnce;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

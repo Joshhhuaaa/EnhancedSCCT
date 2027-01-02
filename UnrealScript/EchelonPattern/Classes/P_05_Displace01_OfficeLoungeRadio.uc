@@ -11,7 +11,6 @@ class P_05_Displace01_OfficeLoungeRadio extends EPattern;
 
 var int RadioOnOff;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

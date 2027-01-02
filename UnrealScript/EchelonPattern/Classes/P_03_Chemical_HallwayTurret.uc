@@ -8,7 +8,6 @@ class P_03_Chemical_HallwayTurret extends EPattern;
 var int DoorsOpened;
 var int TurretSystemActive;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

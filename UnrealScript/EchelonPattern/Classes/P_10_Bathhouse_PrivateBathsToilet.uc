@@ -10,7 +10,6 @@ class P_10_Bathhouse_PrivateBathsToilet extends EPattern;
 
 var int PatternPlayed;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

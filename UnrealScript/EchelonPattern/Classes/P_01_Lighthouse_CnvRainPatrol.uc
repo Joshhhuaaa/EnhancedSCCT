@@ -9,7 +9,6 @@ class P_01_Lighthouse_CnvRainPatrol extends EPattern;
 
 var int ConversationTriggered;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

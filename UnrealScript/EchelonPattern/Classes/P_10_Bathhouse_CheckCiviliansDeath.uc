@@ -7,7 +7,6 @@ class P_10_Bathhouse_CheckCiviliansDeath extends EPattern;
 
 var int DeathCounter;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

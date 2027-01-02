@@ -11,7 +11,6 @@ class P_06_Hokkaido_Communications extends EPattern;
 var int Teahouse_Dial_Done;
 var int TriggeredInterupt;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

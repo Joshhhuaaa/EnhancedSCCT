@@ -10,7 +10,6 @@ class P_02_CargoShip_Emitters extends EPattern;
 
 var int ExploDone;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

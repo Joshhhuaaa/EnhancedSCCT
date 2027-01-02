@@ -8,7 +8,6 @@ class P_05_Displace01_LobbyEvent extends EPattern;
 var int LobbyExecPolConvoNPC;
 var int LobbyExecPolConvoSam;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

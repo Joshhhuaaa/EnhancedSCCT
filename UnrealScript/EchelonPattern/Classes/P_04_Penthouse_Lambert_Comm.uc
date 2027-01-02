@@ -10,7 +10,6 @@ class P_04_Penthouse_Lambert_Comm extends EPattern;
 var int BP01_killer;
 var int BP01_regular;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

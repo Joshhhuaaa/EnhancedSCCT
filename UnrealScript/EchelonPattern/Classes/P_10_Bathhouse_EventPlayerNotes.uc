@@ -9,7 +9,6 @@ class P_10_Bathhouse_EventPlayerNotes extends EPattern;
 
 var int SpyMeetingObjReminder;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

@@ -16,7 +16,6 @@ var int MorgenholtInteractShot;
 var int ScratchLacerdaIntServ;
 var int SkipNote;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

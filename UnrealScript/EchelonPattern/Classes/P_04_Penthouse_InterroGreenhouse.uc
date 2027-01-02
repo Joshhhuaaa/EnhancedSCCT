@@ -10,7 +10,6 @@ class P_04_Penthouse_InterroGreenhouse extends EPattern;
 var int interro_PrimaryObjective_done;
 var int interro_SecondaryObjective_done;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

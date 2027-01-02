@@ -10,7 +10,6 @@ class P_11_KokuboSosho_SRCfirst extends EPattern;
 var int Counter;
 var int Played;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

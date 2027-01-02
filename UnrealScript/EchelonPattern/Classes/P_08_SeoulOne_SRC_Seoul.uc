@@ -9,7 +9,6 @@ class P_08_SeoulOne_SRC_Seoul extends EPattern;
 
 var int Conv_played;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

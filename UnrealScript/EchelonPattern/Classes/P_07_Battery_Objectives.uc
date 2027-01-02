@@ -21,7 +21,6 @@ var int ShippingLogsB;
 var int ShippingLogsC;
 var int ShippingLogsD;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

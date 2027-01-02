@@ -7,7 +7,6 @@ class P_07_Battery_GPlayMissileCtrl extends EPattern;
 
 var int WhereIsNPC;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

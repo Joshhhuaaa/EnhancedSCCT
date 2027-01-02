@@ -10,7 +10,6 @@ class P_11_KokuboSosho_SamGenerics extends EPattern;
 
 var int DarkSaid;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

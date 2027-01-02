@@ -15,7 +15,6 @@ var int Pattern_341;
 var int Pattern_41;
 var int Pattern_412;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

@@ -9,7 +9,6 @@ class P_04_Penthouse_Gnome_killed extends EPattern;
 
 var int Gnome_complains;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

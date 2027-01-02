@@ -9,7 +9,6 @@ var int PresOffHack;
 var int SecOffHack;
 var int VPOffHack;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

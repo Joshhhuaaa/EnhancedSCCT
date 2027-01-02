@@ -10,7 +10,6 @@ class P_02_Seoulthree_Lambertcomms extends EPattern;
 
 var int tank;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

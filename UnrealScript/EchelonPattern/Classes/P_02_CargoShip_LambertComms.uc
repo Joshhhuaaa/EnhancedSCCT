@@ -15,7 +15,6 @@ var int GetLacLocSpeechDone;
 var int PumpActivat;
 var int ShouldHaveInterDone;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

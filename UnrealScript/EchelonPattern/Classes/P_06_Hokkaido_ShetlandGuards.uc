@@ -8,7 +8,6 @@ class P_06_Hokkaido_ShetlandGuards extends EPattern;
 var int reset_goals;
 var int teleports;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

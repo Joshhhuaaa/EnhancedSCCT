@@ -9,7 +9,6 @@ class P_02_CargoShip_EngineSoldiers extends EPattern;
 
 var int Interupted;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

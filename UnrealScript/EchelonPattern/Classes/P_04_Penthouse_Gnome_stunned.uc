@@ -9,7 +9,6 @@ class P_04_Penthouse_Gnome_stunned extends EPattern;
 
 var int conversation_done;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

@@ -10,7 +10,6 @@ class P_06_Hokkaido_Helico extends EPattern;
 
 var int Sequence_done;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

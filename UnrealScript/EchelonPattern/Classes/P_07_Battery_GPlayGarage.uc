@@ -7,7 +7,6 @@ class P_07_Battery_GPlayGarage extends EPattern;
 
 var int IsHeAtPointA;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

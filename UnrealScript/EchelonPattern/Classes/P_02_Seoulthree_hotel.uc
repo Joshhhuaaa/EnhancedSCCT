@@ -10,7 +10,6 @@ class P_02_Seoulthree_hotel extends EPattern;
 
 var int opened;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

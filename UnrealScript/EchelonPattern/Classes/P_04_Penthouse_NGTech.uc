@@ -9,7 +9,6 @@ class P_04_Penthouse_NGTech extends EPattern;
 
 var int Label_alreadyCalled;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

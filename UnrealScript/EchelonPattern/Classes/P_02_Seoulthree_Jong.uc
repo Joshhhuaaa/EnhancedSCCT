@@ -8,7 +8,6 @@ class P_02_Seoulthree_Jong extends EPattern;
 var int escapes;
 var int talkedalready;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

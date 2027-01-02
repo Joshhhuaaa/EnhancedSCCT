@@ -8,7 +8,6 @@ class P_04_Penthouse_Objectives extends EPattern;
 var int Bump_already_called;
 var int opp2_cancelled;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

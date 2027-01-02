@@ -13,7 +13,6 @@ var int ArchaveSpeechDone;
 var int SeverSpeechDone;
 var int VPKoSpeechDone;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

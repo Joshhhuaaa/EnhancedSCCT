@@ -7,7 +7,6 @@ class P_09_SeoulTwo_E6fakefight extends EPattern;
 
 var int fight_begun;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

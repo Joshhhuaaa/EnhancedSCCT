@@ -8,7 +8,6 @@ class P_02_CargoShip_BowNavMesh extends EPattern;
 var int BreakBowSoldierSubNavChanged;
 var int ManOnChairSubNavChanged;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

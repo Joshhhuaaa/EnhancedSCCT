@@ -11,7 +11,6 @@ var int Pilot_last_played;
 var int pilot_remarkdeadA;
 var int pilot_remarkdeadB;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

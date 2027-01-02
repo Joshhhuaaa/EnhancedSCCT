@@ -7,7 +7,6 @@ class P_11_KokuboSosho_WaitsBotan extends EPattern;
 
 var int HasAttacked;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

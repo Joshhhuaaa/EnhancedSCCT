@@ -9,7 +9,6 @@ class P_11_KokuboSosho_BathroomGuard extends EPattern;
 
 var int GotOut;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

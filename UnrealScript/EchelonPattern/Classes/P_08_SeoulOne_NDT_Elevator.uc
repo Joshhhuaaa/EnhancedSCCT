@@ -15,7 +15,6 @@ var int Sam_in_corridor;
 var int Still_Blocked;
 var int Teleport_done;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

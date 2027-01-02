@@ -10,7 +10,6 @@ class P_09_SeoulTwo_MarketTwo extends EPattern;
 var int gil_run;
 var int NK_Out;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

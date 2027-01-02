@@ -17,7 +17,6 @@ var int MicFDone;
 var int SecondMic;
 var int ThirdMic;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

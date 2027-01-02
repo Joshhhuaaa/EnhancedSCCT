@@ -9,7 +9,6 @@ class P_09_SeoulTwo_NKGuard_StateCheck extends EPattern;
 
 var int NK_GuardOut;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

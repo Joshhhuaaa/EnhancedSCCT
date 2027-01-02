@@ -9,7 +9,6 @@ class P_11_KokuboSosho_SRCsecond extends EPattern;
 
 var int Played;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

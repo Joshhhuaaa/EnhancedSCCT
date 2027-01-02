@@ -8,7 +8,6 @@ class P_09_SeoulTwo_Imprison extends EPattern;
 var int seung_out;
 var int yeung_out;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

@@ -9,7 +9,6 @@ class P_01_Lighthouse_IntCaveGuard extends EPattern;
 
 var int IntCaveGuardLoop;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

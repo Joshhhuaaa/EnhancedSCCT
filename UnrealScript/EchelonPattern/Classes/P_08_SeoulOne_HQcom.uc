@@ -10,7 +10,6 @@ class P_08_SeoulOne_HQcom extends EPattern;
 var int First_Street_played;
 var int In_server_room_played;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

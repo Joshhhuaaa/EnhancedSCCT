@@ -9,7 +9,6 @@ class P_03_Bank_InterroMainDesk extends EPattern;
 
 var int DeskTalkedOnce;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

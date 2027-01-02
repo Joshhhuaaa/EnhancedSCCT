@@ -7,7 +7,6 @@ class P_00_Training_Coop_checkstatez extends EPattern;
 
 var int lightoff;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

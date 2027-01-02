@@ -13,7 +13,6 @@ var int CourtyardRadioOn;
 var int KeepRadioOn;
 var int SWTowerRadioOn;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

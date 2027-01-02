@@ -7,7 +7,6 @@ class P_04_Penthouse_NGelevator extends EPattern;
 
 var int First_Check;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

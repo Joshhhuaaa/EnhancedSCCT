@@ -15,7 +15,6 @@ var int NumCratesScanned;
 var int ScanObjectiveAdded;
 var int SecondaryObjComplete;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

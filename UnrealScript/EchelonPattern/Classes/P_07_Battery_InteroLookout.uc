@@ -9,7 +9,6 @@ class P_07_Battery_InteroLookout extends EPattern;
 
 var int AlreadySpokeLookout;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

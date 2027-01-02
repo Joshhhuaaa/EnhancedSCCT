@@ -8,7 +8,6 @@ class P_09_SeoulTwo_Slaughter extends EPattern;
 var int NK_teleport;
 var int SK_convo;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

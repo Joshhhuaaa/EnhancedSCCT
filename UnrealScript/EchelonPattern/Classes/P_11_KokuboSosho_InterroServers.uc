@@ -9,7 +9,6 @@ class P_11_KokuboSosho_InterroServers extends EPattern;
 
 var int TalkedOnceServers;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

@@ -11,7 +11,6 @@ var int Interro_end_played;
 var int Interro_played;
 var int Interro_take2_played;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

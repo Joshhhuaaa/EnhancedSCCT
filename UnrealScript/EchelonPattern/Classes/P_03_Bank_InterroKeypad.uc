@@ -9,7 +9,6 @@ class P_03_Bank_InterroKeypad extends EPattern;
 
 var int KeypadTalkedOnce;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

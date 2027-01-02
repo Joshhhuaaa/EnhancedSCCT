@@ -10,7 +10,6 @@ class P_10_Bathhouse_PublicBathsValve01 extends EPattern;
 
 var int SteamON;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

@@ -9,7 +9,6 @@ class P_07_Battery_InteroWarehouse extends EPattern;
 
 var int AlreadySpokeWarehouse;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

@@ -9,7 +9,6 @@ class P_06_Hokkaido_MicrophoneBChat extends EPattern;
 
 var int AlreadyPissed;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

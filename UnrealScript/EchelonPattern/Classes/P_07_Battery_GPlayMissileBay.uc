@@ -9,7 +9,6 @@ class P_07_Battery_GPlayMissileBay extends EPattern;
 
 var int ConvoAlreadyPlayed;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

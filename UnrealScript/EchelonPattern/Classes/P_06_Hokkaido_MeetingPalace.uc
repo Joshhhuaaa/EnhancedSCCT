@@ -18,7 +18,6 @@ var int SequenceCDone;
 var int SequenceDDone;
 var int SoldierSpreading;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

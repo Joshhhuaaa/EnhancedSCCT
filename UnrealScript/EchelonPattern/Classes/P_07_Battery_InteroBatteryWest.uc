@@ -9,7 +9,6 @@ class P_07_Battery_InteroBatteryWest extends EPattern;
 
 var int AlreadySpokeBatteryWest;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

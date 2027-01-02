@@ -9,7 +9,6 @@ class P_04_Penthouse_Gnome_Lambert extends EPattern;
 
 var int First_help;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

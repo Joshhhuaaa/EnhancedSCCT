@@ -9,7 +9,6 @@ class P_03_Bank_InterroSecurity extends EPattern;
 
 var int SecurityTalkedOnce;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

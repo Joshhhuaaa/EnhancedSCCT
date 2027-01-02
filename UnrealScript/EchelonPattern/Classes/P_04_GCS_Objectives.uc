@@ -12,7 +12,6 @@ var int EliminateSoldierPopupDone;
 var int PlaceBug;
 var int ToxinSecured;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

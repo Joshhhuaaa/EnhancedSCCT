@@ -9,7 +9,6 @@ class P_04_GCS_InterroChu extends EPattern;
 
 var int ChuInterro;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

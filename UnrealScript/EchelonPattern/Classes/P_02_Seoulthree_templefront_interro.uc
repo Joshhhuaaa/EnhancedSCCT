@@ -9,7 +9,6 @@ class P_02_Seoulthree_templefront_interro extends EPattern;
 
 var int interrog;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

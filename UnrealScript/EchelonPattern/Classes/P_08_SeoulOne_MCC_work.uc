@@ -8,7 +8,6 @@ class P_08_SeoulOne_MCC_work extends EPattern;
 var int AtPointA;
 var int MCC_In;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

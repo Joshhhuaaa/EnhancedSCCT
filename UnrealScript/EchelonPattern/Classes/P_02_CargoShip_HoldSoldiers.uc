@@ -9,7 +9,6 @@ class P_02_CargoShip_HoldSoldiers extends EPattern;
 
 var int PumpActivatedBySomeOne;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

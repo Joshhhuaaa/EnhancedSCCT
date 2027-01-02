@@ -9,7 +9,6 @@ class P_02_Seoulthree_backalleyinterro extends EPattern;
 
 var int interrogation;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

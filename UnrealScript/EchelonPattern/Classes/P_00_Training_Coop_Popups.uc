@@ -9,7 +9,6 @@ var int ComputerPopupDone;
 var int DeathPopup_Done;
 var int TomoeNagePopup_Done;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

@@ -9,7 +9,6 @@ class P_03_Bank_SamGenerics extends EPattern;
 
 var int SaidDark;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

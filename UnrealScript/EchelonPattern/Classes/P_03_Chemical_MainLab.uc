@@ -7,7 +7,6 @@ class P_03_Chemical_MainLab extends EPattern;
 
 var int SendGuardToSleep;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

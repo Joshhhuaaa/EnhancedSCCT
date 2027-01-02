@@ -10,7 +10,6 @@ class P_11_KokuboSosho_Objectives extends EPattern;
 var int BumpedActive;
 var int BumpedDone;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

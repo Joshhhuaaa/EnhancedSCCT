@@ -13,7 +13,6 @@ var int SprinklerGardenTimeTriggered;
 var int SprinklersAB_ON;
 var int WindowsOpen;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

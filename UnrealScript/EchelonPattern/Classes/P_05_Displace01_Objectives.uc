@@ -12,7 +12,6 @@ var int OpsMainframe;
 var int RDMainframe;
 var int TracerProgress;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

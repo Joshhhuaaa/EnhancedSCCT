@@ -9,7 +9,6 @@ class P_03_Bank_InterroOutside extends EPattern;
 
 var int OutsideTalkedOnce;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

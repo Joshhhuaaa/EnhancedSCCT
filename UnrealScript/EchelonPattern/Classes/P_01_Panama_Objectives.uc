@@ -8,7 +8,6 @@ class P_01_Panama_Objectives extends EPattern;
 var int ExtractionPanamaSetting;
 var int FirstGrilleOpen;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

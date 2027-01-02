@@ -9,7 +9,6 @@ class P_04_Penthouse_Conversation_Lift extends EPattern;
 
 var int conversation_done;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

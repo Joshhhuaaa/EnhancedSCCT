@@ -9,7 +9,6 @@ class P_03_Bank_SRCultimate extends EPattern;
 
 var int Played;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

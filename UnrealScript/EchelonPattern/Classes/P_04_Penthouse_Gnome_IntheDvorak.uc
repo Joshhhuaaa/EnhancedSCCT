@@ -7,7 +7,6 @@ class P_04_Penthouse_Gnome_IntheDvorak extends EPattern;
 
 var int dialog_launched;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

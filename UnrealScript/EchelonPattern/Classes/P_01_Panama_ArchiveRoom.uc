@@ -8,7 +8,6 @@ class P_01_Panama_ArchiveRoom extends EPattern;
 var int AlreadyDone;
 var int UnconsciousAlreadySayed;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

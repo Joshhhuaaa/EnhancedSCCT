@@ -14,7 +14,6 @@ var int UndetectFirstPartDone;
 var int UndetectSecondPartDone;
 var int UndetectThirdPartDone;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

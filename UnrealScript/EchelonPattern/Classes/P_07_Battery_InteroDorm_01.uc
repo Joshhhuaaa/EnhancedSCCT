@@ -10,7 +10,6 @@ class P_07_Battery_InteroDorm_01 extends EPattern;
 
 var int AlreadySpokeDorm_01;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

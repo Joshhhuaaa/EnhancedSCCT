@@ -9,7 +9,6 @@ class P_07_Battery_InteroMissileBay extends EPattern;
 
 var int AlreadySpokeMissileBay;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

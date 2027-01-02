@@ -10,7 +10,6 @@ var int AlarmOne;
 var int AlarmThree;
 var int AlarmTwo;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

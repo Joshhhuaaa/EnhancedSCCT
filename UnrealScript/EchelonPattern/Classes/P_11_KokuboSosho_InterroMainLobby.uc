@@ -9,7 +9,6 @@ class P_11_KokuboSosho_InterroMainLobby extends EPattern;
 
 var int TalkedOnceLobby;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

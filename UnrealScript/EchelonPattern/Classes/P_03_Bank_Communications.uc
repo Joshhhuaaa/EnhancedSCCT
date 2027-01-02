@@ -10,7 +10,6 @@ class P_03_Bank_Communications extends EPattern;
 var int BaseAlertSpokeOfInVault;
 var int NoExtractTold;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

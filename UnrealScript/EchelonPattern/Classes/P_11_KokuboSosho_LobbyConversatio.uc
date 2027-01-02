@@ -9,7 +9,6 @@ class P_11_KokuboSosho_LobbyConversatio extends EPattern;
 
 var int LobbEnded;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

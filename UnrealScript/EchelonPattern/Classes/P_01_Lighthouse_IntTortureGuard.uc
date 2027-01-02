@@ -9,7 +9,6 @@ class P_01_Lighthouse_IntTortureGuard extends EPattern;
 
 var int IntTorturePlayed;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

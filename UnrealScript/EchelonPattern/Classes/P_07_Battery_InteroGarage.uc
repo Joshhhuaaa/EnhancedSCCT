@@ -9,7 +9,6 @@ class P_07_Battery_InteroGarage extends EPattern;
 
 var int AlreadySpokeGarage;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

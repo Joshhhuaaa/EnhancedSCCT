@@ -10,7 +10,6 @@ class P_08_SeoulOne_Sam_Generics extends EPattern;
 var int NDTlight;
 var int Trucklight;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

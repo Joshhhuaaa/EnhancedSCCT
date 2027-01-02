@@ -9,7 +9,6 @@ class P_05_Displace01_DHackSequence extends EPattern;
 
 var int DHackFailureProgress;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

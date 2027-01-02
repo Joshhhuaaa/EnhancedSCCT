@@ -9,7 +9,6 @@ class P_11_KokuboSosho_InterroHostagers extends EPattern;
 
 var int TalkedOnceHostagers;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

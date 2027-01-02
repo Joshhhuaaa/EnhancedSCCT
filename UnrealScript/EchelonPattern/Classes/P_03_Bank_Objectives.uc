@@ -34,7 +34,6 @@ var int S_Tran_Done;
 var int S_Tran_Given;
 var int S_TranA_got;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

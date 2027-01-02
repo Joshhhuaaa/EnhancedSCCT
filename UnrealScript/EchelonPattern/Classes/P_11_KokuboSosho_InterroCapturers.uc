@@ -9,7 +9,6 @@ class P_11_KokuboSosho_InterroCapturers extends EPattern;
 
 var int TalkedOnceCapturers;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

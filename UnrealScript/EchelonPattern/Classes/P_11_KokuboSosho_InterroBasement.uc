@@ -9,7 +9,6 @@ class P_11_KokuboSosho_InterroBasement extends EPattern;
 
 var int TalkedOnceBasement;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

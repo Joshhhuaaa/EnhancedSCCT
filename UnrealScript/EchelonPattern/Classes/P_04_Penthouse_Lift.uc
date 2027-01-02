@@ -9,7 +9,6 @@ class P_04_Penthouse_Lift extends EPattern;
 
 var int Magic_elevator;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

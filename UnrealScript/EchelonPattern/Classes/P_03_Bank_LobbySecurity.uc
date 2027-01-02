@@ -10,7 +10,6 @@ var int FanWentOff;
 var int KeypadGood;
 var int VaultSprinklerOn;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

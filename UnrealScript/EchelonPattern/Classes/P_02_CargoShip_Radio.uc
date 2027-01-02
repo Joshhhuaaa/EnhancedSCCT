@@ -11,7 +11,6 @@ class P_02_CargoShip_Radio extends EPattern;
 
 var int RadioOnOff;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

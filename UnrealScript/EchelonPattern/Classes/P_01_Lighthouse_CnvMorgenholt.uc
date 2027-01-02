@@ -10,7 +10,6 @@ class P_01_Lighthouse_CnvMorgenholt extends EPattern;
 
 var int PostDeathShocks;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

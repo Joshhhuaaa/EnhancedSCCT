@@ -7,7 +7,6 @@ class P_11_KokuboSosho_WaitsKanata extends EPattern;
 
 var int OnPatrol;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

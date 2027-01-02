@@ -9,7 +9,6 @@ class P_10_Bathhouse_Communications extends EPattern;
 
 var int Com_SpyNotFoundMeetingStart_Played;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

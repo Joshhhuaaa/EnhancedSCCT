@@ -9,7 +9,6 @@ class P_03_Bank_InterroBalcony extends EPattern;
 
 var int TalkedOnceBalcony;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

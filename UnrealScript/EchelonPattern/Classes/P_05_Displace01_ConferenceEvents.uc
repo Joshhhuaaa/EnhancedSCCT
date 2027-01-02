@@ -9,7 +9,6 @@ class P_05_Displace01_ConferenceEvents extends EPattern;
 
 var int ConfProjectorProgress;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

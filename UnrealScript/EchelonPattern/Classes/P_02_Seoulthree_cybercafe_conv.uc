@@ -9,7 +9,6 @@ class P_02_Seoulthree_cybercafe_conv extends EPattern;
 
 var int tele_bar;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

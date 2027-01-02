@@ -7,7 +7,6 @@ class P_01_Lighthouse_NPCControl extends EPattern;
 
 var int HighTechGunDone;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

@@ -9,7 +9,6 @@ class P_02_CargoShip_InterogMShopSailor extends EPattern;
 
 var int FirstInterogationDone;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

@@ -11,7 +11,6 @@ class P_01_Lighthouse_IntHighTechGun extends EPattern;
 var int GunLoopFirstTime;
 var int IntHighTechGunPlayed;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

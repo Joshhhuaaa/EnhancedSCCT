@@ -9,7 +9,6 @@ class P_08_SeoulOne_BackTh_Elite extends EPattern;
 
 var int Disturbed;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

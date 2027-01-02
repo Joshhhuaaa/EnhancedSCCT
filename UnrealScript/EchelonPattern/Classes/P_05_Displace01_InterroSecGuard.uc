@@ -10,7 +10,6 @@ class P_05_Displace01_InterroSecGuard extends EPattern;
 var int GuardPeeing;
 var int InterroComplete;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

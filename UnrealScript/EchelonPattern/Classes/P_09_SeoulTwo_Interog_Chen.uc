@@ -9,7 +9,6 @@ class P_09_SeoulTwo_Interog_Chen extends EPattern;
 
 var int interog_done;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

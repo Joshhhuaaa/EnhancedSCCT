@@ -10,7 +10,6 @@ class P_11_KokuboSosho_ODell extends EPattern;
 var int PlayedOnce;
 var int PlayedTwice;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

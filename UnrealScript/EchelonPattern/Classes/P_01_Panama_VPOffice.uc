@@ -11,7 +11,6 @@ var int FirstPartDone;
 var int IfAllKnowFirstPartDone;
 var int PlayerAlreadyKnowAllInfo;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

@@ -9,7 +9,6 @@ class P_09_SeoulTwo_NKGuard extends EPattern;
 
 var int Com_played;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

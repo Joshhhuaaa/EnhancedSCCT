@@ -9,7 +9,6 @@ class P_11_KokuboSosho_InterroISDF extends EPattern;
 
 var int TalkedOnceISDF;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

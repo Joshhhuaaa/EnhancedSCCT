@@ -11,7 +11,6 @@ var int RetinalHack_Done;
 var int TomoeNageLaser_Done;
 var int WallPanelDone;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

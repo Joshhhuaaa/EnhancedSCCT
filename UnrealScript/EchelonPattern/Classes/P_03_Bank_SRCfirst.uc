@@ -10,7 +10,6 @@ class P_03_Bank_SRCfirst extends EPattern;
 var int Counter;
 var int Played;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

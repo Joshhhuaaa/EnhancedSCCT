@@ -9,7 +9,6 @@ class P_02_CargoShip_MemorableM extends EPattern;
 
 var int FreezerOpen;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

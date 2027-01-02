@@ -9,7 +9,6 @@ class P_10_Bathhouse_FlashingNeon extends EPattern;
 
 var int LightON;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

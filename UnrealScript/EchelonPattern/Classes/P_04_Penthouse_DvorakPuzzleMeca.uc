@@ -12,7 +12,6 @@ var int Server4_glowing;
 var int Server5_glowing;
 var int Server6_glowing;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

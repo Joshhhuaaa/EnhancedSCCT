@@ -9,7 +9,6 @@ class P_03_Bank_InterroCamera extends EPattern;
 
 var int CameraTalkedOnce;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

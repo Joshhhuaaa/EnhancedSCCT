@@ -9,7 +9,6 @@ class P_04_Penthouse_Conversation_Green extends EPattern;
 
 var int guards_disrupted;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

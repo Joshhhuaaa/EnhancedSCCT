@@ -12,7 +12,6 @@ var int RadioConversationComplete;
 var int RadioGuyCombat;
 var int RadioGuySearched;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

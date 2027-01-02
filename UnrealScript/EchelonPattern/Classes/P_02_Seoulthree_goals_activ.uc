@@ -10,7 +10,6 @@ class P_02_Seoulthree_goals_activ extends EPattern;
 var int colonel_obj_given;
 var int opp_obj_given;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

@@ -7,7 +7,6 @@ class P_07_Battery_CheckLives extends EPattern;
 
 var int GrimAlreadyWarnedSam;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

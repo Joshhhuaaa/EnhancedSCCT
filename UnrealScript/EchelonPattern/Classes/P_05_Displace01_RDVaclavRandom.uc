@@ -7,7 +7,6 @@ class P_05_Displace01_RDVaclavRandom extends EPattern;
 
 var int ConvoDone;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

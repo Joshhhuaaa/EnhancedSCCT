@@ -7,7 +7,6 @@ class P_04_GCS_ShootLaptop extends EPattern;
 
 var int LaptopDestroyed;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

@@ -9,7 +9,6 @@ class P_03_Bank_InterroReception extends EPattern;
 
 var int ReceptionTalkedOnce;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

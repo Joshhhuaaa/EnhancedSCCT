@@ -10,7 +10,6 @@ class P_01_Lighthouse_CnvWelderTech extends EPattern;
 var int LeandroSentFor;
 var int WelderCnvProgress;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

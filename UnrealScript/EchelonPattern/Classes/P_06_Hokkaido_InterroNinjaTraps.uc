@@ -9,7 +9,6 @@ class P_06_Hokkaido_InterroNinjaTraps extends EPattern;
 
 var int InterroDone;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)

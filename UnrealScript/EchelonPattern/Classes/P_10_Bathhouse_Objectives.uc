@@ -10,7 +10,6 @@ class P_10_Bathhouse_Objectives extends EPattern;
 
 var int OBJ_10_O_10;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event, Actor TriggerActor)
